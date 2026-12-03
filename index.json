@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-03T15:14:19.922Z",
+ "generated": "2026-12-03T18:16:26.761Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -79,6 +79,87 @@
      "Algeria",
      "Angola",
      "Benin"
+    ]
+   }
+  },
+  {
+   "id": "german-vocabulary-a1",
+   "kind": "deck",
+   "name": "German Vocabulary A1",
+   "description": "809 German A1 vocabulary entries with pronunciation audio, IPA, two translated example sentences with audio, and grammar and usage notes. Practise meaning, recall and plurals with the same interactive card format as the original deck. The AI grader can recognize valid alternative meanings or offer a retry for a fitting synonym. German audio is AI-generated with ElevenLabs.\n\nLicense: free for personal study. Redistribution and commercial use are not authorized.",
+   "author": "Victor Bonato",
+   "tags": [
+    "german",
+    "vocabulary",
+    "a1",
+    "audio",
+    "language"
+   ],
+   "version": "1",
+   "updated": "2026-12-03",
+   "path": "entries/decks/german-vocabulary-a1.json",
+   "bytes": 20990657,
+   "media": [
+    "media/decks/german-vocabulary-a1/01-synonym-retry.png"
+   ],
+   "summary": {
+    "decks": [
+     "German Vocabulary A1"
+    ],
+    "items": 809,
+    "cardTypes": {
+     "de-vocab-market": 809
+    },
+    "types": [
+     {
+      "id": "de-vocab-market",
+      "name": "German vocabulary"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Conjunction - Konjunktion",
+     "Pronoun - Pronomen",
+     "Particle - Partikel"
+    ]
+   }
+  },
+  {
+   "id": "german-vocabulary-a2",
+   "kind": "deck",
+   "name": "German Vocabulary A2",
+   "description": "618 German A2 vocabulary entries with pronunciation audio, IPA, two translated example sentences with audio, and grammar and usage notes. Practise meaning, recall and plurals with the same interactive card format as the original deck. The AI grader can recognize valid alternative meanings or offer a retry for a fitting synonym. German audio is AI-generated with ElevenLabs.\n\nLicense: free for personal study. Redistribution and commercial use are not authorized.",
+   "author": "Victor Bonato",
+   "tags": [
+    "german",
+    "vocabulary",
+    "a2",
+    "audio",
+    "language"
+   ],
+   "version": "1",
+   "updated": "2026-12-03",
+   "path": "entries/decks/german-vocabulary-a2.json",
+   "bytes": 16661248,
+   "summary": {
+    "decks": [
+     "German Vocabulary A2"
+    ],
+    "items": 618,
+    "cardTypes": {
+     "de-vocab-market": 618
+    },
+    "types": [
+     {
+      "id": "de-vocab-market",
+      "name": "German vocabulary"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Noun - Substantiv",
+     "Conjunction - Konjunktion",
+     "Adjective - Adjektiv"
     ]
    }
   },
