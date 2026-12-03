@@ -1,8 +1,87 @@
 {
  "etude": "market/1",
- "generated": "2026-11-20T09:46:40.249Z",
+ "generated": "2026-12-03T15:14:19.922Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
+  {
+   "id": "countries-of-the-world",
+   "kind": "deck",
+   "name": "Geography",
+   "description": "438 places on real maps, in two decks. Countries of the World has all 197 countries (193 UN members, Vatican City, Palestine, Kosovo and Taiwan), one subdeck per continent: Africa 54, Asia 48, Europe 46, North America 23, Oceania 14, South America 12. States and Regions has 241 more, one subdeck per country: States of Brazil 27, States of the United States 51, Prefectures of Japan 47, Provinces and Regions of China 33, Federal Subjects of Russia 83. Every place is asked four ways: name the highlighted one, find it on the map, recall its capital, and name it from its capital. City divisions skip the capital questions that would answer themselves, and a capital shared by two places gets no reverse card. Zoom and drag around; small island nations get a dot you can tap. Names in several languages count, and the countries forgive small typos. Unusual capitals and seats of government are explained after you answer. Alaska and Hawaii sit in insets. Russia covers the 83 internationally recognized federal subjects, without the disputed Ukrainian annexations; China covers 31 mainland divisions plus Hong Kong and Macau, with Taiwan among the countries. Study the whole planet or only the corner you care about. Includes the Country on a map and Regional map and capitals card types. Borders and multilingual names from Natural Earth; country names from mledoze/countries; capital sources are credited on each item.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "geography",
+    "countries",
+    "maps",
+    "world",
+    "capitals",
+    "states",
+    "regions",
+    "brazil",
+    "united-states",
+    "japan",
+    "china",
+    "russia"
+   ],
+   "version": "5",
+   "updated": "2026-12-03",
+   "path": "entries/decks/countries-of-the-world.json",
+   "bytes": 2895065,
+   "cover": "covers/decks/countries-of-the-world.webp",
+   "media": [
+    "media/decks/countries-of-the-world/01-name-the-country-phone.webp",
+    "media/decks/countries-of-the-world/01-name-the-country.webp",
+    "media/decks/countries-of-the-world/02-find-it-on-the-map-phone.webp",
+    "media/decks/countries-of-the-world/02-find-it-on-the-map.webp",
+    "media/decks/countries-of-the-world/03-capitals-phone.webp",
+    "media/decks/countries-of-the-world/03-capitals.webp",
+    "media/decks/countries-of-the-world/04-states-of-brazil-phone.webp",
+    "media/decks/countries-of-the-world/04-states-of-brazil.webp",
+    "media/decks/countries-of-the-world/05-us-state-capitals-phone.webp",
+    "media/decks/countries-of-the-world/05-us-state-capitals.webp",
+    "media/decks/countries-of-the-world/06-provinces-of-china-phone.webp",
+    "media/decks/countries-of-the-world/06-provinces-of-china.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Geography",
+     "Geography::Countries of the World",
+     "Geography::Countries of the World::Africa",
+     "Geography::Countries of the World::Asia",
+     "Geography::Countries of the World::Europe",
+     "Geography::Countries of the World::North America",
+     "Geography::Countries of the World::Oceania",
+     "Geography::Countries of the World::South America",
+     "Geography::States and Regions",
+     "Geography::States and Regions::Federal Subjects of Russia",
+     "Geography::States and Regions::Prefectures of Japan",
+     "Geography::States and Regions::Provinces and Regions of China",
+     "Geography::States and Regions::States of Brazil",
+     "Geography::States and Regions::States of the United States"
+    ],
+    "items": 438,
+    "cardTypes": {
+     "country-map": 197,
+     "region-map": 241
+    },
+    "types": [
+     {
+      "id": "country-map",
+      "name": "Country on a map"
+     },
+     {
+      "id": "region-map",
+      "name": "Regional map and capitals"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Algeria",
+     "Angola",
+     "Benin"
+    ]
+   }
+  },
   {
    "id": "chess",
    "kind": "deck",
@@ -217,85 +296,6 @@
      "Why is the sky blue?",
      "What is the capital of Australia?",
      "Which planet has the shortest day, one full turn on its axis?"
-    ]
-   }
-  },
-  {
-   "id": "countries-of-the-world",
-   "kind": "deck",
-   "name": "Geography",
-   "description": "438 places on real maps, in two decks. Countries of the World has all 197 countries (193 UN members, Vatican City, Palestine, Kosovo and Taiwan), one subdeck per continent: Africa 54, Asia 48, Europe 46, North America 23, Oceania 14, South America 12. States and Regions has 241 more, one subdeck per country: States of Brazil 27, States of the United States 51, Prefectures of Japan 47, Provinces and Regions of China 33, Federal Subjects of Russia 83. Every place is asked four ways: name the highlighted one, find it on the map, recall its capital, and name it from its capital. City divisions skip the capital questions that would answer themselves, and a capital shared by two places gets no reverse card. Zoom and drag around; small island nations get a dot you can tap. Names in several languages count, and the countries forgive small typos. Unusual capitals and seats of government are explained after you answer. Alaska and Hawaii sit in insets. Russia covers the 83 internationally recognized federal subjects, without the disputed Ukrainian annexations; China covers 31 mainland divisions plus Hong Kong and Macau, with Taiwan among the countries. Study the whole planet or only the corner you care about. Includes the Country on a map and Regional map and capitals card types. Borders and multilingual names from Natural Earth; country names from mledoze/countries; capital sources are credited on each item.",
-   "author": "Joao Henrique Costa Araujo",
-   "tags": [
-    "geography",
-    "countries",
-    "maps",
-    "world",
-    "capitals",
-    "states",
-    "regions",
-    "brazil",
-    "united-states",
-    "japan",
-    "china",
-    "russia"
-   ],
-   "version": "4",
-   "updated": "2026-11-20",
-   "path": "entries/decks/countries-of-the-world.json",
-   "bytes": 2892214,
-   "cover": "covers/decks/countries-of-the-world.webp",
-   "media": [
-    "media/decks/countries-of-the-world/01-name-the-country-phone.webp",
-    "media/decks/countries-of-the-world/01-name-the-country.webp",
-    "media/decks/countries-of-the-world/02-find-it-on-the-map-phone.webp",
-    "media/decks/countries-of-the-world/02-find-it-on-the-map.webp",
-    "media/decks/countries-of-the-world/03-capitals-phone.webp",
-    "media/decks/countries-of-the-world/03-capitals.webp",
-    "media/decks/countries-of-the-world/04-states-of-brazil-phone.webp",
-    "media/decks/countries-of-the-world/04-states-of-brazil.webp",
-    "media/decks/countries-of-the-world/05-us-state-capitals-phone.webp",
-    "media/decks/countries-of-the-world/05-us-state-capitals.webp",
-    "media/decks/countries-of-the-world/06-provinces-of-china-phone.webp",
-    "media/decks/countries-of-the-world/06-provinces-of-china.webp"
-   ],
-   "summary": {
-    "decks": [
-     "Geography",
-     "Geography::Countries of the World",
-     "Geography::Countries of the World::Africa",
-     "Geography::Countries of the World::Asia",
-     "Geography::Countries of the World::Europe",
-     "Geography::Countries of the World::North America",
-     "Geography::Countries of the World::Oceania",
-     "Geography::Countries of the World::South America",
-     "Geography::States and Regions",
-     "Geography::States and Regions::Federal Subjects of Russia",
-     "Geography::States and Regions::Prefectures of Japan",
-     "Geography::States and Regions::Provinces and Regions of China",
-     "Geography::States and Regions::States of Brazil",
-     "Geography::States and Regions::States of the United States"
-    ],
-    "items": 438,
-    "cardTypes": {
-     "country-map": 197,
-     "region-map": 241
-    },
-    "types": [
-     {
-      "id": "country-map",
-      "name": "Country on a map"
-     },
-     {
-      "id": "region-map",
-      "name": "Regional map and capitals"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Algeria",
-     "Angola",
-     "Benin"
     ]
    }
   },
