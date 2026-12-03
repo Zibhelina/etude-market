@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-03T18:16:26.761Z",
+ "generated": "2026-12-03T18:30:00.737Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -99,6 +99,7 @@
    "updated": "2026-12-03",
    "path": "entries/decks/german-vocabulary-a1.json",
    "bytes": 20990657,
+   "cover": "covers/decks/german-vocabulary-a1.webp",
    "media": [
     "media/decks/german-vocabulary-a1/01-synonym-retry.png"
    ],
@@ -141,6 +142,7 @@
    "updated": "2026-12-03",
    "path": "entries/decks/german-vocabulary-a2.json",
    "bytes": 16661248,
+   "cover": "covers/decks/german-vocabulary-a2.webp",
    "summary": {
     "decks": [
      "German Vocabulary A2"
