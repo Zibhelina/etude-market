@@ -1,8 +1,60 @@
 {
  "etude": "market/1",
- "generated": "2026-12-03T18:30:00.737Z",
+ "generated": "2026-12-04T15:22:40.385Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
+  {
+   "id": "hanzi-daoshi",
+   "kind": "deck",
+   "name": "Hanzi Daoshi",
+   "description": "A 16-bit game for learning Chinese characters: write them stroke by stroke to seal demons. Learn to read, hear and write the 246 characters of HSK 1 (HSK 2025), with their tones.\n\n31 stages of about eight characters. Each stage starts with a lesson in the 学堂, where an old master introduces each character, its parts and where it comes from, and you watch it, trace it, copy it and write it from memory. Then a game for each skill: 灯谜, lantern riddles, for reading; 仙鹤, the crane, for tones; 代书, the letter writer, for listening. The region's boss, the Black Bear Spirit, and the endless Tower are demon fights: write the missing character of a word, in stroke order, and your sage strikes the demon that carries it. Etude schedules every stage and picks each run's difficulty from how you've been doing. Coins earned in runs buy new sages and inks.\n\nEvery HSK 1 word has a voice clip. The art was made with AI image generation and the voices with ElevenLabs. Best on a phone or a tablet, with a finger or a stylus.\n\nHanzi Daoshi is a community project. The source, and how to help (native speakers checking voice clips, glosses, art, HSK 2 and 3), are at https://github.com/victorbonato/hanzi-daoshi\n\nLicense: free to play, change and share for non-commercial purposes; selling it is not allowed. Code under PolyForm Noncommercial 1.0.0; art, voices and texts under CC BY-NC-SA 4.0. Dictionary data (CC-CEDICT), stroke data (Make Me a Hanzi) and fonts keep their own licenses, listed in the repository's NOTICE.md.",
+   "author": "Victor Bonato",
+   "tags": [
+    "chinese",
+    "mandarin",
+    "hanzi",
+    "hsk",
+    "writing",
+    "game",
+    "audio",
+    "language"
+   ],
+   "version": "1",
+   "updated": "2026-12-04",
+   "path": "entries/decks/hanzi-daoshi.json",
+   "bytes": 17070350,
+   "cover": "covers/decks/hanzi-daoshi.webp",
+   "media": [
+    "media/decks/hanzi-daoshi/01-write-to-seal-phone.webp",
+    "media/decks/hanzi-daoshi/02-talisman-phone.webp",
+    "media/decks/hanzi-daoshi/03-the-master-phone.webp",
+    "media/decks/hanzi-daoshi/04-trace-phone.webp",
+    "media/decks/hanzi-daoshi/05-result-phone.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Hanzi Daoshi Pixel",
+     "Hanzi Daoshi Pixel · Tower",
+     "Hanzi Daoshi Pixel::1 · Temple Night (HSK 1)"
+    ],
+    "items": 33,
+    "cardTypes": {
+     "hanzi-pixel": 33
+    },
+    "types": [
+     {
+      "id": "hanzi-pixel",
+      "name": "Hanzi Daoshi Pixel"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "第一难 · 一",
+     "第二难 · 天",
+     "第三难 · 见"
+    ]
+   }
+  },
   {
    "id": "countries-of-the-world",
    "kind": "deck",
