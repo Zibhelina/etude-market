@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-04T15:22:40.385Z",
+ "generated": "2026-12-04T15:36:46.638Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -25,11 +25,15 @@
    "bytes": 17070350,
    "cover": "covers/decks/hanzi-daoshi.webp",
    "media": [
-    "media/decks/hanzi-daoshi/01-write-to-seal-phone.webp",
-    "media/decks/hanzi-daoshi/02-talisman-phone.webp",
-    "media/decks/hanzi-daoshi/03-the-master-phone.webp",
-    "media/decks/hanzi-daoshi/04-trace-phone.webp",
-    "media/decks/hanzi-daoshi/05-result-phone.webp"
+    "media/decks/hanzi-daoshi/01-the-master-phone.webp",
+    "media/decks/hanzi-daoshi/02-trace-phone.webp",
+    "media/decks/hanzi-daoshi/03-lanterns-reading-phone.webp",
+    "media/decks/hanzi-daoshi/04-crane-tones-phone.webp",
+    "media/decks/hanzi-daoshi/05-letter-writer-listening-phone.webp",
+    "media/decks/hanzi-daoshi/06-boss-write-to-seal-phone.webp",
+    "media/decks/hanzi-daoshi/07-boss-talisman-phone.webp",
+    "media/decks/hanzi-daoshi/08-tower-phone.webp",
+    "media/decks/hanzi-daoshi/09-result-phone.webp"
    ],
    "summary": {
     "decks": [
