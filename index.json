@@ -1,8 +1,170 @@
 {
  "etude": "market/1",
- "generated": "2026-12-13T09:07:07.604Z",
+ "generated": "2026-12-13T18:35:26.486Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
+  {
+   "id": "countries-of-the-world",
+   "kind": "deck",
+   "name": "Geography",
+   "description": "438 places on real maps, in two decks. Countries of the World has all 197 countries (193 UN members, Vatican City, Palestine, Kosovo and Taiwan), one subdeck per continent: Africa 54, Asia 48, Europe 46, North America 23, Oceania 14, South America 12. States and Regions has 241 more, one subdeck per country: States of Brazil 27, States of the United States 51, Prefectures of Japan 47, Provinces and Regions of China 33, Federal Subjects of Russia 83. Every place is asked four ways: name the highlighted one, find it on the map, recall its capital, and name it from its capital. City divisions skip the capital questions that would answer themselves, and a capital shared by two places gets no reverse card. Zoom and drag around; small island nations get a dot you can tap. Names in several languages count, and the countries forgive small typos. Unusual capitals and seats of government are explained after you answer. Alaska and Hawaii sit in insets. Russia covers the 83 internationally recognized federal subjects, without the disputed Ukrainian annexations; China covers 31 mainland divisions plus Hong Kong and Macau, with Taiwan among the countries. Study the whole planet or only the corner you care about. Includes the Country on a map and Regional map and capitals card types. Borders and multilingual names from Natural Earth; country names from mledoze/countries; capital sources are credited on each item.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "geography",
+    "countries",
+    "maps",
+    "world",
+    "capitals",
+    "states",
+    "regions",
+    "brazil",
+    "united-states",
+    "japan",
+    "china",
+    "russia"
+   ],
+   "version": "6",
+   "updated": "2026-12-13",
+   "path": "entries/decks/countries-of-the-world.json",
+   "bytes": 2906177,
+   "cover": "covers/decks/countries-of-the-world.webp",
+   "media": [
+    "media/decks/countries-of-the-world/01-name-the-country-phone.webp",
+    "media/decks/countries-of-the-world/01-name-the-country.webp",
+    "media/decks/countries-of-the-world/02-find-it-on-the-map-phone.webp",
+    "media/decks/countries-of-the-world/02-find-it-on-the-map.webp",
+    "media/decks/countries-of-the-world/03-capitals-phone.webp",
+    "media/decks/countries-of-the-world/03-capitals.webp",
+    "media/decks/countries-of-the-world/04-states-of-brazil-phone.webp",
+    "media/decks/countries-of-the-world/04-states-of-brazil.webp",
+    "media/decks/countries-of-the-world/05-us-state-capitals-phone.webp",
+    "media/decks/countries-of-the-world/05-us-state-capitals.webp",
+    "media/decks/countries-of-the-world/06-provinces-of-china-phone.webp",
+    "media/decks/countries-of-the-world/06-provinces-of-china.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Geography",
+     "Geography::Countries of the World",
+     "Geography::Countries of the World::Africa",
+     "Geography::Countries of the World::Asia",
+     "Geography::Countries of the World::Europe",
+     "Geography::Countries of the World::North America",
+     "Geography::Countries of the World::Oceania",
+     "Geography::Countries of the World::South America",
+     "Geography::States and Regions",
+     "Geography::States and Regions::Federal Subjects of Russia",
+     "Geography::States and Regions::Prefectures of Japan",
+     "Geography::States and Regions::Provinces and Regions of China",
+     "Geography::States and Regions::States of Brazil",
+     "Geography::States and Regions::States of the United States"
+    ],
+    "items": 438,
+    "cardTypes": {
+     "country-map": 197,
+     "region-map": 241
+    },
+    "types": [
+     {
+      "id": "country-map",
+      "name": "Country on a map"
+     },
+     {
+      "id": "region-map",
+      "name": "Regional map and capitals"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Algeria",
+     "Angola",
+     "Benin"
+    ]
+   }
+  },
+  {
+   "id": "german-vocabulary-a1",
+   "kind": "deck",
+   "name": "German Vocabulary A1",
+   "description": "809 German A1 vocabulary entries with pronunciation audio, IPA, two translated example sentences with audio, and grammar and usage notes. Practise meaning, recall and plurals with the same interactive card format as the original deck. The AI grader can recognize valid alternative meanings or offer a retry for a fitting synonym. German audio is AI-generated with ElevenLabs.\n\nLicense: free for personal study. Redistribution and commercial use are not authorized.",
+   "author": "Victor Bonato",
+   "tags": [
+    "german",
+    "vocabulary",
+    "a1",
+    "audio",
+    "language"
+   ],
+   "version": "2",
+   "updated": "2026-12-13",
+   "path": "entries/decks/german-vocabulary-a1.json",
+   "bytes": 20994989,
+   "cover": "covers/decks/german-vocabulary-a1.webp",
+   "media": [
+    "media/decks/german-vocabulary-a1/01-synonym-retry.png"
+   ],
+   "summary": {
+    "decks": [
+     "German Vocabulary A1"
+    ],
+    "items": 809,
+    "cardTypes": {
+     "de-vocab-market": 809
+    },
+    "types": [
+     {
+      "id": "de-vocab-market",
+      "name": "German vocabulary"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Conjunction - Konjunktion",
+     "Pronoun - Pronomen",
+     "Particle - Partikel"
+    ]
+   }
+  },
+  {
+   "id": "german-vocabulary-a2",
+   "kind": "deck",
+   "name": "German Vocabulary A2",
+   "description": "618 German A2 vocabulary entries with pronunciation audio, IPA, two translated example sentences with audio, and grammar and usage notes. Practise meaning, recall and plurals with the same interactive card format as the original deck. The AI grader can recognize valid alternative meanings or offer a retry for a fitting synonym. German audio is AI-generated with ElevenLabs.\n\nLicense: free for personal study. Redistribution and commercial use are not authorized.",
+   "author": "Victor Bonato",
+   "tags": [
+    "german",
+    "vocabulary",
+    "a2",
+    "audio",
+    "language"
+   ],
+   "version": "2",
+   "updated": "2026-12-13",
+   "path": "entries/decks/german-vocabulary-a2.json",
+   "bytes": 16665580,
+   "cover": "covers/decks/german-vocabulary-a2.webp",
+   "summary": {
+    "decks": [
+     "German Vocabulary A2"
+    ],
+    "items": 618,
+    "cardTypes": {
+     "de-vocab-market": 618
+    },
+    "types": [
+     {
+      "id": "de-vocab-market",
+      "name": "German vocabulary"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Noun - Substantiv",
+     "Conjunction - Konjunktion",
+     "Adjective - Adjektiv"
+    ]
+   }
+  },
   {
    "id": "piano-hero",
    "kind": "deck",
@@ -107,168 +269,6 @@
      "第一难 · 一",
      "第二难 · 女",
      "第三难 · 天"
-    ]
-   }
-  },
-  {
-   "id": "countries-of-the-world",
-   "kind": "deck",
-   "name": "Geography",
-   "description": "438 places on real maps, in two decks. Countries of the World has all 197 countries (193 UN members, Vatican City, Palestine, Kosovo and Taiwan), one subdeck per continent: Africa 54, Asia 48, Europe 46, North America 23, Oceania 14, South America 12. States and Regions has 241 more, one subdeck per country: States of Brazil 27, States of the United States 51, Prefectures of Japan 47, Provinces and Regions of China 33, Federal Subjects of Russia 83. Every place is asked four ways: name the highlighted one, find it on the map, recall its capital, and name it from its capital. City divisions skip the capital questions that would answer themselves, and a capital shared by two places gets no reverse card. Zoom and drag around; small island nations get a dot you can tap. Names in several languages count, and the countries forgive small typos. Unusual capitals and seats of government are explained after you answer. Alaska and Hawaii sit in insets. Russia covers the 83 internationally recognized federal subjects, without the disputed Ukrainian annexations; China covers 31 mainland divisions plus Hong Kong and Macau, with Taiwan among the countries. Study the whole planet or only the corner you care about. Includes the Country on a map and Regional map and capitals card types. Borders and multilingual names from Natural Earth; country names from mledoze/countries; capital sources are credited on each item.",
-   "author": "Joao Henrique Costa Araujo",
-   "tags": [
-    "geography",
-    "countries",
-    "maps",
-    "world",
-    "capitals",
-    "states",
-    "regions",
-    "brazil",
-    "united-states",
-    "japan",
-    "china",
-    "russia"
-   ],
-   "version": "5",
-   "updated": "2026-12-03",
-   "path": "entries/decks/countries-of-the-world.json",
-   "bytes": 2895065,
-   "cover": "covers/decks/countries-of-the-world.webp",
-   "media": [
-    "media/decks/countries-of-the-world/01-name-the-country-phone.webp",
-    "media/decks/countries-of-the-world/01-name-the-country.webp",
-    "media/decks/countries-of-the-world/02-find-it-on-the-map-phone.webp",
-    "media/decks/countries-of-the-world/02-find-it-on-the-map.webp",
-    "media/decks/countries-of-the-world/03-capitals-phone.webp",
-    "media/decks/countries-of-the-world/03-capitals.webp",
-    "media/decks/countries-of-the-world/04-states-of-brazil-phone.webp",
-    "media/decks/countries-of-the-world/04-states-of-brazil.webp",
-    "media/decks/countries-of-the-world/05-us-state-capitals-phone.webp",
-    "media/decks/countries-of-the-world/05-us-state-capitals.webp",
-    "media/decks/countries-of-the-world/06-provinces-of-china-phone.webp",
-    "media/decks/countries-of-the-world/06-provinces-of-china.webp"
-   ],
-   "summary": {
-    "decks": [
-     "Geography",
-     "Geography::Countries of the World",
-     "Geography::Countries of the World::Africa",
-     "Geography::Countries of the World::Asia",
-     "Geography::Countries of the World::Europe",
-     "Geography::Countries of the World::North America",
-     "Geography::Countries of the World::Oceania",
-     "Geography::Countries of the World::South America",
-     "Geography::States and Regions",
-     "Geography::States and Regions::Federal Subjects of Russia",
-     "Geography::States and Regions::Prefectures of Japan",
-     "Geography::States and Regions::Provinces and Regions of China",
-     "Geography::States and Regions::States of Brazil",
-     "Geography::States and Regions::States of the United States"
-    ],
-    "items": 438,
-    "cardTypes": {
-     "country-map": 197,
-     "region-map": 241
-    },
-    "types": [
-     {
-      "id": "country-map",
-      "name": "Country on a map"
-     },
-     {
-      "id": "region-map",
-      "name": "Regional map and capitals"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Algeria",
-     "Angola",
-     "Benin"
-    ]
-   }
-  },
-  {
-   "id": "german-vocabulary-a1",
-   "kind": "deck",
-   "name": "German Vocabulary A1",
-   "description": "809 German A1 vocabulary entries with pronunciation audio, IPA, two translated example sentences with audio, and grammar and usage notes. Practise meaning, recall and plurals with the same interactive card format as the original deck. The AI grader can recognize valid alternative meanings or offer a retry for a fitting synonym. German audio is AI-generated with ElevenLabs.\n\nLicense: free for personal study. Redistribution and commercial use are not authorized.",
-   "author": "Victor Bonato",
-   "tags": [
-    "german",
-    "vocabulary",
-    "a1",
-    "audio",
-    "language"
-   ],
-   "version": "1",
-   "updated": "2026-12-03",
-   "path": "entries/decks/german-vocabulary-a1.json",
-   "bytes": 20990657,
-   "cover": "covers/decks/german-vocabulary-a1.webp",
-   "media": [
-    "media/decks/german-vocabulary-a1/01-synonym-retry.png"
-   ],
-   "summary": {
-    "decks": [
-     "German Vocabulary A1"
-    ],
-    "items": 809,
-    "cardTypes": {
-     "de-vocab-market": 809
-    },
-    "types": [
-     {
-      "id": "de-vocab-market",
-      "name": "German vocabulary"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Conjunction - Konjunktion",
-     "Pronoun - Pronomen",
-     "Particle - Partikel"
-    ]
-   }
-  },
-  {
-   "id": "german-vocabulary-a2",
-   "kind": "deck",
-   "name": "German Vocabulary A2",
-   "description": "618 German A2 vocabulary entries with pronunciation audio, IPA, two translated example sentences with audio, and grammar and usage notes. Practise meaning, recall and plurals with the same interactive card format as the original deck. The AI grader can recognize valid alternative meanings or offer a retry for a fitting synonym. German audio is AI-generated with ElevenLabs.\n\nLicense: free for personal study. Redistribution and commercial use are not authorized.",
-   "author": "Victor Bonato",
-   "tags": [
-    "german",
-    "vocabulary",
-    "a2",
-    "audio",
-    "language"
-   ],
-   "version": "1",
-   "updated": "2026-12-03",
-   "path": "entries/decks/german-vocabulary-a2.json",
-   "bytes": 16661248,
-   "cover": "covers/decks/german-vocabulary-a2.webp",
-   "summary": {
-    "decks": [
-     "German Vocabulary A2"
-    ],
-    "items": 618,
-    "cardTypes": {
-     "de-vocab-market": 618
-    },
-    "types": [
-     {
-      "id": "de-vocab-market",
-      "name": "German vocabulary"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Noun - Substantiv",
-     "Conjunction - Konjunktion",
-     "Adjective - Adjektiv"
     ]
    }
   },
