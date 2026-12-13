@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-13T00:24:18.915Z",
+ "generated": "2026-12-13T00:29:06.273Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -15,10 +15,10 @@
     "game",
     "songs"
    ],
-   "version": "2",
+   "version": "2.1",
    "updated": "2026-12-13",
    "path": "entries/decks/piano-hero.json",
-   "bytes": 6757152,
+   "bytes": 6757149,
    "cover": "covers/decks/piano-hero.webp",
    "media": [
     "media/decks/piano-hero/01-library-phone.webp",
