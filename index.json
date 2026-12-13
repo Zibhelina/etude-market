@@ -1,13 +1,13 @@
 {
  "etude": "market/1",
- "generated": "2026-12-13T00:30:42.649Z",
+ "generated": "2026-12-13T00:33:09.257Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
    "id": "piano-hero",
    "kind": "deck",
    "name": "Piano Hero",
-   "description": "Learn 48 real songs on the piano one musical section at a time, with falling notes, a 3D grand keyboard, and studio Salamander Grand samples.\n\nEvery song comes in three uncut tiers: Easy plays the complete right-hand melody with synchronized visual and audio auto left hand, Medium adds simplified bass accompaniment, and Hard is the full two-hand score with chords.\n\nPractice each section through Learn (waits for every note with a subtle guide arc), Rhythm (adaptive tempo or full speed), and Listen (current part or full song from start to finish), or jam in Free Play with live chord detection. Works with MIDI keyboards, a two-octave computer keyboard layout, or touch, in English and Brazilian Portuguese.\n\nPiano samples: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0).",
+   "description": "Learn 48 real songs on the piano one musical section at a time, with falling notes, a 3D grand keyboard, and studio Salamander Grand samples.\n\nEvery song comes in three uncut tiers: Easy plays the complete right-hand melody with synchronized visual and audio auto left hand, Medium adds simplified bass accompaniment, and Hard is the full two-hand score with chords.\n\nPractice each section through Learn (waits for every note with a subtle guide arc), Rhythm (adaptive tempo or full speed), and Listen (current part or full song from start to finish), scroll or drag over the falling notes to scrub forward and back, or jam in Free Play with live chord detection. Works with MIDI keyboards, a two-octave computer keyboard layout, or touch, in English and Brazilian Portuguese.\n\nPiano samples: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0).",
    "author": "Joao Henrique Costa Araujo",
    "tags": [
     "piano",
@@ -15,10 +15,10 @@
     "game",
     "songs"
    ],
-   "version": "2.2",
+   "version": "2.3",
    "updated": "2026-12-13",
    "path": "entries/decks/piano-hero.json",
-   "bytes": 6757226,
+   "bytes": 6758965,
    "cover": "covers/decks/piano-hero.webp",
    "media": [
     "media/decks/piano-hero/01-library-phone.webp",
