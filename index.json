@@ -1,8 +1,59 @@
 {
  "etude": "market/1",
- "generated": "2026-12-07T16:14:19.717Z",
+ "generated": "2026-12-13T00:24:18.915Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
+  {
+   "id": "piano-hero",
+   "kind": "deck",
+   "name": "Piano Hero",
+   "description": "Learn 48 real songs on the piano one musical section at a time, with falling notes, a 3D grand keyboard, and studio Salamander Grand samples.\n\nEvery song comes in three uncut tiers: Easy plays the complete right-hand melody with synchronized visual and audio auto left hand, Medium adds simplified bass accompaniment, and Hard is the full two-hand score with chords.\n\nPractice each section through Learn (waits for every note with a subtle guide arc), Rhythm (adaptive tempo or full speed), and Listen (current part or full song from start to finish), or jam in Free Play with live chord detection. Works with MIDI keyboards, a two-octave computer keyboard layout, or touch, in English and Brazilian Portuguese.\n\nPiano samples: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0).",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "piano",
+    "music",
+    "game",
+    "songs"
+   ],
+   "version": "2",
+   "updated": "2026-12-13",
+   "path": "entries/decks/piano-hero.json",
+   "bytes": 6757152,
+   "cover": "covers/decks/piano-hero.webp",
+   "media": [
+    "media/decks/piano-hero/01-library-phone.webp",
+    "media/decks/piano-hero/01-library.webp",
+    "media/decks/piano-hero/02-learn-phone.webp",
+    "media/decks/piano-hero/02-learn.webp",
+    "media/decks/piano-hero/03-in-rhythm-phone.webp",
+    "media/decks/piano-hero/03-in-rhythm.webp",
+    "media/decks/piano-hero/04-for-real-phone.webp",
+    "media/decks/piano-hero/04-for-real.webp",
+    "media/decks/piano-hero/05-unlock-phone.webp",
+    "media/decks/piano-hero/05-unlock.webp",
+    "media/decks/piano-hero/06-three-stars-phone.webp",
+    "media/decks/piano-hero/06-three-stars.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Piano Hero"
+    ],
+    "items": 1,
+    "cardTypes": {
+     "piano-hero": 1
+    },
+    "types": [
+     {
+      "id": "piano-hero",
+      "name": "Piano Hero"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Piano Hero"
+    ]
+   }
+  },
   {
    "id": "hanzi-daoshi",
    "kind": "deck",
@@ -602,57 +653,6 @@
      "symbol",
      "Na comes from the Latin natrium.",
      "K comes from the Latin kalium."
-    ]
-   }
-  },
-  {
-   "id": "piano-hero",
-   "kind": "deck",
-   "name": "Piano Hero",
-   "description": "Learn real songs on the piano one short part at a time. The notes fall toward the keys like in a rhythm game, and every part has three steps: Learn waits for each note, In rhythm slows down by itself when you miss, and For real is full speed. A star on a part opens the next one, and once every part has a star you play the whole song. Each song comes in Easy, Medium and Hard (both hands). Play with your computer keyboard or tap the keys. The piano is the Salamander Grand Piano by Alexander Holm (CC BY 3.0).",
-   "author": "Joao Henrique Costa Araujo",
-   "tags": [
-    "piano",
-    "music",
-    "game",
-    "songs"
-   ],
-   "version": "1",
-   "updated": "2026-11-20",
-   "path": "entries/decks/piano-hero.json",
-   "bytes": 6400446,
-   "cover": "covers/decks/piano-hero.webp",
-   "media": [
-    "media/decks/piano-hero/01-library-phone.webp",
-    "media/decks/piano-hero/01-library.webp",
-    "media/decks/piano-hero/02-learn-phone.webp",
-    "media/decks/piano-hero/02-learn.webp",
-    "media/decks/piano-hero/03-in-rhythm-phone.webp",
-    "media/decks/piano-hero/03-in-rhythm.webp",
-    "media/decks/piano-hero/04-for-real-phone.webp",
-    "media/decks/piano-hero/04-for-real.webp",
-    "media/decks/piano-hero/05-unlock-phone.webp",
-    "media/decks/piano-hero/05-unlock.webp",
-    "media/decks/piano-hero/06-three-stars-phone.webp",
-    "media/decks/piano-hero/06-three-stars.webp"
-   ],
-   "summary": {
-    "decks": [
-     "Piano Hero"
-    ],
-    "items": 1,
-    "cardTypes": {
-     "piano-hero": 1
-    },
-    "types": [
-     {
-      "id": "piano-hero",
-      "name": "Piano Hero"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Piano Hero"
     ]
    }
   },
