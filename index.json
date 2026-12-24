@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T01:39:39.564Z",
+ "generated": "2026-12-24T01:41:45.076Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -92,10 +92,10 @@
     "chords",
     "3d"
    ],
-   "version": "2.1",
+   "version": "2.2",
    "updated": "2026-12-24",
    "path": "entries/types/piano-grand-3d.json",
-   "bytes": 753417,
+   "bytes": 750047,
    "summary": {
     "types": [
      {
@@ -136,10 +136,10 @@
     "music-theory",
     "3d"
    ],
-   "version": "2.1",
+   "version": "2.2",
    "updated": "2026-12-24",
    "path": "entries/decks/piano.json",
-   "bytes": 1156355,
+   "bytes": 1152985,
    "cover": "covers/decks/piano.webp",
    "summary": {
     "decks": [
@@ -1824,10 +1824,10 @@
     "language",
     "webgl"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "updated": "2026-12-23",
    "path": "entries/types/lantern-words.json",
-   "bytes": 42241,
+   "bytes": 42375,
    "summary": {
     "types": [
      {
@@ -1864,10 +1864,10 @@
     "game",
     "language"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "updated": "2026-12-23",
    "path": "entries/decks/lantern-words-japanese.json",
-   "bytes": 124987,
+   "bytes": 125121,
    "cover": "covers/decks/lantern-words-japanese.webp",
    "summary": {
     "decks": [
