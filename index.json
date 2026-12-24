@@ -1,13 +1,13 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T00:42:14.922Z",
+ "generated": "2026-12-24T01:03:32.131Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
    "id": "chess",
    "kind": "deck",
    "name": "Chess",
-   "description": "A tactile 3D chess course on a sculpted walnut and travertine board, with 1-click 2D toggle and 435 cards from naming squares to classic sacrifices and rook endgames.\n\nPick pieces up and drag them with hover physics, or tap to move. Legal square dots, check halos, castling, en passant, and a full Q/R/B/N pawn promotion picker are built in. Wrong moves gently bounce back with constructive feedback before you lose the position, and after solving you can step through the full SAN line move by move.\n\n0 Featured Studio Tactics: 25 handcrafted tactical masterpieces — beginning with \"Trapped by his own army\" — spanning Philidor's Legacy, Opera Mate, Anastasia's Mate, Boden's Mate, Arabian Mate, Legal's Mate, Greek Gift, Damiano's Mate, knight underpromotion, en passant mate, and castling mate.\n\n1 The board: 4 coordinate drills that pick a new square every time, to find or to name, from White's and Black's perspective.\n\n2 Rules: 16 multiple-choice questions on castling, en passant, promotion, draws, and algebraic notation.\n\n3 Mate in one: 60 puzzles, easiest first.\n\n4 Mate in two: 50 two-move forcing checkmates.\n\n5 Tactics: 175 puzzles — 25 each of fork, pin, skewer, discovered attack, loose pieces, back-rank mate, and removing the defender.\n\n6 Endgames: 45 cards — 5 tablebase-checked king-and-pawn essentials plus 20 pawn and 20 rook endgame puzzles.\n\n7 Openings: 20 lines played from move one across 12 main openings and 8 classic traps.\n\n8 Mixed: 40 unthemed puzzles where spotting the motif is up to you.\n\nThe 365 core puzzles come from the Lichess puzzle database (database.lichess.org, CC0), filtered to popularity >= 90 and >= 2,000 plays. Every line is verified programmatically with python-chess. Includes the upgraded Chess puzzle (chess-line) 3D/2D card type.",
+   "description": "A tactile 3D chess course on a sculpted walnut and travertine board, with 1-click 2D toggle and 435 cards from naming squares to classic sacrifices and rook endgames.\n\nPick pieces up and drag them with hover physics, or tap to move. Legal square dots, check halos, castling, en passant, and a full Q/R/B/N pawn promotion picker are built in. Wrong moves gently bounce back with constructive feedback before you lose the position, and after solving you can step through the full SAN line move by move.\n\n0 Featured Studio Tactics: 25 handcrafted tactical masterpieces — beginning with \"Trapped by his own army\" — spanning Philidor's Legacy, Opera Mate, Anastasia's Mate, Boden's Mate, Arabian Mate, Legal's Mate, Greek Gift, Damiano's Mate, knight underpromotion, en passant mate, and castling mate.\n\n1 The board: 4 coordinate drills that pick a new square every time, to find or to name, from White's and Black's perspective.\n\n2 Rules: 16 multiple-choice questions on castling, en passant, promotion, draws, and algebraic notation.\n\n3 Mate in one: 60 puzzles, easiest first.\n\n4 Mate in two: 50 two-move forcing checkmates.\n\n5 Tactics: 175 puzzles — 25 each of fork, pin, skewer, discovered attack, loose pieces, back-rank mate, and removing the defender.\n\n6 Endgames: 45 cards — 5 tablebase-checked king-and-pawn essentials plus 20 pawn and 20 rook endgame puzzles.\n\n7 Openings: 20 lines played from move one across 12 main openings and 8 classic traps.\n\n8 Mixed: 40 unthemed puzzles where spotting the motif is up to you.\n\nThe 365 core puzzles come from the Lichess puzzle database (database.lichess.org, CC0), filtered to popularity >= 90 and >= 2,000 plays. Every line is verified programmatically with python-chess. 2D pieces: Cburnett Staunton (CC BY-SA 3.0). Includes the upgraded Chess puzzle (chess-line) 3D/2D card type.",
    "author": "Joao Henrique Costa Araujo",
    "tags": [
     "chess",
@@ -18,10 +18,10 @@
     "openings",
     "3d"
    ],
-   "version": "2.1",
+   "version": "2.2",
    "updated": "2026-12-24",
    "path": "entries/decks/chess.json",
-   "bytes": 1722204,
+   "bytes": 1728546,
    "cover": "covers/decks/chess.webp",
    "media": [
     "media/decks/chess/01-mate-in-one-phone.webp",
