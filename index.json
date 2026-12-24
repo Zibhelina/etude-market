@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T02:44:04.793Z",
+ "generated": "2026-12-24T03:18:55.074Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -2475,6 +2475,57 @@
    }
   },
   {
+   "id": "piano-hero",
+   "kind": "deck",
+   "name": "Piano Hero",
+   "description": "Master 48 real songs on the piano with clear section-by-section progressions, instant full-song play, four switchable interfaces, and a Freedom Studio with recording and MIDI export.\n\nEvery song opens to a Song Progression Hub showing all three uncut arrangements (Melody with auto left hand, Harmony with simplified bass, and full two-hand Concert) and every phrase with preview audio and star mastery. Jump straight into any part or play the full song from start to finish.\n\nSwitch live between four studio interfaces at any time: Grand 3D (interactive Three.js concert grand piano with liquid glass chrome), Atelier (warm conservatory paper & charcoal print), Zen Glass (full-bleed midnight highway with auto-dimming glass pills), and Classic.\n\nPractice in Learn (waits for every note with guide arcs), Rhythm (adaptive tempo or full speed), or Listen, or switch to Freedom Studio with 10 scale guides, metronome, sustain latch, live chord detection, saved recordings, and standard MIDI (.mid) export. Works with MIDI keyboards, computer keyboard, or touch, in English and Brazilian Portuguese.\n\nPiano samples: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0).",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "piano",
+    "music",
+    "game",
+    "songs"
+   ],
+   "version": "3.0",
+   "updated": "2026-12-23",
+   "path": "entries/decks/piano-hero.json",
+   "bytes": 7605974,
+   "cover": "covers/decks/piano-hero.webp",
+   "media": [
+    "media/decks/piano-hero/01-library-phone.webp",
+    "media/decks/piano-hero/01-library.webp",
+    "media/decks/piano-hero/02-learn-phone.webp",
+    "media/decks/piano-hero/02-learn.webp",
+    "media/decks/piano-hero/03-in-rhythm-phone.webp",
+    "media/decks/piano-hero/03-in-rhythm.webp",
+    "media/decks/piano-hero/04-for-real-phone.webp",
+    "media/decks/piano-hero/04-for-real.webp",
+    "media/decks/piano-hero/05-unlock-phone.webp",
+    "media/decks/piano-hero/05-unlock.webp",
+    "media/decks/piano-hero/06-three-stars-phone.webp",
+    "media/decks/piano-hero/06-three-stars.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Piano Hero"
+    ],
+    "items": 1,
+    "cardTypes": {
+     "piano-hero": 1
+    },
+    "types": [
+     {
+      "id": "piano-hero",
+      "name": "Piano Hero"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Piano Hero"
+    ]
+   }
+  },
+  {
    "id": "sakura-washi",
    "kind": "theme",
    "name": "Sakura Washi",
@@ -2881,57 +2932,6 @@
      "Noun - Substantiv",
      "Conjunction - Konjunktion",
      "Adjective - Adjektiv"
-    ]
-   }
-  },
-  {
-   "id": "piano-hero",
-   "kind": "deck",
-   "name": "Piano Hero",
-   "description": "Learn 48 real songs on the piano one musical section at a time, with falling notes, a 3D grand keyboard, and studio Salamander Grand samples.\n\nEvery song comes in three uncut tiers: Easy plays the complete right-hand melody with synchronized visual and audio auto left hand, Medium adds simplified bass accompaniment, and Hard is the full two-hand score with chords.\n\nPractice each section through Learn (waits for every note with a subtle guide arc), Rhythm (adaptive tempo or full speed), and Listen (current part or full song from start to finish), scroll or drag over the falling notes to scrub forward and back, or jam in Free Play with live chord detection. Works with MIDI keyboards, a two-octave computer keyboard layout, or touch, in English and Brazilian Portuguese.\n\nPiano samples: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0).",
-   "author": "Joao Henrique Costa Araujo",
-   "tags": [
-    "piano",
-    "music",
-    "game",
-    "songs"
-   ],
-   "version": "2.7",
-   "updated": "2026-12-13",
-   "path": "entries/decks/piano-hero.json",
-   "bytes": 6796230,
-   "cover": "covers/decks/piano-hero.webp",
-   "media": [
-    "media/decks/piano-hero/01-library-phone.webp",
-    "media/decks/piano-hero/01-library.webp",
-    "media/decks/piano-hero/02-learn-phone.webp",
-    "media/decks/piano-hero/02-learn.webp",
-    "media/decks/piano-hero/03-in-rhythm-phone.webp",
-    "media/decks/piano-hero/03-in-rhythm.webp",
-    "media/decks/piano-hero/04-for-real-phone.webp",
-    "media/decks/piano-hero/04-for-real.webp",
-    "media/decks/piano-hero/05-unlock-phone.webp",
-    "media/decks/piano-hero/05-unlock.webp",
-    "media/decks/piano-hero/06-three-stars-phone.webp",
-    "media/decks/piano-hero/06-three-stars.webp"
-   ],
-   "summary": {
-    "decks": [
-     "Piano Hero"
-    ],
-    "items": 1,
-    "cardTypes": {
-     "piano-hero": 1
-    },
-    "types": [
-     {
-      "id": "piano-hero",
-      "name": "Piano Hero"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Piano Hero"
     ]
    }
   },
