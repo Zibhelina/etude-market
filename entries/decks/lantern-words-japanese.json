@@ -1,0 +1,2435 @@
+{
+  "etudeMarket": 1,
+  "kind": "deck",
+  "id": "lantern-words-japanese",
+  "name": "Lantern Words: Travel Japanese",
+  "description": "Learn essential Travel Japanese for Kyoto and your first trip to Japan through the playable Lantern Words night-river mini-game and focused FSRS flashcards.\n\nPlay six bespoke Lantern Words stages rendered with a four-ink Risograph WebGL2 night-river shader: warm paper lanterns rise above shimmering water carrying Japanese kanji and kana words, with gentle wrong-catch whisper hints, an optional kana and romaji reading assist toggle, mute-by-default pentatonic bell chimes, full keyboard support and end-of-round word summaries.\n\nBuild lasting recall across five structured chapters pairing interactive river stages with 80 atomic recognition, multiple-choice and typed-answer flashcards:\n\n1 First Trip Essentials — twelve core sign, map and everyday words (水, 駅, 橋, 地図, 出口, 電車) plus first-day sentences.\n\n2 Trains & Getting Around — ticket gates (改札), transfers (乗り換え), Shinkansen, airports, platform counters and compass exits (北, 南, 東, 西).\n\n3 Food, Cafes & Ordering — matcha, tea, water, asking for the bill (お会計), reservations, chopsticks etiquette and dining phrases.\n\n4 Kyoto Temples & Seasons — autumn maple leaves (紅葉 momiji), cherry blossoms (桜), Buddhist temples vs. Shinto shrines, torii gates, gardens, rivers and paper lanterns (提灯).\n\n5 Politeness & Everyday Phrases — versatile expressions (ありがとう, すみません, お願いします, 大丈夫, わかりました) plus an eight-word Grand Kyoto River capstone stage.\n\nShips with the Kyoto Autumn deck skin and the reusable Lantern Words card type so you can create your own night-river vocabulary stages for any language.",
+  "author": "Joao Henrique Costa Araujo",
+  "tags": [
+    "japanese",
+    "kyoto",
+    "travel",
+    "kanji",
+    "vocabulary",
+    "game",
+    "language"
+  ],
+  "version": "1.0",
+  "updated": "2026-12-23",
+  "content": {
+    "etude": "pack/1",
+    "name": "Lantern Words: Travel Japanese",
+    "description": "Learn essential Travel Japanese for Kyoto and your first trip to Japan through the playable Lantern Words night-river mini-game and focused FSRS flashcards.\n\nPlay six bespoke Lantern Words stages rendered with a four-ink Risograph WebGL2 night-river shader: warm paper lanterns rise above shimmering water carrying Japanese kanji and kana words, with gentle wrong-catch whisper hints, an optional kana and romaji reading assist toggle, mute-by-default pentatonic bell chimes, full keyboard support and end-of-round word summaries.\n\nBuild lasting recall across five structured chapters pairing interactive river stages with 80 atomic recognition, multiple-choice and typed-answer flashcards:\n\n1 First Trip Essentials — twelve core sign, map and everyday words (水, 駅, 橋, 地図, 出口, 電車) plus first-day sentences.\n\n2 Trains & Getting Around — ticket gates (改札), transfers (乗り換え), Shinkansen, airports, platform counters and compass exits (北, 南, 東, 西).\n\n3 Food, Cafes & Ordering — matcha, tea, water, asking for the bill (お会計), reservations, chopsticks etiquette and dining phrases.\n\n4 Kyoto Temples & Seasons — autumn maple leaves (紅葉 momiji), cherry blossoms (桜), Buddhist temples vs. Shinto shrines, torii gates, gardens, rivers and paper lanterns (提灯).\n\n5 Politeness & Everyday Phrases — versatile expressions (ありがとう, すみません, お願いします, 大丈夫, わかりました) plus an eight-word Grand Kyoto River capstone stage.\n\nShips with the Kyoto Autumn deck skin and the reusable Lantern Words card type so you can create your own night-river vocabulary stages for any language.",
+    "decks": [
+      {
+        "name": "Travel Japanese",
+        "description": "Learn essential travel Japanese for Kyoto and your first trip to Japan through the Lantern Words night-river mini-game and focused FSRS flashcards.",
+        "config": {
+          "skin": "skin:kyoto-autumn"
+        }
+      },
+      {
+        "name": "Travel Japanese::1 First Trip Essentials",
+        "description": "Twelve core sign, map and everyday words from your first day in Japan — starting with the Lantern Words river stage and quick recognition cards."
+      },
+      {
+        "name": "Travel Japanese::2 Trains & Getting Around",
+        "description": "Navigate stations, ticket gates, transfers, Shinkansen platforms, airports and compass directions with confidence."
+      },
+      {
+        "name": "Travel Japanese::3 Food, Cafes & Ordering",
+        "description": "Order tea, water and Kyoto specialties, read key menu words, ask for the bill and master dining etiquette."
+      },
+      {
+        "name": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "description": "Recognize autumn maple leaves (momiji), cherry blossoms, Buddhist temples, Shinto shrines, torii gates, gardens and festival lanterns."
+      },
+      {
+        "name": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "description": "Essential polite expressions for thanking, excusing yourself, requesting, confirming and navigating daily encounters, plus a Grand Kyoto River review."
+      }
+    ],
+    "types": [
+      {
+        "id": "lantern-words",
+        "name": "Lantern Words",
+        "description": "A quiet night on a Japanese river. Read the English word, then catch the paper lantern that carries it before it drifts on.",
+        "fitScreen": true,
+        "showVerdict": false,
+        "titleField": "title",
+        "fields": [
+          {
+            "name": "title",
+            "kind": "text",
+            "required": true
+          },
+          {
+            "name": "subtitle",
+            "kind": "text",
+            "required": false,
+            "description": "Optional stage label, e.g. \"Stage 1 · First Trip Essentials\"."
+          },
+          {
+            "name": "words",
+            "kind": "list",
+            "required": true,
+            "description": "kanji | kana | romaji | meaning (or word | reading | meaning), one per line. Up to 16 entries."
+          },
+          {
+            "name": "count",
+            "kind": "number",
+            "required": false,
+            "default": 6,
+            "description": "How many words to catch in a round (3 to 12)."
+          }
+        ],
+        "grader": {
+          "kind": "script",
+          "code": "const total = key.order.length || 1;\n\n// The promo card answered with a bare list of words.\nif (Array.isArray(answer)) {\n  const right = key.order.filter((w, i) => answer[i] === w).length;\n  return { score: right / total, details: { accuracy: Math.round((right / total) * 100), caught: right, total, mistakes: total - right, seconds: 0 } };\n}\n\nconst a = answer && typeof answer === \"object\" ? answer : {};\nconst isCaught = (w, i) => Array.isArray(a.caught) && a.caught[i] === w;\nconst caughtCount = key.order.filter(isCaught).length;\nconst firstTryCount = key.order.filter((w, i) => isCaught(w, i) && a.firstTry?.[i] === true).length;\nconst mistakes = Math.max(0, Number(a.mistakes) || 0);\n\nlet score;\nif (caughtCount < total) score = 0.5 * (caughtCount / total);\nelse {\n  score = firstTryCount / total;\n  if (mistakes > 0 && score === 1) score = Math.max(0, (total - Math.min(total, mistakes)) / total);\n}\n\nconst sec = Math.max(0, Number(a.elapsedMs) || 0) / 1000;\nreturn {\n  score: Number(score.toFixed(4)),\n  details: { accuracy: Math.round(score * 100), caught: caughtCount, total, mistakes, seconds: Number(sec.toFixed(1)) },\n};\n"
+        },
+        "metrics": [
+          {
+            "key": "accuracy",
+            "label": "First-try accuracy",
+            "unit": "%",
+            "better": "higher",
+            "digits": 0
+          },
+          {
+            "key": "seconds",
+            "label": "Round time",
+            "unit": "s",
+            "better": "lower",
+            "digits": 1
+          }
+        ],
+        "prepare": "const lines = Array.isArray(fields.words) ? fields.words : String(fields.words ?? \"\").split(\"\\n\");\nconst parsed = lines\n  .map(line => String(line ?? \"\").split(\"|\").map(s => s.trim()))\n  .map(p => p.length >= 4 ? { word: p[0], kana: p[1], romaji: p[2], meaning: p[3] }\n    : p.length === 3 ? { word: p[0], kana: \"\", romaji: p[1], meaning: p[2] }\n    : null)\n  .filter(e => e && e.word && e.meaning)\n  .slice(0, 16);\n\n// The first n words are asked; whatever is left over only floats by.\nconst n = Math.max(3, Math.min(12, Math.min(parsed.length, Number(fields.count) || 6)));\nconst targetIndices = parsed.slice(0, n).map((_, i) => i);\nconst shuffled = rng.shuffle(targetIndices);\nconst askOrder = Array.isArray(shuffled) ? shuffled : targetIndices; // works whether shuffle copies or sorts in place\n\nreturn {\n  view: { title: fields.title || \"Lantern Words\", subtitle: fields.subtitle || \"\", entries: parsed, askOrder },\n  key: { order: askOrder.map(i => parsed[i].word), entries: askOrder.map(i => parsed[i]) },\n};\n",
+        "demo": "return { caught: key.order, firstTry: key.order.map(() => true), mistakes: 0, elapsedMs: 11800 };\n",
+        "template": {
+          "html": "<div id=\"stage\" role=\"group\" aria-label=\"Night river. Catch the lantern that carries the word. Keys 1, 2 and 3 pick a lantern.\">\n  <canvas aria-hidden=\"true\"></canvas>\n  <div class=\"labels\" aria-hidden=\"true\"><span lang=\"ja\"></span><span lang=\"ja\"></span><span lang=\"ja\"></span></div>\n  <div class=\"hud-top\">\n    <div class=\"tools\">\n      <button type=\"button\" class=\"pill assist\" title=\"Reading assist (H)\"></button>\n      <button type=\"button\" class=\"pill sound\" title=\"Sound (M)\">\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n          <path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z\"/>\n          <g class=\"on\"><path d=\"M15.5 9.2a4 4 0 0 1 0 5.6\"/><path d=\"M18 6.7a7.5 7.5 0 0 1 0 10.6\"/></g>\n          <g class=\"off\"><path d=\"M16 9.7l4.6 4.6\"/><path d=\"M20.6 9.7L16 14.3\"/></g>\n        </svg>\n      </button>\n    </div>\n    <div class=\"prompt\">\n      <p class=\"stage-label\"></p>\n      <h1 class=\"ask\" aria-live=\"polite\"></h1>\n      <div class=\"lights\" role=\"img\"></div>\n    </div>\n  </div>\n  <p class=\"whisper\" role=\"status\"></p>\n  <div class=\"summary\" hidden>\n    <section class=\"paper\" aria-label=\"Round summary\">\n      <header>\n        <h2></h2>\n        <p class=\"metric\"></p>\n      </header>\n      <ul></ul>\n      <button type=\"button\" class=\"replay\">Replay river</button>\n    </section>\n  </div>\n  <p class=\"fallback\" hidden></p>\n</div>\n",
+          "css": "html, body { margin: 0 !important; padding: 0 !important; overflow: hidden; background: transparent; }\n#card { display: block; padding: 0; margin: 0; max-width: none; user-select: none; -webkit-user-select: none; }\n\n#stage {\n  --cream: #F6E9D6;\n  --parchment: rgba(246, 233, 214, 0.78);\n  --night: 13, 39, 45;\n  --pad-y: clamp(16px, 3vw, 44px);\n  --pad-x: clamp(16px, 4vw, 60px);\n  --mincho: \"Noto Serif CJK JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif;\n  position: relative; width: 100%; overflow: hidden; background: #0c2d34; color: var(--cream);\n  font-family: Inter, var(--font-sans, system-ui), sans-serif;\n  touch-action: none; -webkit-tap-highlight-color: transparent;\n}\n#stage *, #stage *::before { box-sizing: border-box; }\n#stage [hidden] { display: none; }\n#stage p, #stage h1, #stage h2, #stage ul { margin: 0; padding: 0; }\n#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }\n\n/* ---- prompt, progress, tools */\n.hud-top {\n  position: absolute; inset: 0 0 auto; padding: var(--pad-y) var(--pad-x);\n  display: flex; align-items: flex-start; gap: 24px; pointer-events: none;\n}\n.prompt { flex: 1; min-width: 0; transition: opacity .3s; }\n.done .prompt { opacity: 0; }\n.stage-label { font-size: clamp(12px, 1.2vw, 16px); line-height: 1.35; font-weight: 500; color: var(--cream); text-shadow: 0 0 8px rgba(var(--night), .7); }\n#stage .ask {\n  width: fit-content; max-width: 100%; margin-top: 4px; color: var(--cream);\n  font: 600 clamp(36px, 5.4vw, 88px)/1.08 Inter, var(--font-sans, system-ui), sans-serif;\n  letter-spacing: -0.035em; overflow-wrap: break-word; text-wrap: balance;\n  text-shadow: 0 0 18px rgba(var(--night), .55);\n}\n#stage .ask.long { font-size: clamp(32px, 3.8vw, 60px); }\n#stage .ask.longer { font-size: clamp(24px, 2.8vw, 44px); letter-spacing: -0.025em; }\n#stage.short .ask { font-size: clamp(28px, 3.4vw, 60px); }\n\n.lights { display: flex; flex-wrap: wrap; gap: clamp(8px, .8vw, 12px); margin-top: clamp(12px, 1.3vw, 18px); }\n.lights i { width: clamp(11px, 1.05vw, 15px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(246, 233, 214, .45); transition: background-color .28s, border-color .28s, box-shadow .28s; }\n.lights .clean { border-color: #FFE9CC; background: radial-gradient(circle at 50% 58%, #FFF6E6 20%, #FBD3A8 100%); box-shadow: 0 0 9px 2px rgba(252, 190, 134, .55); }\n.lights .retry { border-color: #D39A55; background: #C98D49; }\n\n.tools { order: 2; display: flex; gap: 8px; flex: none; pointer-events: auto; transition: opacity .25s; }\n.done .tools { opacity: 0; pointer-events: none; }\n.pill {\n  min-width: 40px; height: 40px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center;\n  font: 500 14px/1 Inter, var(--font-sans, system-ui), sans-serif; color: var(--cream); white-space: nowrap; cursor: pointer;\n  background: rgba(8, 22, 26, .74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);\n  border: 1px solid rgba(246, 233, 214, .38); border-radius: 999px; transition: background-color .15s, border-color .15s;\n}\n.pill.sound { width: 40px; padding: 0; }\n.pill svg { display: block; }\n.pill[aria-pressed=\"true\"] .off, .pill[aria-pressed=\"false\"] .on { display: none; }\n.pill:hover, .replay:hover { background: rgba(var(--night), .78); border-color: rgba(246, 233, 214, .6); }\n.pill:focus:not(:focus-visible), .replay:focus:not(:focus-visible) { outline: none; }\n.pill:focus-visible, .replay:focus-visible { outline: 1px solid var(--cream); outline-offset: 2px; }\n\n/* ---- readings under the lanterns, and the whisper after a wrong catch */\n.labels { position: absolute; inset: 0; pointer-events: none; }\n.labels span {\n  position: absolute; left: 0; top: 0; width: max-content; padding: 3px 9px 4px; border-radius: 10px; opacity: 0;\n  font-size: 13px; line-height: 1.2; font-weight: 500; text-align: center; overflow-wrap: anywhere; color: var(--cream); background: rgba(var(--night), .66);\n}\n.whisper {\n  position: absolute; left: var(--pad-x); bottom: var(--pad-y); max-width: calc(100% - 2 * var(--pad-x) - 52px); pointer-events: none;\n  font-size: clamp(14px, 1.2vw, 17px); line-height: 1.4; color: var(--cream); opacity: 0; transform: translateY(4px); transition: opacity .16s ease-out, transform .16s ease-out;\n}\n#stage .whisper { padding: 8px 14px; background: rgba(8, 22, 26, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(246, 233, 214, .28); border-radius: 10px; }\n#stage .whisper.show { opacity: 1; transform: none; }\n.short .whisper { bottom: auto; top: calc(var(--hud-bottom, 120px) + 8px); }\n\n/* ---- the summary */\n.summary { position: absolute; inset: 0; padding: 24px 28px; display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); pointer-events: none; }\n@media (min-width: 641px) {\n  #stage.done { border-radius: 14px; }\n}\n.paper {\n  width: 100%; max-width: 640px; max-height: 100%; min-height: 0; padding: clamp(16px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 14px; pointer-events: auto;\n  background: rgba(13, 39, 45, .88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);\n  border: 1px solid rgba(246, 233, 214, .24); border-radius: 14px; color: #F6E9D6; animation: settle .36s cubic-bezier(.2, .7, .2, 1);\n}\n@keyframes settle { from { opacity: 0; transform: translateY(10px); } }\n#stage .paper h2 { font: 600 clamp(18px, 1.8vw, 22px)/1.25 Inter, var(--font-sans, system-ui), sans-serif; letter-spacing: -.015em; color: var(--cream); overflow-wrap: anywhere; }\n#stage .metric { margin-top: 3px; font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--parchment); }\n.paper ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }\n.paper li { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) 10px; align-items: center; column-gap: 12px; min-width: 0; padding: 5px 2px; border-top: 1px solid rgba(246, 233, 214, .14); }\n.paper li b { min-width: 3.1em; max-width: 7em; font: 600 18px/1.2 var(--mincho); color: var(--cream); overflow-wrap: anywhere; }\n.paper li span { min-width: 0; overflow-wrap: anywhere; }\n.paper li small { display: block; font-size: 12px; line-height: 15px; color: var(--parchment); }\n.paper li em { display: block; font-style: normal; font-size: 14px; line-height: 17px; color: var(--cream); }\n.paper li i { width: 8px; height: 8px; border-radius: 50%; }\n.paper li .clean { background: #FBD3A8; box-shadow: 0 0 6px 1px rgba(252, 190, 134, .5); }\n.paper li .retry { border: 1px solid rgba(246, 233, 214, .6); }\n.paper li .missed { height: 1px; border-radius: 0; background: rgba(246, 233, 214, .6); }\n.replay { align-self: center; flex: none; min-height: 40px; padding: 0 20px; font: 500 14px/1 Inter, var(--font-sans, system-ui), sans-serif; color: var(--cream); background: transparent; border: 1px solid rgba(246, 233, 214, .35); border-radius: 999px; cursor: pointer; }\n\n.fallback { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: 17px; line-height: 1.5; }\n#stage .fallback { padding: 32px; }\n\n/* On a phone the stage label sits beside the tools and the word takes the full width below them. */\n@media (max-width: 640px) {\n  .hud-top { display: block; padding-top: max(var(--pad-y), 16px); }\n  .tools { float: right; margin-left: 12px; }\n  .stage-label { min-height: 40px; display: flow-root; }\n  #stage .ask { clear: both; padding-top: 4px; }\n  .labels span { font-size: 12px; padding: 2px 7px 3px; }\n  .summary { padding: 52px 16px 76px; }\n}\n@media (max-width: 519px) {\n  .paper { gap: 10px; }\n  .paper ul { grid-template-columns: minmax(0, 1fr); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .paper { animation: none; }\n  .prompt, .whisper, .lights i { transition: none; }\n}\n",
+          "js": "var __card=(()=>{var _e=Object.defineProperty;var it=Object.getOwnPropertyDescriptor;var lt=Object.getOwnPropertyNames;var ct=Object.prototype.hasOwnProperty;var ft=(n,o)=>{for(var t in o)_e(n,t,{get:o[t],enumerable:!0})},mt=(n,o,t,l)=>{if(o&&typeof o==\"object\"||typeof o==\"function\")for(let p of lt(o))!ct.call(n,p)&&p!==t&&_e(n,p,{get:()=>o[p],enumerable:!(l=it(o,p))||l.enumerable});return n};var ht=n=>mt(_e({},\"__esModule\",{value:!0}),n);var Rt={};ft(Rt,{default:()=>Mt});var T=(n,o=0,t=1)=>Math.min(t,Math.max(o,n)),J=n=>(n=T(n),n*n*n*(n*(6*n-15)+10));var Q=14,C=604,ut=`#version 300 es\nprecision highp float; in vec2 v; out vec4 o; uniform sampler2D grain, land, glyph; uniform vec2 res; uniform float U, T, warm; uniform vec4 L[${Q}], M[${Q}];\n// L: x, y, size, tilt.  M: glow, glyph (-1: none), where it meets the water, presence.\nfloat h1(float n){ return fract(sin(n * 127.1) * 43758.5453); }\nfloat h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1,0)), f.x), mix(h2(i + vec2(0,1)), h2(i + vec2(1,1)), f.x), f.y); }\nfloat G(vec2 p, vec2 s){ return texture(grain, (p + s) / 640.).r; }\nfloat ink(float tone, float g, float w){ return clamp(smoothstep(g - w, g + w, tone * (1. + 2. * w) - w), 0., 1.); }\nfloat sd(vec2 q){ q.x /= 1. - .085 * q.y / 92.; vec2 a = abs(q) / vec2(76., 92.); float k = pow(pow(a.x, 2.7) + pow(a.y, 3.3), .33); return (k - 1.) * 78.; }\nvoid main(){\n  vec2 p = vec2(v.x, 1. - v.y) * res / U; p.x -= (res.x / U - 1920.) * .5; float px = 1. / U;\n  vec2 lu = vec2(p.x / 1920., p.y / 1080.);\n  vec4 ln = texture(land, lu), l2 = texture(land, lu + vec2(1.6, -1.1) / vec2(1920., 1080.));    // the second drum sits a little off\n  // A narrow screen would crop both reed beds away, so there the near bank is drawn in to the visible edges.\n  float hw = res.x / U * .5; if (hw < 560.) { float f = max(1., 525. / hw), de = (hw - abs(p.x - 960.)) * f; ln.b = textureLod(land, vec2(p.x < 960. ? de : 1920. - de, p.y) / vec2(1920., 1080.), max(0., log2(px * 1.5 * f))).b; }\n  float water = smoothstep(-1., 1., p.y - ${C}.), depth = clamp((p.y - ${C}.) / 476., 0., 1.);\n  // ---- the two blues\n  float up = clamp(p.y / ${C}., 0., 1.), lamp = exp(-length((p - vec2(150., 40.)) * vec2(.8, 1.)) / 560.);\n  float sky = .99 - .50 * pow(up, 2.6) - .30 * lamp + (n2(p * vec2(.0024, .010) + 3.) - .5) * .16 * up;\n  float after = pow(up, 5.6) * (.80 + .38 * exp(-abs(p.x - 1180.) / 620.)) * (1. - water);      // what is left of the sunset\n  // Water: long flat strokes, wide near us, thin by the far bank.\n  float zz = 1. / (.09 + depth); vec2 w = vec2(p.x * .0042 * zz * .62, zz * 5.2); float t = T * .32;\n  float wv = n2(w * vec2(1., 3.) + vec2(t * .7, -t * .6)) * .6 + n2(w * vec2(2.1, 6.5) + vec2(-t * .9, t * .5)) * .4;\n  float riv = .60 + .36 * depth + (wv - .5) * (.62 - .22 * depth) - .16 * exp(-length((p - vec2(360., 720.)) * vec2(.5, 1.)) / 320.);\n  float K = mix(sky, riv, water), Te = 1.; float P = after * .95, R = after * after * .22;\n  P += water * exp(-depth * 9.) * .42 * smoothstep(.42, .7, wv) * (.5 + .5 * exp(-abs(p.x - 1180.) / 620.)); Te -= .78 * P; K -= P * .7;\n  // Hills, the bridge, windows; reeds come last.\n  K = mix(K, .80, ln.r * .92); Te = mix(Te, 1., ln.r); P *= 1. - ln.r; R *= 1. - ln.r; K = mix(K, 1.12, smoothstep(.55, .95, ln.r));\n  float win = ln.g; Te -= win; K -= win * 1.3; P += win * .62; R += win * .10;\n  K = mix(K, K - .12, water * ln.r);\n  // ---- light from every lantern: air first, then the river\n  float halo = 0., ref = 0.;\n  for (int i = 0; i < ${Q}; i++) { vec4 l = L[i], m = M[i]; if (m.w <= 0.) continue; float g = m.x * m.w; vec2 q = p - l.xy; float d = max(0., sd(q / l.z) * l.z);\n    halo += g * (.62 * exp(-d / (30. * l.z)) + .30 * exp(-d / (120. * l.z)) + .05 * exp(-d / 330.)) * mix(1., .35, water * step(l.y + 60. * l.z, p.y));\n    if (water > 0.) { float high = max(0., m.z - l.y), my = m.z + high * .55, wob = (wv - .5) * (26. + 130. * depth), wd = (46. + 26. * depth) * l.z;\n      float col = exp(-pow((p.x - l.x + wob) / wd, 2.)), run = exp(-pow((p.y - my) / ((92. + high * .45) * l.z), 2.)), cut = smoothstep(.36, .62, wv + .10 * run);\n      ref += g * col * run * cut * 1.05 / (1. + high * .0032) + g * exp(-pow((p.x - l.x + wob) / (wd * 2.9), 2.)) * run * .16; } }\n  ref *= water * (1. - ln.b); halo *= 1. - .75 * ln.b;\n  float lit = 1. - exp(-(halo * 1.15 + ref * 1.35)); lit += warm * .10 * (1. - water) * (1. - up * .4);\n  Te -= lit * 1.02; K -= lit * 1.22; P += lit * .74 * (1. - .25 * lit); R += lit * lit * .10 * (1. - lit);\n  // ---- stars\n  vec2 sc = floor(p / 92.), sf = p - (sc + .5) * 92. - (vec2(h2(sc + 3.), h2(sc + 9.)) - .5) * 70.; float star = step(.63, h2(sc)) * (1. - smoothstep(1.1, 2.3 + px, length(sf) / (.6 + .7 * h2(sc + 5.)))) * (1. - smoothstep(330., 470., p.y)) * (1. - ln.r) * step(.5, h2(sc + 1.) + .28); Te -= star * .8; K -= star * 1.2;\n  // ---- reeds on the near bank\n  K = mix(K, 1.2, ln.b); Te = mix(Te, 1., ln.b); P *= 1. - ln.b * .9; R *= 1. - ln.b;\n  // ---- the lanterns themselves, far ones first\n  float body = 0., word = 0., wash = 0., paper = 0.;\n  for (int i = 0; i < ${Q}; i++) { vec4 l = L[i], m = M[i]; if (m.w <= 0.) continue; float c = cos(l.w), s = sin(l.w); vec2 q = mat2(c, -s, s, c) * (p - l.xy) / l.z, q2 = q + vec2(1.5, -1.) * .9 / l.z; float e = .8 * px / l.z + .35, d = sd(q); if (d > 40.) continue;\n    float a = (1. - smoothstep(-e, e, d)) * m.w, r = clamp(-d / 78., 0., 1.);\n    vec2 qb = q - vec2(2., 30.); float heart = exp(-dot(qb * vec2(.92, .78), qb * vec2(.92, .78)) / 2700.), g = m.x;\n    float bulge = q.y + 9. * (1. - pow(abs(q.x) / 78., 2.)) * (q.y / 92.), rib = 1. - smoothstep(.0, 1.6, abs(fract(bulge / 20.4 + .5) - .5) * 20.4 - .35);\n    float fib = n2(q * vec2(.16, .05) + float(i) * 7.) * .6 + n2(q * vec2(.05, .30) + 9.) * .4;\n    float pe = mix(.98, .50, g) - heart * mix(.42, .60, g) + (1. - r) * .16 + (fib - .5) * .14 + smoothstep(10., 80., q.x) * .10 * (1. - g * .5); float ve = mix(.34, .06, g) * (1. - r * .8) + smoothstep(.34, .0, r) * mix(.42, .20, g) + rib * mix(.34, .20, g) + smoothstep(-20., 84., q.x) * mix(.20, .04, g) - heart * .3;\n    Te = mix(Te, 0., a); K = mix(K, 0., a); P = mix(P, pe, a); R = mix(R, ve, a); body = max(body, a);\n    // rims of dark wood, a ring to hang it by\n    float rim = 1. - smoothstep(-e, e, max(abs(q2.x) - (37. - 2. * step(0., q2.y)), abs(abs(q2.y) - 89.) - 5.2)); rim *= m.w; float in2 = 1. - smoothstep(-e, e, max(abs(q2.x) - 33., abs(q2.y + 84.5) - 1.2)); \n    Te = mix(Te, 1., rim); K = mix(K, .92 - .5 * in2 * g, rim); P *= 1. - rim; R *= 1. - rim;\n    if (m.y >= 0.) { vec2 gq = q2 / 124. + .5; if (all(greaterThan(gq, vec2(0.))) && all(lessThan(gq, vec2(1.)))) { float cell = floor(m.y + .5), gx = mod(cell, 4.), gy = floor(cell / 4.); gq = clamp(gq, .02, .98);\n      float k = textureLod(glyph, (vec2(gx, gy) + gq) / 4., clamp(log2(px * 256. / (124. * l.z)), 0., 4.)).r; k = smoothstep(.34, .62, k) * m.w; Te = mix(Te, 1., k); K = mix(K, .97, k); } } }\n  // ---- printing\n  vec3 cream = vec3(.985, .930, .835), TE = vec3(.150, .395, .425), KE = vec3(.225, .340, .375), PE = vec3(.990, .640, .430), VE = vec3(.900, .420, .290);\n  float g1 = G(p, vec2(0.)), g2 = G(p.yx, vec2(211., 97.)), g3 = G(p, vec2(377., 503.)), g4 = G(p.yx, vec2(59., 331.)); vec3 c = cream * (1. - .035 * (g3 - .5));\n  float soft = .42;\n  float it = mix(ink(Te, g1, .26), clamp(Te, 0., 1.), soft), ik = mix(ink(K, g2, .22), clamp(K, 0., 1.), .42), ip = mix(ink(P, g3, .24), clamp(P, 0., 1.), soft), iv = mix(ink(R, g4, .20), clamp(R, 0., 1.), .22);\n  c *= mix(vec3(1.), TE, it); c *= mix(vec3(1.), KE, ik * (1. - .10 * step(.93, g4))); c *= mix(vec3(1.), PE, ip); c *= mix(vec3(1.), VE, iv);\n  o = vec4(pow(c, vec3(1. / 1.0)), 1.);\n}`,ie=9,z=()=>(ie=ie*16807%2147483647)/2147483647,et=(n,o)=>{let t=document.createElement(\"canvas\");return t.width=n,t.height=o,[t,t.getContext(\"2d\")]};function pt(){ie=9;let n=512,o=new Float32Array(n*n).map(z),t=new Float32Array(n*n),l=(a,i)=>o[(i+n)%n*n+(a+n)%n];for(let a=0;a<n;a++)for(let i=0;i<n;i++){let r=0;for(let f=-2;f<=2;f++)for(let u=-2;u<=2;u++)r+=l(i+u,a+f);t[a*n+i]=(l(i,a)*5+l(i+1,a)+l(i,a+1))/7-r/25*.45}let p=Uint32Array.from(t.keys()).sort((a,i)=>t[a]-t[i]),m=new Uint8Array(n*n);return p.forEach((a,i)=>{m[a]=i/(n*n)*256}),m}function dt(){let[n,o]=et(2880,1620);o.scale(1.5,1.5),o.fillStyle=\"#000\",o.fillRect(0,0,1920,1080),o.globalCompositeOperation=\"lighten\";let t=(r,f,u,M,_=C)=>{o.fillStyle=r,o.beginPath(),o.moveTo(-10,_);for(let w=-10;w<=1930;w+=6){let k=w/1920;o.lineTo(w,f-u*(.5+.5*Math.sin(k*5.1+M))*(.55+.45*Math.sin(k*2.3+M*1.7))-u*.1*Math.sin(k*23+M*3)-u*.035*Math.sin(k*71+M))}o.lineTo(1930,_),o.fill()};t(\"rgb(92,0,0)\",566,190,1.2),t(\"rgb(150,0,0)\",588,118,3.6),t(\"rgb(214,0,0)\",602,40,5.3),o.fillStyle=\"rgb(214,0,0)\";for(let r=60;r<980;r+=26+z()*40){let f=22+z()*26,u=12+z()*16;o.fillRect(r,C-u,f,u),o.beginPath(),o.moveTo(r-7,C-u),o.quadraticCurveTo(r+f*.5,C-u-5,r+f*.5,C-u-12),o.quadraticCurveTo(r+f*.5,C-u-5,r+f+7,C-u),o.fill()}o.fillStyle=\"rgb(0,255,0)\",ie=31;for(let r=0;r<26;r++){let f=70+z()*900,u=C-6-z()*9;o.fillRect(f,u,4+z()*3,4.6)}o.strokeStyle=o.fillStyle=\"rgb(255,0,0)\";let l=1470,p=300,m=r=>C-16-50*(1-((r-l)/p)**2);o.lineWidth=9,o.beginPath();for(let r=l-p;r<=l+p;r+=5)o.lineTo(r,m(r));o.stroke(),o.lineWidth=2.6,o.beginPath();for(let r=l-p;r<=l+p;r+=5)o.lineTo(r,m(r)-21);o.stroke();for(let r=l-p;r<=l+p;r+=30)o.fillRect(r-1.7,m(r)-26,3.4,27);for(let r=l-200;r<=l+200;r+=100)o.fillRect(r-4,m(r),8,C+5-m(r));ie=77,o.strokeStyle=\"rgb(0,0,255)\",o.lineCap=\"round\",o.fillStyle=\"rgb(0,0,255)\";let a=(r,f,u,M)=>{for(let _=0;_<u;_++){let w=r+(f-r)*z(),k=r<=0?1-(w-r)/(f-r):(w-r)/(f-r),N=M*(.3+.7*k)*(.55+.45*z()),U=(z()-.42)*130,K=5+z()*5;o.beginPath(),o.moveTo(w-K,1096),o.quadraticCurveTo(w+U*.15,1096-N*.6,w+U,1096-N),o.quadraticCurveTo(w+U*.15+K,1096-N*.55,w+K,1096),o.fill(),z()>.84&&(o.save(),o.translate(w+U*.8,1096-N*.93),o.rotate(U/330),o.beginPath(),o.ellipse(0,0,5.5,25,0,0,7),o.fill(),o.restore())}};a(-60,430,84,330),a(1560,1990,64,270);let i=(r,f,u)=>{o.beginPath(),o.moveTo(r,1090),o.quadraticCurveTo((r+f)/2,1080-u,f,1090),o.fill()};return i(-420,520,74),i(1500,2300,58),n}var gt='\"Noto Serif CJK JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif',xt=new Set(\"\\u30FC\\u301C\\uFF5E\\u2026\\u2025\\u2015\\u2014-()\\uFF08\\uFF09\\u300C\\u300D\\u300E\\u300F\"),wt=new Set(\"\\u3041\\u3043\\u3045\\u3047\\u3049\\u3063\\u3083\\u3085\\u3087\\u308E\\u30A1\\u30A3\\u30A5\\u30A7\\u30A9\\u30C3\\u30E3\\u30E5\\u30E7\\u30EE\\u30F5\\u30F6\\u3001\\u3002\");function yt(n){let[o,t]=et(1024,1024);return t.fillStyle=\"#000\",t.fillRect(0,0,1024,1024),t.fillStyle=\"#fff\",t.textAlign=\"center\",t.textBaseline=\"alphabetic\",n.slice(0,16).forEach((l,p)=>{let m=[...l].filter(w=>w.trim()),a=m.length;if(!a)return;let i=a<=4?1:a<=10?2:3,r=Math.ceil(a/i),f=a<=6?[184,102,72,54,56,56][a-1]:Math.floor(Math.min(208/r,176/i)),u=p%4*256+128,M=Math.floor(p/4)*256+128,_=f*1.12;t.font=`700 ${f}px ${gt}`,m.forEach((w,k)=>{let N=Math.floor(k/r),U=k%r,K=u+((i-1)/2-N)*_,Z=M+(U-(r-1)/2)*f,I=t.measureText(w),le=(I.actualBoundingBoxAscent-I.actualBoundingBoxDescent)/2;a>1&&wt.has(w)&&(K+=f*.1,Z-=f*.08),t.save(),t.translate(K,Z),a>1&&xt.has(w)&&t.rotate(Math.PI/2),t.fillText(w,0,le),t.restore()})}),o}function vt(n,o){let t=n.getContext(\"webgl2\",{alpha:!1,preserveDrawingBuffer:!0,antialias:!1});if(!t)return null;let l={},p=(a,i)=>{let r=t.createShader(a);if(t.shaderSource(r,i),t.compileShader(r),!t.getShaderParameter(r,t.COMPILE_STATUS))throw Error(t.getShaderInfoLog(r));return r},m=()=>{let a=t.createProgram();if(t.attachShader(a,p(t.VERTEX_SHADER,`#version 300 es\nin vec2 p; out vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`)),t.attachShader(a,p(t.FRAGMENT_SHADER,ut)),t.linkProgram(a),!t.getProgramParameter(a,t.LINK_STATUS))throw Error(t.getProgramInfoLog(a));t.useProgram(a),t.bindBuffer(t.ARRAY_BUFFER,t.createBuffer()),t.bufferData(t.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),t.STATIC_DRAW);let i=t.getAttribLocation(a,\"p\");t.enableVertexAttribArray(i),t.vertexAttribPointer(i,2,t.FLOAT,!1,0,0),l=Object.fromEntries([\"res\",\"U\",\"T\",\"warm\",\"L[0]\",\"M[0]\"].map(M=>[M,t.getUniformLocation(a,M)]));let r=(M,_,w,k,N)=>{t.activeTexture(t.TEXTURE0+M),t.bindTexture(t.TEXTURE_2D,t.createTexture()),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MIN_FILTER,k?t.LINEAR_MIPMAP_LINEAR:t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MAG_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_S,w),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_T,w),t.uniform1i(t.getUniformLocation(a,_),M),N(),k&&t.generateMipmap(t.TEXTURE_2D)},f=M=>()=>t.texImage2D(t.TEXTURE_2D,0,t.RGBA,t.RGBA,t.UNSIGNED_BYTE,M),u=pt();r(0,\"grain\",t.REPEAT,!1,()=>{t.pixelStorei(t.UNPACK_ALIGNMENT,1),t.texImage2D(t.TEXTURE_2D,0,t.R8,512,512,0,t.RED,t.UNSIGNED_BYTE,u)}),r(1,\"land\",t.CLAMP_TO_EDGE,!0,f(dt())),r(2,\"glyph\",t.CLAMP_TO_EDGE,!0,f(yt(o)))};return m(),{build:m,draw(a,i,r,f,u){t.viewport(0,0,n.width,n.height),t.uniform2f(l.res,n.width,n.height),t.uniform1f(l.U,a),t.uniform1f(l.T,i),t.uniform1f(l.warm,r),t.uniform4fv(l[\"L[0]\"],f),t.uniform4fv(l[\"M[0]\"],u),t.drawArrays(t.TRIANGLES,0,3)}}}function Tt(n,o,t){let l=n/t,p=o/t,m,a;if(l>=1120){let i=960-l/2+135,r=960+l/2-135;a=1.32,m=[{x:640,y:508,sea:838},{x:1064,y:470,sea:864},{x:1488,y:520,sea:824}].map(f=>({...f,x:T(f.x,i,r)}))}else if(l>=780){let i=Math.min(360,l*.31);a=1.12,m=[{x:960-i,y:510,sea:836},{x:960,y:465,sea:862},{x:960+i,y:518,sea:826}]}else{let i=Math.min(185,l*.285);a=T(l/540,.76,.94),m=[{x:960-i,y:472,sea:828},{x:960,y:638,sea:882},{x:960+i,y:492,sea:836}]}return{visW:l,visH:p,scale:a,slots:m.map(i=>({...i,y:Math.min(i.y,p-150*a)}))}}function bt(){let n=null,o=()=>{let m=globalThis.AudioContext||globalThis.webkitAudioContext;return m?(n??=new m,n.state===\"suspended\"&&n.resume().catch(()=>{}),n):null},t=(m,a,i,r)=>{let f=n.createOscillator(),u=n.createGain();f.frequency.value=m,u.gain.setValueAtTime(0,a),u.gain.linearRampToValueAtTime(i,a+.008),u.gain.exponentialRampToValueAtTime(1e-4,a+.008+r),f.connect(u).connect(n.destination),f.start(a),f.stop(a+r+.05)},l=(m,a=0)=>{let i=n.currentTime+a;t(m,i,.11,.65),t(m*2.756,i,.018,.28)},p=[587.33,659.25,783.99,880,987.77,1174.66];return{wake:o,sleep:()=>{n?.suspend().catch(()=>{})},chime:m=>{o()&&l(p[m%p.length])},shimmer:()=>{o()&&[587.33,880,1174.66].forEach((m,a)=>l(m,.22+a*.15))},thud:()=>{if(!o())return;let m=n.currentTime,a=n.createOscillator(),i=n.createGain();a.type=\"triangle\",a.frequency.setValueAtTime(185,m),a.frequency.exponentialRampToValueAtTime(115,m+.075),i.gain.setValueAtTime(0,m),i.gain.linearRampToValueAtTime(.07,m+.004),i.gain.exponentialRampToValueAtTime(1e-4,m+.075),a.connect(i).connect(n.destination),a.start(m),a.stop(m+.09)}}}var Ue=[\"off\",\"kana\",\"romaji\"],Et={off:\"Reading: Off\",kana:\"\\u304B\\u306A\",romaji:\"Romaji\"},At=[[846,566,.25,7],[1276,540,.3,10],[1712,574,.22,6],[1284,318,.17,5],[430,560,.2,6]].map(([n,o,t,l],p)=>({x:n,y:o,s:t,v:l,ph:p*1.7}));async function Mt(n){n.morph=!1,n.setReady?.(!1);let{title:o,subtitle:t,entries:l=[],askOrder:p=[]}=n.view,m=l.length,a=e=>n.$(e),i=a(\"#stage\"),r=a(\"canvas\"),f=a(\".ask\"),u=a(\".lights\"),M=a(\".whisper\"),_=a(\".assist\"),w=a(\".sound\"),k=a(\".summary\"),N=a(\".replay\"),U=[...i.querySelectorAll(\".labels span\")];await Promise.race([document.fonts.load('700 100px \"Noto Serif CJK JP\"').catch(()=>{}),new Promise(e=>setTimeout(e,1500))]);let K=null,Z=\"\";if(!p.length)Z=\"This river has no lanterns yet. Add some words to the card.\";else{try{K=vt(r,l.map(e=>e.word))}catch(e){console.error(e)}K||(Z=\"This card draws its river with WebGL2, which is not available here. Try another browser, or turn on hardware acceleration.\")}if(!K){i.style.height=Math.max(480,n.screen?.height||innerHeight||0)+\"px\",a(\".hud-top\").hidden=!0,a(\".fallback\").textContent=Z,a(\".fallback\").hidden=!1,document.body.dataset.ready=\"1\";return}let I=2166136261;for(let e of p.join()+l.map(s=>s.word).join())I=Math.imul(I^e.codePointAt(0),16777619);let le=()=>{I=I+1831565813|0;let e=Math.imul(I^I>>>15,1|I);return e=e+Math.imul(e^e>>>7,61|e)^e,((e^e>>>14)>>>0)/4294967296},Ke=e=>{e=[...e];for(let s=e.length-1;s>0;s--){let c=Math.floor(le()*(s+1));[e[s],e[c]]=[e[c],e[s]]}return e},V=bt(),oe=matchMedia(\"(prefers-reduced-motion: reduce)\").matches?.25:1,W=Ue.includes(n.prefs?.assist)?n.prefs.assist:\"off\",X=n.prefs?.sound===!0,P,D,re,$,ce,fe,me,he,A,ue,pe,De,de=null,Te=!1,ge=!1,be=!1,H=!1,Ee=0,Ae=0,xe=performance.now(),O=null,ae=0,$e=0,Me=!1,L=1,F=0,we=1,S=null,Re={right:0,bottom:0},B=()=>(O??performance.now())-xe,ee=()=>l[P[Math.min($,P.length-1)]],ke=()=>({caught:[...ce],firstTry:[...fe],mistakes:he,elapsedMs:Math.round(A??B())}),Be=e=>(pe.set(e,++De),e),tt=e=>e.reduce((s,c)=>(pe.get(c)??0)<(pe.get(s)??0)?c:s),nt=e=>{let s=l.map((g,y)=>y).filter(g=>!e.includes(g));if(!s.length)return null;let c=P.slice($).filter(g=>s.includes(g)),x=s.filter(g=>!P.includes(g));return c.length&&(!x.length||le()<.65)?c[0]:tt(x.length?x:s)},ze=e=>P[$]!==void 0&&!e.includes(P[$])?P[$]:nt(e),Ne=(e=!1)=>{clearTimeout(Ee),P=e?Ke(p):[...p],$=0,ce=[],fe=[],me=!0,he=0,A=null,ue=null,re=[],pe=new Map,De=0,xe=performance.now(),O!==null&&(O=xe);let s=[];for(;s.length<Math.min(3,m);)s.push(Be(ze(s)));D=Ke(s).map((c,x)=>({w:c,slot:x,rise:200,born:0,here:!0,ph:x*2.1})),H=!1,k.hidden=!0,i.classList.remove(\"done\"),ye(),u.replaceChildren(...P.map(()=>document.createElement(\"i\"))),Xe(),Fe(ee().meaning),Pe()},Fe=e=>{f.textContent!==e&&(f.textContent=e),f.classList.toggle(\"long\",e.length>16&&e.length<=34),f.classList.toggle(\"longer\",e.length>34),Ie()},Ie=()=>{if(!S)return;let e=i.getBoundingClientRect(),s=f.getBoundingClientRect(),c=u.getBoundingClientRect();Re={right:(Math.max(s.right,c.left+P.length*26)-e.left-(F-1920*L)/2)/L,bottom:(c.bottom-e.top)/L},i.style.setProperty(\"--hud-bottom\",c.bottom-e.top+\"px\")},Xe=()=>{[...u.children].forEach((e,s)=>{e.className=s<$?fe[s]?\"clean\":\"retry\":\"\"}),u.setAttribute(\"aria-label\",`${$} of ${P.length} caught`)},ot=e=>W===\"kana\"?e.kana||e.romaji:W===\"romaji\"?e.romaji||e.kana:\"\",Pe=()=>{for(let e of D)U[e.slot].textContent=ot(l[e.w])},Le=()=>{_.textContent=Et[W],_.setAttribute(\"aria-label\",`Reading assist: ${W}`),w.setAttribute(\"aria-pressed\",X),w.setAttribute(\"aria-label\",\"Sound\")},ye=()=>{clearTimeout(Ae),M.classList.remove(\"show\")},rt=e=>{let s=e.kana&&e.kana!==e.word?e.kana:\"\",c=s&&e.romaji?`${s} (${e.romaji})`:s||e.romaji;M.textContent=`${e.word}${c?` \\xB7 ${c}`:\"\"} \\u2014 ${e.meaning}`,M.classList.add(\"show\"),clearTimeout(Ae),Ae=setTimeout(ye,4200)},je=()=>{W=Ue[(Ue.indexOf(W)+1)%3],n.setPref?.(\"assist\",W),Le(),Pe()},Ge=()=>{X=!X,n.setPref?.(\"sound\",X),Le(),X?V.chime(0):V.sleep()},We=(e,s)=>{let c=P.length,x=P.map(h=>l[h]),g=x.map((h,b)=>e?e.caught[b]!==h.word?\"missed\":e.firstTry[b]===!0?\"clean\":\"retry\":\"\"),y=g.filter(h=>h===\"clean\").length,v=g.filter(h=>h!==\"missed\").length,Y=s?.accuracy??Math.round(100*(v<c?.5*v/c:y/c)),j=e?e.elapsedMs/1e3:s?.seconds;a(\".summary h2\").textContent=t||o,a(\".metric\").textContent=[e?`${y} / ${c} first-try`:`${c} words`,e||s?`${Y}%`:\"\",j>0?`${j.toFixed(1)}s`:\"\"].filter(Boolean).join(\" \\xB7 \");let d=(h,b,q)=>{let R=document.createElement(h);return b&&(R.textContent=b),q&&(R.className=q),R};a(\".summary ul\").replaceChildren(...x.map((h,b)=>{let q=d(\"li\"),R=d(\"b\",h.word),E=d(\"span\"),se=d(\"small\",[h.kana,h.romaji].filter(Boolean).join(\" \\xB7 \")),G=d(\"i\",\"\",g[b]);R.lang=\"ja\",E.append(se,d(\"em\",h.meaning));let Ce={clean:\"first try\",retry:\"caught after a miss\",missed:\"not caught\"}[g[b]];return Ce&&(G.setAttribute(\"role\",\"img\"),G.setAttribute(\"aria-label\",Ce),G.title=Ce),q.append(R,E,G),q})),N.hidden=n.mode===\"answer\"&&!be,ye(),k.hidden=!1,H=!0,i.classList.add(\"done\"),ve(),ne(B())},at=()=>{let e=ke();n.mode===\"answer\"&&!Te&&!ge&&(Te=!0,de=e,n.submit(e)),H||We(e)},Oe=(e,s)=>{if(A!==null||!e||te(e,s).grow<=.5)return;let c=l[e.w],x=ee();if(c.word!==x.word&&c.meaning!==x.meaning){if(e.no!==void 0&&s-e.no<250)return;e.no=s,he++,me=!1,rt(c),X&&V.thud();return}e.hit=s,re.push(e),ce.push(x.word),fe.push(me),me=!0,$++,ye(),ue=s;let g=D.indexOf(e);if(X&&V.chime($-1),$<P.length){let y=ze(D.filter(v=>v!==e).map(v=>v.w));D[g]={w:Be(y),slot:e.slot,rise:null,born:s+240,ph:e.ph+1.3},Pe()}else D.splice(g,1),A=s,X&&V.shimmer(),Ee=setTimeout(at,950);Xe()},te=(e,s)=>{let c=S.slots[e.slot],x=S.scale/1.32*oe,g=Math.max(0,s-e.born),y=1-(1-T(g/2600))**2.2,v=e.rise===null?c.sea-26:c.y+e.rise,Y=e.here?1:1-(1-T(g/760))**3,j=e.here?1:T(g/90),d=v+(c.y-v)*y+Math.sin(s/900+e.ph)*7*x*T(g/1200),h=c.x+Math.sin(s/1500+(S.visW<780?0:e.ph*1.6))*9*x*T(g/1500),b=.4+.05*Math.sin(s/700+e.ph),q=S.scale*(.12+.88*Y),R=Math.sin(s/1150+e.ph)*.035*oe*T(g/900);if(e.hit!==void 0){let E=s-e.hit,se=1-(1-T(E/230))**3,G=T((E-60)/2300);b+=(1-b)*se,q*=1+.055*Math.sin(T(E/420)*Math.PI)-.1*G,d-=1e3*G**1.7,h+=Math.sin(E/620)*22*x*T(E/700),R+=Math.sin(E/520)*.05*oe*T(E/500),A!==null&&(j*=1-J(T((s-A-260)/620)))}if(e.no!==void 0){let E=(s-e.no)/1e3;b-=.26*Math.exp(-E*2.2),d+=14*Math.exp(-E*3)*Math.sin(Math.min(E*5,3.14)),R+=.09*Math.exp(-E*3)*Math.sin(E*13)}if(A!==null&&e.hit===void 0){let E=T((s-A-e.slot*70)/1100);b+=.36*J(E*1.4),d-=520*E*E,j*=1-J(T((s-A-180)/680))}return(e.hit!==void 0||A!==null)&&c.x-110*q<Re.right&&(j*=J((d-92*q-Re.bottom)/90)),{x:h,y:d,s:q,tilt:R,g:b,show:j,grow:Y}},Ve=(e,s)=>[e*L+(F-1920*L)/2,s*L],ve=()=>{F=document.documentElement.clientWidth;let e=n.screen?.fullscreen?innerHeight:n.screen?.height||innerHeight||Math.round(F*9/16),c=F>=640&&(H||be&&!ge)?Math.max(432,Math.min(e,Math.round(F*9/16))):Math.max(480,e);i.style.height=c+\"px\",L=Math.max(F/1920,c/1080),S=Tt(F,c,L),we=Math.min(devicePixelRatio||1,2,Math.max(1,Math.sqrt(42e5/(F*c))));let x=Math.round(F*we),g=Math.round(c*we);(r.width!==x||r.height!==g)&&(r.width=x,r.height=g),i.classList.toggle(\"short\",S.visH<860);let y=Math.min(S.slots[1].x-S.slots[0].x,S.slots[2].x-S.slots[1].x,2*(S.slots[0].x-960+S.visW/2))*L;for(let v of U)v.style.maxWidth=Math.min(220,y-6)+\"px\";Ie()},ne=e=>{let s=new Float32Array(Q*4),c=new Float32Array(Q*4),x=0,g=(d,h,b,q,R,E,se,G)=>{x<Q&&h>-200&&G>0&&(s.set([d,h,b,q],x*4),c.set([R,E,se,G],x*4),x++)};for(let d of At){let h=A===null?0:T((e-A)/2e3),b=(574-d.y+d.v*e/1e3)%344;g(d.x+Math.sin(e/2100+d.ph)*6*oe,574-b-70*h*h,d.s,Math.sin(e/1600+d.ph)*.05*oe,.5+.25*h,-1,C+14,(e<6e3?1:T(b/20))*T((344-b)/90))}re=re.filter(d=>e-d.hit<2600);for(let d of[...D,...re]){let h=te(d,e);g(h.x,h.y,h.s,h.tilt,h.g,d.w,S.slots[d.slot].sea,h.show)}Me||K.draw(L*we,e/1e3,A===null?0:J((e-A)/900),s,c);let y=ue===null||A!==null?1e9:e-ue,v=T((y-170)/170),Y=J((y-350)/260);y>=345&&f.textContent!==ee().meaning&&Fe(ee().meaning),f.style.opacity=y<345?1-v:Y,f.style.transform=y>=610?\"none\":`translateY(${y<345?-v*v*8:(1-Y)*9}px)`;let j=new Set;if(W!==\"off\"&&A===null)for(let d of D){let h=te(d,e),[b,q]=Ve(h.x,h.y+106*h.s),R=U[d.slot];j.add(d.slot),R.style.opacity=R.textContent?T((h.grow-.6)/.4):0,R.style.transform=`translate(${b.toFixed(1)}px, ${q.toFixed(1)}px) translateX(-50%)`}U.forEach((d,h)=>{j.has(h)||(d.style.opacity=0)})},He=e=>{ae=requestAnimationFrame(He),!(H&&e-$e<30)&&($e=e,ne(B()))},Se=()=>{O===null&&(O=performance.now(),cancelAnimationFrame(ae),ae=0,V.sleep())},qe=()=>{document.hidden||(O!==null&&(xe+=performance.now()-O,O=null),ae||=requestAnimationFrame(He))};document.addEventListener(\"visibilitychange\",()=>document.hidden?Se():qe()),addEventListener(\"pagehide\",Se),addEventListener(\"pageshow\",e=>{e.persisted&&qe()}),r.addEventListener(\"webglcontextlost\",e=>{e.preventDefault(),Me=!0}),r.addEventListener(\"webglcontextrestored\",()=>{K.build(),Me=!1,ne(B())});let Ye=(e,s)=>{let c=i.getBoundingClientRect(),x=(e.clientX-c.left-(F-1920*L)/2)/L,g=(e.clientY-c.top)/L;return D.map(y=>{let v=te(y,s);return{l:y,d:v.grow>.5?((x-v.x)/(104*v.s))**2+((g-v.y)/(118*v.s))**2:9}}).filter(y=>y.d<1).sort((y,v)=>y.d-v.d)[0]?.l};i.addEventListener(\"pointerdown\",e=>{if(e.button>0||e.target.closest(\"button, .paper\"))return;let s=B();Oe(Ye(e,s),s)}),i.addEventListener(\"pointermove\",e=>{e.pointerType===\"mouse\"&&(i.style.cursor=A===null&&Ye(e,B())?\"pointer\":\"default\")}),i.addEventListener(\"pointerup\",()=>{X&&V.wake()}),_.addEventListener(\"click\",je),w.addEventListener(\"click\",Ge),N.addEventListener(\"click\",()=>{ge=!0,Ne(!0),ve(),ne(B())});let Je={1:0,2:1,3:2,ArrowLeft:0,ArrowDown:1,ArrowRight:2};addEventListener(\"keydown\",e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.(\"input, textarea, select, [contenteditable]\"))return;let s=e.key.toLowerCase();if(s===\"h\")je();else if(s===\"m\")Ge();else if(e.key in Je&&A===null)Oe(D.find(c=>c.slot===Je[e.key]),B());else return;e.preventDefault()});let st=e=>Array.isArray(e)?{caught:e,firstTry:e.map(()=>!0),mistakes:0,elapsedMs:0}:Array.isArray(e?.caught)?{caught:e.caught,firstTry:Array.isArray(e.firstTry)?e.firstTry:[],mistakes:Number(e.mistakes)||0,elapsedMs:Number(e.elapsedMs)||0}:null,Qe=e=>{let s=e??n.result;if(!s&&!Te&&n.mode!==\"watch\"||(be=!0,ge))return;let c=de??st(s?.answer??n.answer)??(ce.length?ke():null);clearTimeout(Ee),A===null&&(A=B()-4e3),de??=c,We(c,s?.grade?.details??s?.details)},Ze=()=>{ve(),ae||ne(B())};addEventListener(\"resize\",Ze),n.onScreen?.(Ze),n.getAnswer?.(()=>de??ke()),window.__lamp=e=>{let s=D.find(v=>l[v.w].word===e);if(!s)return null;let c=te(s,B()),x=i.getBoundingClientRect(),[g,y]=Ve(c.x,c.y);return[x.left+g,x.top+y]},window.__state=()=>({turn:$,total:P.length,targetWord:ee().word,targetMeaning:ee().meaning,active:D.map(e=>{let s=te(e,B());return{slot:e.slot,word:l[e.w].word,meaning:l[e.w].meaning,screen:window.__lamp(l[e.w].word),size:[152*s.s*L,184*s.s*L],ready:s.grow>.5}}),mistakes:he,over:A!==null,summaryVisible:H,assist:W,sound:X}),a(\".stage-label\").textContent=t||o,Le(),Ne(),ve(),ne(0),n.onResult?.(Qe),n.mode!==\"answer\"&&!H&&Qe(),document.hidden?Se():qe(),document.body.dataset.ready=\"1\"}return ht(Rt);})();\n\nreturn __card.default(etude);"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "lw.stage.1-essentials",
+        "type": "lantern-words",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "game"
+        ],
+        "fields": {
+          "title": "Lantern Words: First Trip Essentials",
+          "subtitle": "Stage 1 · First Trip Essentials",
+          "words": [
+            "水 | みず | mizu | water",
+            "駅 | えき | eki | station",
+            "橋 | はし | hashi | bridge",
+            "地図 | ちず | chizu | map",
+            "出口 | でぐち | deguchi | exit",
+            "電車 | でんしゃ | densha | train",
+            "切符 | きっぷ | kippu | ticket",
+            "空港 | くうこう | kūkō | airport",
+            "右 | みぎ | migi | right",
+            "左 | ひだり | hidari | left",
+            "宿 | やど | yado | inn",
+            "お茶 | おちゃ | ocha | tea"
+          ],
+          "count": 6
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.station-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "Which word means **“station”**?",
+          "options": [
+            {
+              "text": "駅",
+              "correct": true,
+              "why": "**駅** (*eki*) means station — you will spot it on every JR and subway sign."
+            },
+            {
+              "text": "水",
+              "correct": false,
+              "why": "**水** (*mizu*) means water."
+            },
+            {
+              "text": "橋",
+              "correct": false,
+              "why": "**橋** (*hashi*) means bridge."
+            },
+            {
+              "text": "出口",
+              "correct": false,
+              "why": "**出口** (*deguchi*) means exit."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "Look for **駅** (*eki*) on train maps and street signs; e.g., **京都駅** (*Kyōto-eki*, Kyoto Station)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.water",
+        "type": "basic",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **水** mean?",
+          "back": "**Water** · みず (*mizu*)",
+          "extra": "*Mizu* normally means cold or room-temperature water; hot water has its own word, **お湯** (*oyu*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.bridge-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "Which word means **“bridge”**?",
+          "options": [
+            {
+              "text": "右",
+              "correct": false,
+              "why": "**右** (*migi*) means right."
+            },
+            {
+              "text": "切符",
+              "correct": false,
+              "why": "**切符** (*kippu*) means ticket."
+            },
+            {
+              "text": "橋",
+              "correct": true,
+              "why": "**橋** (*hashi*) means bridge."
+            },
+            {
+              "text": "地図",
+              "correct": false,
+              "why": "**地図** (*chizu*) means map."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**橋** (*hashi*) often becomes *-bashi* or *-hashi* in place names, as in Kyoto’s **三条大橋** (*Sanjō Ōhashi*). Chopsticks, **箸**, are also *hashi*, but the kanji is different."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.map",
+        "type": "basic",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **地図** mean?",
+          "back": "**Map** · ちず (*chizu*)",
+          "extra": "Station area maps are often titled **周辺地図** (*shūhen chizu*), “map of the surrounding area”."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.exit",
+        "type": "typed",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **出口** mean? Type the English meaning.",
+          "answers": [
+            "exit",
+            "way out",
+            "the exit",
+            "an exit"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**出口** · でぐち (*deguchi*) joins **出** (go out) and **口** (mouth, opening)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.train",
+        "type": "basic",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **電車** mean?",
+          "back": "**Train** · でんしゃ (*densha*)",
+          "extra": "The kanji mean “electric” (**電**) and “vehicle” (**車**); it is the everyday word for city and commuter trains."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.ticket",
+        "type": "basic",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **切符** mean?",
+          "back": "**Ticket** · きっぷ (*kippu*)",
+          "extra": "The small **っ** is a brief held beat before the *p*: *kip-pu*. Ticket machines are often labelled **きっぷ** in kana."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.airport",
+        "type": "typed",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "How do you say **“airport”** in Japanese? Type it in romaji or kana.",
+          "answers": [
+            "kūkō",
+            "kuko",
+            "kuukou",
+            "kuukoo",
+            "くうこう",
+            "空港"
+          ],
+          "match": "loose",
+          "placeholder": "Type it in romaji or kana",
+          "explanation": "**空港** · くうこう (*kūkō*). Both vowels are long, so hold each one for an extra beat."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.right-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary",
+          "contrast"
+        ],
+        "fields": {
+          "prompt": "At a street corner, your directions say **右**. Which way do you go?",
+          "options": [
+            {
+              "text": "Left",
+              "correct": false,
+              "why": "Left is **左** (*hidari*)."
+            },
+            {
+              "text": "Right",
+              "correct": true,
+              "why": "**右** (*migi*) means right."
+            },
+            {
+              "text": "Straight ahead",
+              "correct": false,
+              "why": "Straight ahead is **まっすぐ** (*massugu*)."
+            },
+            {
+              "text": "Back",
+              "correct": false,
+              "why": "Back, or behind, is **後ろ** (*ushiro*)."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "Look at the lower part of the kanji: **右** (right) contains **口**, while **左** (left) contains **工**."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.left",
+        "type": "typed",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **左** mean? Type the English meaning.",
+          "answers": [
+            "left",
+            "left side",
+            "the left",
+            "left-hand side"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**左** · ひだり (*hidari*) means left. Its look-alike **右** (*migi*), with **口** at the bottom, means right."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.inn",
+        "type": "basic",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **宿** mean?",
+          "back": "**Inn, place to stay** · やど (*yado*)",
+          "extra": "*Yado* is a warm, general word for travel lodging; a traditional Japanese inn is specifically a **旅館** (*ryokan*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.tea",
+        "type": "basic",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **お茶** mean?",
+          "back": "**Tea** · おちゃ (*ocha*)",
+          "extra": "On its own, *ocha* usually suggests Japanese green tea; Western-style black tea is **紅茶** (*kōcha*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.where-station",
+        "type": "basic",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "sentence"
+        ],
+        "fields": {
+          "front": "How do you ask **“Where is the station?”**",
+          "back": "**駅はどこですか。**\n\nえきはどこですか。 (*Eki wa doko desu ka.*)",
+          "extra": "Swap **駅** for any place you need: **出口はどこですか。** (*Deguchi wa doko desu ka.*) asks for the exit."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.water-please",
+        "type": "typed",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "sentence"
+        ],
+        "fields": {
+          "prompt": "How do you say **“Water, please.”** using **ください**? Type it in romaji or kana.",
+          "answers": [
+            "mizu o kudasai",
+            "mizu wo kudasai",
+            "mizu kudasai",
+            "mizuokudasai",
+            "mizuwokudasai",
+            "omizu o kudasai",
+            "omizu wo kudasai",
+            "omizu kudasai",
+            "水をください",
+            "水をください。",
+            "みずをください",
+            "みずをください。",
+            "お水をください",
+            "お水をください。",
+            "おみずをください",
+            "おみずをください。"
+          ],
+          "match": "loose",
+          "placeholder": "Type it in romaji or kana",
+          "explanation": "**水をください。** (*Mizu o kudasai.*) Adding a polite **お**, as in **お水** (*omizu*), sounds softer in a restaurant."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.leave-building",
+        "type": "mcq",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "signs",
+          "contrast"
+        ],
+        "fields": {
+          "prompt": "You need to leave the building. Which sign do you follow?",
+          "options": [
+            {
+              "text": "入口",
+              "correct": false,
+              "why": "**入口** (*iriguchi*) is the entrance."
+            },
+            {
+              "text": "地図",
+              "correct": false,
+              "why": "**地図** (*chizu*) means map."
+            },
+            {
+              "text": "宿",
+              "correct": false,
+              "why": "**宿** (*yado*) means inn."
+            },
+            {
+              "text": "出口",
+              "correct": true,
+              "why": "**出口** (*deguchi*) is the exit."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "Both signs end in **口** (opening), so read the first kanji: **出** is going out, **入** is going in."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.essentials.cross-bridge",
+        "type": "basic",
+        "deck": "Travel Japanese::1 First Trip Essentials",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "essentials",
+          "sentence"
+        ],
+        "fields": {
+          "front": "What does **この橋を渡ってください。** mean?",
+          "back": "**Please cross this bridge.**\n\nこのはしをわたってください。 (*Kono hashi o watatte kudasai.*)",
+          "extra": "**橋** (bridge) and **箸** (chopsticks) are both *hashi*; kanji, context and pitch accent tell them apart."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "lw.stage.2-trains",
+        "type": "lantern-words",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "game"
+        ],
+        "fields": {
+          "title": "Lantern Words: Trains & Getting Around",
+          "subtitle": "Stage 2 · Trains & Getting Around",
+          "words": [
+            "切符 | きっぷ | kippu | ticket",
+            "改札 | かいさつ | kaisatsu | ticket gate",
+            "乗り換え | のりかえ | norikae | transfer",
+            "新幹線 | しんかんせん | shinkansen | bullet train",
+            "入口 | いりぐち | iriguchi | entrance",
+            "空港 | くうこう | kūkō | airport",
+            "出口 | でぐち | deguchi | exit",
+            "北 | きた | kita | north",
+            "南 | みなみ | minami | south",
+            "東 | ひがし | higashi | east",
+            "西 | にし | nishi | west",
+            "番線 | ばんせん | bansen | platform"
+          ],
+          "count": 6
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.ticket-gate",
+        "type": "basic",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "vocabulary",
+          "signs"
+        ],
+        "fields": {
+          "front": "What does **改札** mean at a station?",
+          "back": "**Ticket gate** · かいさつ (*kaisatsu*)",
+          "extra": "The gate is a handy meeting point: **改札で** (*kaisatsu de*) means “at the ticket gate”."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.transfer",
+        "type": "typed",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **乗り換え** mean? Type the English meaning.",
+          "answers": [
+            "transfer",
+            "transfers",
+            "transferring",
+            "change trains",
+            "changing trains",
+            "change",
+            "train change",
+            "train transfer",
+            "change of trains",
+            "connection"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**乗り換え** · のりかえ (*norikae*) combines “ride” (**乗り**) and “change” (**換え**); signs may shorten it to **乗換**."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.shinkansen",
+        "type": "basic",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **新幹線** mean?",
+          "back": "**Bullet train** · しんかんせん (*shinkansen*)",
+          "extra": "The name literally means “new trunk line”: **新** (new), **幹** (trunk), **線** (line)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.entrance-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "signs",
+          "contrast"
+        ],
+        "fields": {
+          "prompt": "Which sign marks the way **in**?",
+          "options": [
+            {
+              "text": "出口",
+              "correct": false,
+              "why": "**出口** (*deguchi*) is the exit, the way out."
+            },
+            {
+              "text": "入口",
+              "correct": true,
+              "why": "**入口** (*iriguchi*) is the entrance."
+            },
+            {
+              "text": "空港",
+              "correct": false,
+              "why": "**空港** (*kūkō*) means airport."
+            },
+            {
+              "text": "切符",
+              "correct": false,
+              "why": "**切符** (*kippu*) means ticket."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**入** means going in and **出** means going out. You may also see the entrance written **入り口**, with the same reading."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.platform-three",
+        "type": "basic",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "signs"
+        ],
+        "fields": {
+          "front": "A departure board says **三番線**. Where do you wait?",
+          "back": "**Platform 3 (Track 3)** · さんばんせん (*san-bansen*)",
+          "extra": "**番線** (*bansen*) follows the track number, and boards often use a digit: **3番線**."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.two-tickets",
+        "type": "basic",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "sentence"
+        ],
+        "fields": {
+          "front": "How do you say **“Two tickets, please.”**",
+          "back": "**切符を二枚ください。**\n\nきっぷをにまいください。 (*Kippu o nimai kudasai.*)",
+          "extra": "Change the number to fit your group: **一枚** (*ichimai*) for one, **三枚** (*sanmai*) for three."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.flat-counter",
+        "type": "mcq",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "grammar"
+        ],
+        "fields": {
+          "prompt": "Which counter do you use for flat things such as tickets?",
+          "options": [
+            {
+              "text": "本 (*hon*)",
+              "correct": false,
+              "why": "**本** counts long, thin things such as bottles and umbrellas."
+            },
+            {
+              "text": "人 (*nin*)",
+              "correct": false,
+              "why": "**人** counts people."
+            },
+            {
+              "text": "枚 (*mai*)",
+              "correct": true,
+              "why": "**枚** counts flat things such as tickets, paper and plates."
+            },
+            {
+              "text": "杯 (*hai*)",
+              "correct": false,
+              "why": "**杯** counts cupfuls and bowlfuls."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "Two tickets are **二枚** · にまい (*nimai*). The same counter works for postcards and shirts."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.north-exit",
+        "type": "mcq",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "signs",
+          "directions"
+        ],
+        "fields": {
+          "prompt": "Your hotel says to use the **north** exit. Which sign do you follow?",
+          "options": [
+            {
+              "text": "北口",
+              "correct": true,
+              "why": "**北口** (*kitaguchi*) is the north exit."
+            },
+            {
+              "text": "南口",
+              "correct": false,
+              "why": "**南口** (*minamiguchi*) is the south exit."
+            },
+            {
+              "text": "東口",
+              "correct": false,
+              "why": "**東口** (*higashiguchi*) is the east exit."
+            },
+            {
+              "text": "西口",
+              "correct": false,
+              "why": "**西口** (*nishiguchi*) is the west exit."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**北** · きた (*kita*) means north. Station exits often pair a direction with **口** (*-guchi*, opening)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.south",
+        "type": "typed",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **南** mean? Type the English meaning.",
+          "answers": [
+            "south",
+            "the south",
+            "southern"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**南** · みなみ (*minami*) means south; a station’s south exit is **南口** (*minamiguchi*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.east",
+        "type": "basic",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "vocabulary",
+          "directions"
+        ],
+        "fields": {
+          "front": "What does **東** mean?",
+          "back": "**East** · ひがし (*higashi*)",
+          "extra": "Kyoto’s **東山** (*Higashiyama*) district is literally “eastern mountains”. In **東京** (*Tōkyō*) the same kanji is read *tō*."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.west-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "vocabulary",
+          "directions"
+        ],
+        "fields": {
+          "prompt": "Which direction is **西**?",
+          "options": [
+            {
+              "text": "North",
+              "correct": false,
+              "why": "North is **北** (*kita*)."
+            },
+            {
+              "text": "South",
+              "correct": false,
+              "why": "South is **南** (*minami*)."
+            },
+            {
+              "text": "East",
+              "correct": false,
+              "why": "East is **東** (*higashi*)."
+            },
+            {
+              "text": "West",
+              "correct": true,
+              "why": "**西** (*nishi*) means west."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "You can see **西** in **西口** (*nishiguchi*, west exit) and in **関西** (*Kansai*), the region that includes Kyoto."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.tozai-line",
+        "type": "basic",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "signs",
+          "directions"
+        ],
+        "fields": {
+          "front": "What does the name of Kyoto’s **東西線** (*Tōzai-sen*) tell you about its route?",
+          "back": "It runs **east–west**.",
+          "extra": "**東西** (*tōzai*) joins east (**東**) and west (**西**). Kyoto’s other subway line, the Karasuma Line, runs north–south."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.say-station",
+        "type": "typed",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "How do you say **“station”** in Japanese? Type it in romaji or kana.",
+          "answers": [
+            "eki",
+            "えき",
+            "駅"
+          ],
+          "match": "loose",
+          "placeholder": "Type it in romaji or kana",
+          "explanation": "**駅** · えき (*eki*). Station names simply add it at the end, as in **京都駅** (*Kyōto-eki*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.say-ticket",
+        "type": "typed",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What is the everyday Japanese word for a **train ticket**? Type it in romaji or kana.",
+          "answers": [
+            "kippu",
+            "きっぷ",
+            "切符"
+          ],
+          "match": "loose",
+          "placeholder": "Type it in romaji or kana",
+          "explanation": "**切符** · きっぷ (*kippu*). Remember the short held beat before the *p*."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.local-train",
+        "type": "mcq",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "signs",
+          "contrast"
+        ],
+        "fields": {
+          "prompt": "Which type of train stops at **every** station?",
+          "options": [
+            {
+              "text": "快速",
+              "correct": false,
+              "why": "**快速** (*kaisoku*) is a rapid train, which skips some stations."
+            },
+            {
+              "text": "各駅停車",
+              "correct": true,
+              "why": "**各駅停車** (*kakueki teisha*) is a local train, which stops at every station."
+            },
+            {
+              "text": "急行",
+              "correct": false,
+              "why": "**急行** (*kyūkō*) is an express train, which skips stations."
+            },
+            {
+              "text": "特急",
+              "correct": false,
+              "why": "**特急** (*tokkyū*) is a limited express, which makes few stops."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**各駅** means “each station” and **停車** means “stopping”. Local trains are also commonly marked **普通** (*futsū*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.trains.goes-to-kyoto",
+        "type": "basic",
+        "deck": "Travel Japanese::2 Trains & Getting Around",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "trains",
+          "sentence"
+        ],
+        "fields": {
+          "front": "How do you ask **“Does this train go to Kyoto?”**",
+          "back": "**この電車は京都に行きますか。**\n\nこのでんしゃはきょうとにいきますか。 (*Kono densha wa Kyōto ni ikimasu ka.*)",
+          "extra": "Replace **京都** with your destination and ask before you board."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "lw.stage.3-food",
+        "type": "lantern-words",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "game"
+        ],
+        "fields": {
+          "title": "Lantern Words: Food, Cafes & Ordering",
+          "subtitle": "Stage 3 · Food, Cafes & Ordering",
+          "words": [
+            "お茶 | おちゃ | ocha | tea",
+            "お水 | おみず | omizu | water",
+            "お会計 | おかいけい | okaikei | bill",
+            "美味しい | おいしい | oishii | delicious",
+            "抹茶 | まっちゃ | matcha | matcha",
+            "予約 | よやく | yoyaku | reservation",
+            "豆腐 | とうふ | tōfu | tofu",
+            "メニュー | めにゅー | menyū | menu",
+            "ご飯 | ごはん | gohan | rice",
+            "乾杯 | かんぱい | kanpai | cheers",
+            "注文 | ちゅうもん | chūmon | order",
+            "甘い | あまい | amai | sweet"
+          ],
+          "count": 6
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.matcha",
+        "type": "basic",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What is **抹茶**?",
+          "back": "**Matcha, powdered green tea** · まっちゃ (*matcha*)",
+          "extra": "The powder is whisked into hot water, so you drink the leaf itself. **宇治** (*Uji*), just south of Kyoto, is famous for it."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.bill-please",
+        "type": "basic",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "sentence"
+        ],
+        "fields": {
+          "front": "How do you ask for **the bill** in a restaurant?",
+          "back": "**お会計をお願いします。**\n\nおかいけいをおねがいします。 (*Okaikei o onegaishimasu.*)",
+          "extra": "In many casual places you take the slip from your table and pay at the register by the door."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.delicious",
+        "type": "typed",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **美味しい** mean? Type the English meaning.",
+          "answers": [
+            "delicious",
+            "tasty",
+            "yummy",
+            "good",
+            "tastes good",
+            "it's delicious",
+            "it is delicious"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**美味しい** · おいしい (*oishii*). Saying **美味しいです** (*oishii desu*) is an easy, polite compliment to the cook."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.reservation",
+        "type": "basic",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **予約** mean?",
+          "back": "**Reservation** · よやく (*yoyaku*)",
+          "extra": "A table marked **予約席** (*yoyakuseki*) is reserved. To say you have booked, use **予約しています** (*yoyaku shite imasu*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.tofu",
+        "type": "basic",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What food is **豆腐**?",
+          "back": "**Tofu** · とうふ (*tōfu*)",
+          "extra": "Kyoto is known for **湯豆腐** (*yudōfu*), tofu gently simmered in hot broth."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.rice-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "Which menu word means **cooked rice**?",
+          "options": [
+            {
+              "text": "豆腐",
+              "correct": false,
+              "why": "**豆腐** (*tōfu*) is tofu."
+            },
+            {
+              "text": "お茶",
+              "correct": false,
+              "why": "**お茶** (*ocha*) is tea."
+            },
+            {
+              "text": "ご飯",
+              "correct": true,
+              "why": "**ご飯** (*gohan*) is cooked rice."
+            },
+            {
+              "text": "お水",
+              "correct": false,
+              "why": "**お水** (*omizu*) is water."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**ご飯** · ごはん (*gohan*) also means “a meal” in general, which shows how central rice is to Japanese food."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.cheers",
+        "type": "basic",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **乾杯** mean when everyone raises a glass?",
+          "back": "**Cheers!** · かんぱい (*kanpai*)",
+          "extra": "The kanji literally mean “dry cup”. It is polite to wait for the toast before your first sip."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.order-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "sentence",
+          "listening"
+        ],
+        "fields": {
+          "prompt": "A server asks **ご注文はお決まりですか。** What do they want to know?",
+          "options": [
+            {
+              "text": "If you are ready to order",
+              "correct": true,
+              "why": "**ご注文** (*go-chūmon*) is your order and **お決まり** (*o-kimari*) means decided."
+            },
+            {
+              "text": "If you have a reservation",
+              "correct": false,
+              "why": "That question would use **ご予約** (*go-yoyaku*), reservation."
+            },
+            {
+              "text": "If you want the bill",
+              "correct": false,
+              "why": "That question would use **お会計** (*okaikei*), bill."
+            },
+            {
+              "text": "If you want more water",
+              "correct": false,
+              "why": "That question would mention **お水** (*omizu*), water."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**ごちゅうもんはおきまりですか。** (*Go-chūmon wa o-kimari desu ka.*) Listen for **注文** (*chūmon*, order)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.before-eating",
+        "type": "mcq",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "etiquette",
+          "contrast"
+        ],
+        "fields": {
+          "prompt": "Your meal has just arrived. What do you say **before eating**?",
+          "options": [
+            {
+              "text": "ごちそうさまでした",
+              "correct": false,
+              "why": "**ごちそうさまでした** (*gochisōsama deshita*) is said after the meal."
+            },
+            {
+              "text": "いただきます",
+              "correct": true,
+              "why": "**いただきます** (*itadakimasu*) is said just before you start eating."
+            },
+            {
+              "text": "おやすみなさい",
+              "correct": false,
+              "why": "**おやすみなさい** (*oyasuminasai*) means good night."
+            },
+            {
+              "text": "どういたしまして",
+              "correct": false,
+              "why": "**どういたしまして** (*dō itashimashite*) means you’re welcome."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "*Itadakimasu* literally means “I humbly receive”, and expresses gratitude for the food."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.after-eating",
+        "type": "basic",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "etiquette"
+        ],
+        "fields": {
+          "front": "What do you say **after finishing** a meal?",
+          "back": "**ごちそうさまでした** (*gochisōsama deshita*)",
+          "extra": "It thanks whoever provided the meal, so it is also a lovely thing to say to staff as you leave a restaurant."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.sweet",
+        "type": "typed",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **甘い** mean? Type the English meaning.",
+          "answers": [
+            "sweet",
+            "sugary",
+            "sweet taste",
+            "it's sweet"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**甘い** · あまい (*amai*) describes a sweet taste; Kyoto’s traditional sweets are called **和菓子** (*wagashi*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.say-tea",
+        "type": "typed",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "How do you say **“tea”** in Japanese? Type it in romaji or kana.",
+          "answers": [
+            "ocha",
+            "o-cha",
+            "o cha",
+            "cha",
+            "おちゃ",
+            "お茶",
+            "ちゃ",
+            "茶"
+          ],
+          "match": "loose",
+          "placeholder": "Type it in romaji or kana",
+          "explanation": "**お茶** · おちゃ (*ocha*). The polite **お** is nearly always included in everyday speech."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.this-please",
+        "type": "basic",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "sentence"
+        ],
+        "fields": {
+          "front": "What can you say while pointing at a menu item to order it?",
+          "back": "**これをください。** — “This, please.”\n\n(*Kore o kudasai.*)",
+          "extra": "**これ** (*kore*) means “this”, so the phrase works in shops too."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.how-many-people",
+        "type": "basic",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "sentence",
+          "listening"
+        ],
+        "fields": {
+          "front": "At a restaurant door, staff ask **何名様ですか。** What do they want to know?",
+          "back": "**How many people are in your party.**\n\nなんめいさまですか。 (*Nanmei-sama desu ka.*)",
+          "extra": "For two people, answer **二人です。** (*Futari desu.*); for one, **一人です。** (*Hitori desu.*)"
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.chopsticks-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "vocabulary",
+          "contrast"
+        ],
+        "fields": {
+          "prompt": "Which word means **“chopsticks”**?",
+          "options": [
+            {
+              "text": "橋",
+              "correct": false,
+              "why": "**橋** is also read *hashi*, but it means bridge."
+            },
+            {
+              "text": "皿",
+              "correct": false,
+              "why": "**皿** (*sara*) means plate."
+            },
+            {
+              "text": "茶",
+              "correct": false,
+              "why": "**茶** (*cha*) means tea."
+            },
+            {
+              "text": "箸",
+              "correct": true,
+              "why": "**箸** (*hashi*) means chopsticks."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**箸** has the bamboo radical (**⺮**) on top, while **橋** (bridge) has the tree radical (**木**) on the left. In restaurants you will often hear the polite **お箸** (*ohashi*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.food.chopstick-rest",
+        "type": "mcq",
+        "deck": "Travel Japanese::3 Food, Cafes & Ordering",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "food",
+          "etiquette"
+        ],
+        "fields": {
+          "prompt": "You pause during a meal. Where should your chopsticks go?",
+          "options": [
+            {
+              "text": "Upright in the rice",
+              "correct": false,
+              "why": "This recalls an offering of rice made to the dead at funerals."
+            },
+            {
+              "text": "Stuck into the food",
+              "correct": false,
+              "why": "Spearing food with chopsticks is considered poor manners."
+            },
+            {
+              "text": "On the chopstick rest",
+              "correct": true,
+              "why": "A chopstick rest, **箸置き** (*hashioki*), is the right place."
+            },
+            {
+              "text": "Crossed on the plate",
+              "correct": false,
+              "why": "Leaving chopsticks crossed is considered untidy manners."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "The rest is called **箸置き** · はしおき (*hashioki*). If there is none, you can rest them on their folded paper sleeve."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "lw.stage.4-kyoto",
+        "type": "lantern-words",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "game"
+        ],
+        "fields": {
+          "title": "Lantern Words: Kyoto Temples & Seasons",
+          "subtitle": "Stage 4 · Kyoto Temples & Seasons",
+          "words": [
+            "紅葉 | もみじ | momiji | autumn leaves",
+            "桜 | さくら | sakura | cherry blossom",
+            "お寺 | おてら | otera | temple",
+            "神社 | じんじゃ | jinja | shrine",
+            "鳥居 | とりい | torii | torii gate",
+            "提灯 | ちょうちん | chōchin | paper lantern",
+            "庭 | にわ | niwa | garden",
+            "川 | かわ | kawa | river",
+            "橋 | はし | hashi | bridge",
+            "竹 | たけ | take | bamboo",
+            "山 | やま | yama | mountain",
+            "石 | いし | ishi | stone"
+          ],
+          "count": 6
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.momiji",
+        "type": "basic",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary",
+          "seasons"
+        ],
+        "fields": {
+          "front": "What does **紅葉** mean?",
+          "back": "**Autumn leaves** · もみじ (*momiji*)",
+          "extra": "Written with the kanji for crimson (**紅**) and leaf (**葉**), *momiji* refers especially to Kyoto’s fiery red Japanese maple leaves in November. (As a compound reading, *kōyō* refers to autumn foliage in general.)"
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.temple-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary",
+          "contrast"
+        ],
+        "fields": {
+          "prompt": "Which word means a **Buddhist temple**?",
+          "options": [
+            {
+              "text": "神社",
+              "correct": false,
+              "why": "**神社** (*jinja*) is a Shinto shrine."
+            },
+            {
+              "text": "お寺",
+              "correct": true,
+              "why": "**お寺** (*otera*) is a Buddhist temple."
+            },
+            {
+              "text": "鳥居",
+              "correct": false,
+              "why": "**鳥居** (*torii*) is the gate of a Shinto shrine."
+            },
+            {
+              "text": "庭",
+              "correct": false,
+              "why": "**庭** (*niwa*) means garden."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**お寺** (*otera*) is Buddhist and **神社** (*jinja*) is Shinto. A torii gate at the entrance usually signals a shrine."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.cherry-blossom",
+        "type": "typed",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **桜** mean? Type the English meaning.",
+          "answers": [
+            "cherry blossom",
+            "cherry blossoms",
+            "cherry tree",
+            "cherry trees",
+            "cherry"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**桜** · さくら (*sakura*) means both the tree and its blossoms, which usually peak in Kyoto around early April."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.shrine",
+        "type": "basic",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **神社** mean?",
+          "back": "**Shinto shrine** · じんじゃ (*jinja*)",
+          "extra": "The first kanji, **神**, refers to the *kami*, the deities of Shinto. A Buddhist temple is **お寺** (*otera*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.torii-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "culture"
+        ],
+        "fields": {
+          "prompt": "What does a **鳥居** mark?",
+          "options": [
+            {
+              "text": "The way into a Shinto shrine",
+              "correct": true,
+              "why": "A **鳥居** (*torii*) marks the threshold of a shrine’s sacred space."
+            },
+            {
+              "text": "The main hall of a temple",
+              "correct": false,
+              "why": "A temple’s main hall is a **本堂** (*hondō*)."
+            },
+            {
+              "text": "The ticket gate of a station",
+              "correct": false,
+              "why": "A station’s ticket gate is a **改札** (*kaisatsu*)."
+            },
+            {
+              "text": "The bridge across a river",
+              "correct": false,
+              "why": "A bridge is a **橋** (*hashi*)."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**鳥居** · とりい (*torii*). Many visitors give a small bow before walking through."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.paper-lantern",
+        "type": "basic",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **提灯** mean?",
+          "back": "**Paper lantern** · ちょうちん (*chōchin*)",
+          "extra": "Look for them glowing outside traditional restaurants and at festivals; a red one, **赤提灯** (*akachōchin*), often marks a casual pub."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.garden",
+        "type": "typed",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **庭** mean? Type the English meaning.",
+          "answers": [
+            "garden",
+            "gardens",
+            "yard",
+            "a garden"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**庭** · にわ (*niwa*) means garden. In the compound **庭園** (*teien*), a formal landscaped garden, it is read *tei*."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.river",
+        "type": "basic",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "In the name **鴨川** (*Kamogawa*), what does **川** mean?",
+          "back": "**River** · かわ (*kawa*)",
+          "extra": "*Kawa* often becomes *-gawa* at the end of a river’s name. The Kamo River runs through the heart of Kyoto."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.say-bamboo",
+        "type": "typed",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "How do you say **“bamboo”** in Japanese? Type it in romaji or kana.",
+          "answers": [
+            "take",
+            "たけ",
+            "竹",
+            "タケ"
+          ],
+          "match": "loose",
+          "placeholder": "Type it in romaji or kana",
+          "explanation": "**竹** · たけ (*take*), said in two beats as *ta-ke*. The bamboo grove in Arashiyama is called **竹林** (*chikurin*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.mountain-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "The Kyoto place names **嵐山** and **東山** share a kanji. What does **山** mean?",
+          "options": [
+            {
+              "text": "River",
+              "correct": false,
+              "why": "River is **川** (*kawa*)."
+            },
+            {
+              "text": "Stone",
+              "correct": false,
+              "why": "Stone is **石** (*ishi*)."
+            },
+            {
+              "text": "Garden",
+              "correct": false,
+              "why": "Garden is **庭** (*niwa*)."
+            },
+            {
+              "text": "Mountain",
+              "correct": true,
+              "why": "**山** (*yama*) means mountain."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**嵐山** is *Arashiyama* and **東山** is *Higashiyama*; both end in **山** · やま (*yama*)."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.autumn-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary",
+          "seasons"
+        ],
+        "fields": {
+          "prompt": "Which word means **“autumn”**?",
+          "options": [
+            {
+              "text": "春",
+              "correct": false,
+              "why": "**春** (*haru*) means spring."
+            },
+            {
+              "text": "夏",
+              "correct": false,
+              "why": "**夏** (*natsu*) means summer."
+            },
+            {
+              "text": "秋",
+              "correct": true,
+              "why": "**秋** (*aki*) means autumn."
+            },
+            {
+              "text": "冬",
+              "correct": false,
+              "why": "**冬** (*fuyu*) means winter."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**秋** · あき (*aki*) is Kyoto’s season for maple leaves, usually at their best in mid-to-late November."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.temple-names",
+        "type": "basic",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "signs"
+        ],
+        "fields": {
+          "front": "What does the final **寺** tell you in names like **金閣寺** and **清水寺**?",
+          "back": "The place is a **Buddhist temple**.",
+          "extra": "In names, **寺** is read *-ji* or *-dera*: **金閣寺** is *Kinkaku-ji*, while **清水寺** is *Kiyomizu-dera*."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.fushimi-inari",
+        "type": "basic",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "culture"
+        ],
+        "fields": {
+          "front": "What kind of place is **伏見稲荷大社** (*Fushimi Inari Taisha*)?",
+          "back": "A **Shinto shrine**",
+          "extra": "The ending **大社** (*taisha*) means “grand shrine”. This one is famous for its paths lined with thousands of vermilion torii gates."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.hanami",
+        "type": "basic",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "culture",
+          "seasons"
+        ],
+        "fields": {
+          "front": "What is **花見**?",
+          "back": "**Cherry-blossom viewing** · はなみ (*hanami*)",
+          "extra": "Literally “flower viewing”, it often means a relaxed picnic with friends beneath the trees."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.festival",
+        "type": "typed",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **祭り** mean? Type the English meaning.",
+          "answers": [
+            "festival",
+            "festivals",
+            "a festival",
+            "matsuri festival"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**祭り** · まつり (*matsuri*). Kyoto’s most famous is **祇園祭** (*Gion Matsuri*), held throughout July."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.kyoto.photo-permission",
+        "type": "basic",
+        "deck": "Travel Japanese::4 Kyoto Temples & Seasons",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "kyoto-sights",
+          "sentence",
+          "etiquette"
+        ],
+        "fields": {
+          "front": "How do you ask **“May I take a photo?”**",
+          "back": "**写真を撮ってもいいですか。**\n\nしゃしんをとってもいいですか。 (*Shashin o totte mo ii desu ka.*)",
+          "extra": "Temple halls often prohibit photography; the sign to look for is **撮影禁止** (*satsuei kinshi*), “no photography”."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "lw.stage.5-phrases",
+        "type": "lantern-words",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "game"
+        ],
+        "fields": {
+          "title": "Lantern Words: Everyday Phrases",
+          "subtitle": "Stage 5 · Politeness & Everyday Phrases",
+          "words": [
+            "ありがとう | ありがとう | arigatō | thank you",
+            "すみません | すみません | sumimasen | excuse me",
+            "お願いします | おねがいします | onegaishimasu | please",
+            "大丈夫 | だいじょうぶ | daijōbu | all right",
+            "わかりました | わかりました | wakarimashita | understood",
+            "こんにちは | こんにちは | konnichiwa | hello",
+            "こんばんは | こんばんは | konbanwa | good evening",
+            "はい | はい | hai | yes",
+            "いいえ | いいえ | iie | no",
+            "どうぞ | どうぞ | dōzo | go ahead",
+            "おはよう | おはよう | ohayō | good morning"
+          ],
+          "count": 5
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.say-thank-you",
+        "type": "typed",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "How do you say **“thank you”** in Japanese? Type it in romaji or kana.",
+          "answers": [
+            "arigatō",
+            "arigato",
+            "arigatou",
+            "arigatoo",
+            "arigatō gozaimasu",
+            "arigato gozaimasu",
+            "arigatou gozaimasu",
+            "dōmo arigatō",
+            "domo arigato",
+            "doumo arigatou",
+            "dōmo",
+            "domo",
+            "doumo",
+            "ありがとう",
+            "ありがとうございます",
+            "どうもありがとう",
+            "どうも",
+            "有難う"
+          ],
+          "match": "loose",
+          "placeholder": "Type it in romaji or kana",
+          "explanation": "**ありがとう** (*arigatō*) is friendly; add **ございます** (*gozaimasu*) with staff and strangers."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.sumimasen-mcq",
+        "type": "mcq",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "usage"
+        ],
+        "fields": {
+          "prompt": "Which word can apologise, get you past someone **and** call a server?",
+          "options": [
+            {
+              "text": "ありがとう",
+              "correct": false,
+              "why": "**ありがとう** (*arigatō*) only expresses thanks."
+            },
+            {
+              "text": "いただきます",
+              "correct": false,
+              "why": "**いただきます** (*itadakimasu*) is said before eating."
+            },
+            {
+              "text": "すみません",
+              "correct": true,
+              "why": "**すみません** (*sumimasen*) covers “excuse me”, “sorry” and getting attention."
+            },
+            {
+              "text": "こんにちは",
+              "correct": false,
+              "why": "**こんにちは** (*konnichiwa*) is a daytime greeting."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**すみません** (*sumimasen*) is a traveler’s most versatile word. In a restaurant, calling it out clearly is normal and polite."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.please-request",
+        "type": "basic",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "vocabulary"
+        ],
+        "fields": {
+          "front": "What does **お願いします** mean when you make a request?",
+          "back": "**Please** · おねがいします (*onegaishimasu*)",
+          "extra": "Put it after what you want: **お会計お願いします** (*okaikei onegaishimasu*) asks for the bill."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.no-bag",
+        "type": "basic",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "usage"
+        ],
+        "fields": {
+          "front": "A cashier offers a bag and you reply **大丈夫です。** What do you mean?",
+          "back": "**“No, thank you — I’m fine.”**\n\nだいじょうぶです。 (*Daijōbu desu.*)",
+          "extra": "**大丈夫** literally means “all right”. Used about yourself after a stumble, the same phrase means “I’m OK”."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.understood",
+        "type": "typed",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **わかりました** mean? Type the English meaning.",
+          "answers": [
+            "understood",
+            "I understand",
+            "I understood",
+            "got it",
+            "I got it",
+            "I see",
+            "okay",
+            "ok",
+            "all right",
+            "alright"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**わかりました** (*wakarimashita*) politely confirms that you have understood directions or instructions."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.evening-greeting",
+        "type": "mcq",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "usage",
+          "contrast"
+        ],
+        "fields": {
+          "prompt": "You arrive at your inn at **8 p.m.** Which greeting fits?",
+          "options": [
+            {
+              "text": "おはようございます",
+              "correct": false,
+              "why": "**おはようございます** (*ohayō gozaimasu*) is good morning."
+            },
+            {
+              "text": "こんばんは",
+              "correct": true,
+              "why": "**こんばんは** (*konbanwa*) is good evening."
+            },
+            {
+              "text": "こんにちは",
+              "correct": false,
+              "why": "**こんにちは** (*konnichiwa*) is a daytime hello."
+            },
+            {
+              "text": "おやすみなさい",
+              "correct": false,
+              "why": "**おやすみなさい** (*oyasuminasai*) is good night, said before sleep."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "**こんばんは** greets someone in the evening. The final **は** is written *ha* but pronounced *wa*."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.no",
+        "type": "typed",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "What does **いいえ** mean? Type the English meaning.",
+          "answers": [
+            "no",
+            "no thank you",
+            "not at all"
+          ],
+          "match": "loose",
+          "placeholder": "Type the English meaning",
+          "explanation": "**いいえ** (*iie*) means no, and its opposite is **はい** (*hai*), yes. To turn down an offer, **大丈夫です** (*daijōbu desu*) sounds softer."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.go-ahead",
+        "type": "basic",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "usage"
+        ],
+        "fields": {
+          "front": "Someone holds a door for you and says **どうぞ**. What do they mean?",
+          "back": "**“Go ahead.”** (*dōzo*)",
+          "extra": "**どうぞ** offers something to someone: a seat, a gift or the right of way. It is not used to ask for things."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.entering-room",
+        "type": "basic",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "etiquette"
+        ],
+        "fields": {
+          "front": "What polite phrase do you say as you enter someone’s office?",
+          "back": "**失礼します** · しつれいします (*shitsurei shimasu*)",
+          "extra": "It literally means “I am being rude”. People also say it when leaving a room or ending a phone call."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.say-hello",
+        "type": "typed",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "How do you say a daytime **“hello”** in Japanese? Type it in romaji or kana.",
+          "answers": [
+            "konnichiwa",
+            "konnichi wa",
+            "kon'nichiwa",
+            "konnichiha",
+            "konichiwa",
+            "こんにちは",
+            "こんにちわ",
+            "今日は"
+          ],
+          "match": "loose",
+          "placeholder": "Type it in romaji or kana",
+          "explanation": "**こんにちは** (*konnichiwa*). The final sound *wa* is written with **は**, and the double *n* is held for a beat."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.speak-english",
+        "type": "basic",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "sentence"
+        ],
+        "fields": {
+          "front": "How do you ask **“Do you speak English?”**",
+          "back": "**英語を話せますか。**\n\nえいごをはなせますか。 (*Eigo o hanasemasu ka.*)",
+          "extra": "Open with **すみません** (*sumimasen*) to sound more considerate."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.dont-understand",
+        "type": "basic",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "sentence"
+        ],
+        "fields": {
+          "front": "How do you say **“I don’t understand”**?",
+          "back": "**わかりません。** (*Wakarimasen.*)",
+          "extra": "Compare **わかりました** (*wakarimashita*), “understood”: only the ending changes."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.once-more",
+        "type": "basic",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "sentence"
+        ],
+        "fields": {
+          "front": "How do you ask someone to **say something again**?",
+          "back": "**もう一度お願いします。** — “Once more, please.”\n\nもういちどおねがいします。 (*Mō ichido onegaishimasu.*)",
+          "extra": "To ask for slower speech, say **ゆっくりお願いします。** (*Yukkuri onegaishimasu.*)"
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.youre-welcome",
+        "type": "mcq",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "vocabulary"
+        ],
+        "fields": {
+          "prompt": "Which phrase is the standard way to say **“You’re welcome”**?",
+          "options": [
+            {
+              "text": "お願いします",
+              "correct": false,
+              "why": "**お願いします** (*onegaishimasu*) means please."
+            },
+            {
+              "text": "ごめんなさい",
+              "correct": false,
+              "why": "**ごめんなさい** (*gomen nasai*) means I’m sorry."
+            },
+            {
+              "text": "わかりました",
+              "correct": false,
+              "why": "**わかりました** (*wakarimashita*) means understood."
+            },
+            {
+              "text": "どういたしまして",
+              "correct": true,
+              "why": "**どういたしまして** (*dō itashimashite*) means you’re welcome."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "In casual conversation, many people simply reply **いえいえ** (*ie ie*), “not at all”."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.how-much",
+        "type": "basic",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "sentence"
+        ],
+        "fields": {
+          "front": "How do you ask **“How much is this?”**",
+          "back": "**これはいくらですか。** (*Kore wa ikura desu ka.*)",
+          "extra": "Prices are marked with **円** (*en*, yen) or **¥**; **税込** (*zeikomi*) means tax is included."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "jp.phrases.polite-thanks",
+        "type": "mcq",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "usage",
+          "contrast"
+        ],
+        "fields": {
+          "prompt": "Which thank-you is the **most polite** choice for your inn’s host?",
+          "options": [
+            {
+              "text": "ありがとうございます",
+              "correct": true,
+              "why": "Adding **ございます** (*gozaimasu*) makes the thanks properly polite."
+            },
+            {
+              "text": "ありがとう",
+              "correct": false,
+              "why": "**ありがとう** (*arigatō*) is friendly but casual."
+            },
+            {
+              "text": "どうも",
+              "correct": false,
+              "why": "**どうも** (*dōmo*) on its own is a brief, casual thanks."
+            },
+            {
+              "text": "サンキュー",
+              "correct": false,
+              "why": "**サンキュー** (*sankyū*) is a playful, very casual “thank you”."
+            }
+          ],
+          "shuffle": true,
+          "explanation": "Use **ありがとうございます** (*arigatō gozaimasu*) with hosts, staff and strangers; it is never too formal for a traveler."
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      },
+      {
+        "id": "lw.stage.6-grand-river",
+        "type": "lantern-words",
+        "deck": "Travel Japanese::5 Politeness & Everyday Phrases",
+        "tags": [
+          "japanese",
+          "kyoto",
+          "phrases",
+          "game",
+          "review"
+        ],
+        "fields": {
+          "title": "Lantern Words: Grand Kyoto River",
+          "subtitle": "Stage 6 · Grand Kyoto River Review",
+          "words": [
+            "駅 | えき | eki | station",
+            "水 | みず | mizu | water",
+            "新幹線 | しんかんせん | shinkansen | bullet train",
+            "抹茶 | まっちゃ | matcha | matcha",
+            "紅葉 | もみじ | momiji | autumn leaves",
+            "鳥居 | とりい | torii | torii gate",
+            "提灯 | ちょうちん | chōchin | paper lantern",
+            "ありがとう | ありがとう | arigatō | thank you",
+            "切符 | きっぷ | kippu | ticket",
+            "桜 | さくら | sakura | cherry blossom",
+            "お寺 | おてら | otera | temple",
+            "すみません | すみません | sumimasen | excuse me"
+          ],
+          "count": 8
+        },
+        "source": "Lantern Words: Travel Japanese (Kyoto Edition)",
+        "notes": ""
+      }
+    ]
+  }
+}
