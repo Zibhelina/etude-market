@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T03:18:55.074Z",
+ "generated": "2026-12-24T04:13:57.337Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -590,6 +590,81 @@
    }
   },
   {
+   "id": "cfa-l1",
+   "kind": "deck",
+   "name": "CFA Level I Quantitative & Ethics Lab",
+   "description": "Practice CFA Level I by doing the work. Load cash flows into a 3D financial calculator with the right signs, bend bond price, yield-curve and option surfaces, scrub along the security market line, and tap the sentence that breaks the Standards.\n\nThe deck has 60 interactive items in six chapters: Ethics & Professional Standards, Quantitative Methods & TVM, Financial Statement Analysis & IFRS/GAAP, Fixed Income, Duration & Yield Curves, Equity, Derivatives & Portfolio, and the CFA Quant & Ethics Arena. Ethics follows the 12th edition of the Code and Standards, including Standard I(E) Competence and the wider cost disclosure in V(B).\n\nEvery item ends with a short explanation and the exam trap to watch for. Two timed drills of six questions each can be replayed whenever you like.\n\nWorks with mouse, touch and keyboard, in light and dark themes.\n\nIndependent study material. Not affiliated with, endorsed by, or sponsored by CFA Institute. CFA® and Chartered Financial Analyst® are registered trademarks owned by CFA Institute.",
+   "author": "Zibhelina",
+   "tags": [
+    "cfa",
+    "cfa level 1",
+    "finance",
+    "ethics",
+    "quantitative methods",
+    "fixed income",
+    "financial statement analysis",
+    "derivatives",
+    "portfolio management",
+    "interactive",
+    "3d"
+   ],
+   "version": "2",
+   "updated": "2026-12-23",
+   "path": "entries/decks/cfa-l1.json",
+   "bytes": 987368,
+   "cover": "covers/decks/cfa-l1.webp",
+   "media": [
+    "media/decks/cfa-l1/01-calculator-3d-dark.webp",
+    "media/decks/cfa-l1/02-price-surface-3d-dark.webp",
+    "media/decks/cfa-l1/03-security-market-line-light.webp",
+    "media/decks/cfa-l1/04-ethics-audit-dark.webp",
+    "media/decks/cfa-l1/05-statement-ripple-light.webp",
+    "media/decks/cfa-l1/06-quant-sprint-dark.webp"
+   ],
+   "summary": {
+    "decks": [
+     "CFA Level I Quantitative & Ethics Lab",
+     "CFA Level I Quantitative & Ethics Lab::01 Ethics & Professional Standards",
+     "CFA Level I Quantitative & Ethics Lab::02 Quantitative Methods & TVM",
+     "CFA Level I Quantitative & Ethics Lab::03 Financial Statement Analysis & IFRS/GAAP",
+     "CFA Level I Quantitative & Ethics Lab::04 Fixed Income, Duration & Yield Curves",
+     "CFA Level I Quantitative & Ethics Lab::05 Equity, Derivatives & Portfolio (CAPM/SML)",
+     "CFA Level I Quantitative & Ethics Lab::06 CFA Quant & Ethics Arena"
+    ],
+    "items": 60,
+    "cardTypes": {
+     "cfa-case-desk": 24,
+     "cfa-ba2-3d": 19,
+     "cfa-chart-canvas": 15,
+     "cfa-desk-drill": 2
+    },
+    "types": [
+     {
+      "id": "cfa-ba2-3d",
+      "name": "CFA 3D Desk"
+     },
+     {
+      "id": "cfa-chart-canvas",
+      "name": "CFA Chart"
+     },
+     {
+      "id": "cfa-case-desk",
+      "name": "CFA Case Desk"
+     },
+     {
+      "id": "cfa-desk-drill",
+      "name": "CFA Desk Drill"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Audit this underwriting memo and name any Standard it breaches.",
+     "Audit this site-visit log and name any Standard it breaches.",
+     "Audit this mandate memo and name any Standard it breaches."
+    ]
+   }
+  },
+  {
    "id": "clinical-vignette",
    "kind": "type",
    "name": "Clinical Vignette",
@@ -693,6 +768,82 @@
      "OSI Model (Bottom to Top)",
      "Citric Acid (Krebs) Cycle",
      "Safe Feature-Branch Rebase Workflow"
+    ]
+   }
+  },
+  {
+   "id": "comptia-aplus",
+   "kind": "deck",
+   "name": "CompTIA A+ V15 Lab",
+   "description": "Practice CompTIA A+ V15 by doing the work. Seat memory, processors and NVMe drives on detailed ATX, microATX and laptop boards. Crimp RJ45 connectors pin by pin, patch services to their ports, and run commands in a terminal until the fault is clear.\n\nThe deck has 56 interactive labs in six chapters: Hardware & Mobile, Cabling & Ports, Storage, Power & Hardware Triage, Windows & Linux CLI, Security & Malware Response, and the Helpdesk Shift Arena. It includes V15 topics such as Zero Trust, XDR, the ten-step malware removal process, order of volatility, dnf and safe use of AI.\n\nEvery lab ends with a short explanation of why the answer is right, the exam trap to watch for, and the exam objective it covers. Two timed shifts give you six live tickets each, and you can replay them whenever you like.\n\nWorks with mouse, touch and keyboard, in light and dark themes.\n\nIndependent study material. Not affiliated with, endorsed by, or sponsored by CompTIA. CompTIA and A+ are trademarks of CompTIA, Inc.",
+   "author": "Zibhelina",
+   "tags": [
+    "comptia",
+    "a+",
+    "220-1201",
+    "220-1202",
+    "it certification",
+    "hardware",
+    "networking",
+    "cybersecurity",
+    "linux",
+    "windows",
+    "pbq",
+    "interactive"
+   ],
+   "version": "2",
+   "updated": "2026-12-23",
+   "path": "entries/decks/comptia-aplus.json",
+   "bytes": 1340558,
+   "cover": "covers/decks/comptia-aplus.webp",
+   "media": [
+    "media/decks/comptia-aplus/01-hardware-atx-dark.webp",
+    "media/decks/comptia-aplus/02-hardware-laptop-light.webp",
+    "media/decks/comptia-aplus/03-rj45-crimp-dark.webp",
+    "media/decks/comptia-aplus/04-rack-patchbay-dark.webp",
+    "media/decks/comptia-aplus/05-console-dark.webp",
+    "media/decks/comptia-aplus/06-shift-boss-dark.webp"
+   ],
+   "summary": {
+    "decks": [
+     "CompTIA A+ V15",
+     "CompTIA A+ V15::01 Hardware & Mobile",
+     "CompTIA A+ V15::02 Cabling & Ports",
+     "CompTIA A+ V15::03 Storage, Power & Hardware Triage",
+     "CompTIA A+ V15::04 Windows & Linux CLI",
+     "CompTIA A+ V15::05 Security & Malware Response",
+     "CompTIA A+ V15::06 Helpdesk Shift Arena"
+    ],
+    "items": 56,
+    "cardTypes": {
+     "aplus-hardware": 14,
+     "aplus-network": 16,
+     "aplus-console": 24,
+     "aplus-shift": 2
+    },
+    "types": [
+     {
+      "id": "aplus-hardware",
+      "name": "A+ Hardware Bench"
+     },
+     {
+      "id": "aplus-network",
+      "name": "A+ Network Bench"
+     },
+     {
+      "id": "aplus-console",
+      "name": "A+ Console"
+     },
+     {
+      "id": "aplus-shift",
+      "name": "A+ Helpdesk Shift"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Seat both DDR5 SO-DIMMs in this laptop's memory slots.",
+     "Install the NVMe drive and the Wi-Fi 6E card in this laptop.",
+     "Fit the 5G modem, then reconnect the laptop's internal battery lead."
     ]
    }
   },
@@ -850,6 +1001,82 @@
      },
      "base": "snow"
     }
+   }
+  },
+  {
+   "id": "enem",
+   "kind": "deck",
+   "name": "ENEM: Laboratório de Alta Performance",
+   "description": "Treine para o ENEM fazendo. Acione chaves e troque resistores em uma bancada de circuitos 3D que responde à Lei de Ohm. Titule e dilua soluções em um béquer de vidro e veja o pH e a cor mudarem. Percorra gráficos com um cursor de precisão ou ajuste os coeficientes até a curva cumprir os dados.\n\nSão 60 cartas em seis capítulos: Estratégia TRI & Interpretação, Matemática, Física, Química, Biologia, Humanas & Redação, e a Arena ENEM. Na Redação, você monta a proposta de intervenção com os cinco elementos da Competência 5 e aprende a reconhecer o que não pontua.\n\nToda carta termina com uma explicação curta e a pegadinha clássica daquele assunto. Os dois simulados cronometrados trazem seis questões cada, e você pode refazê-los quando quiser.\n\nFunciona com mouse, toque e teclado, nos temas claro e escuro.\n\nMaterial autoral e independente, alinhado à Matriz de Referência pública. Sem vínculo com o INEP ou o MEC.",
+   "author": "Zibhelina",
+   "tags": [
+    "enem",
+    "vestibular",
+    "português",
+    "matemática",
+    "física",
+    "química",
+    "biologia",
+    "humanas",
+    "redação",
+    "tri",
+    "3d",
+    "interativo"
+   ],
+   "version": "2",
+   "updated": "2026-12-23",
+   "path": "entries/decks/enem.json",
+   "bytes": 1006967,
+   "cover": "covers/decks/enem.webp",
+   "media": [
+    "media/decks/enem/01-circuito-3d-dark.webp",
+    "media/decks/enem/02-titulacao-3d-light.webp",
+    "media/decks/enem/03-grafico-area-dark.webp",
+    "media/decks/enem/04-parabola-light.webp",
+    "media/decks/enem/05-redacao-c5-dark.webp",
+    "media/decks/enem/06-arena-dark.webp"
+   ],
+   "summary": {
+    "decks": [
+     "ENEM: Laboratório de Alta Performance",
+     "ENEM: Laboratório de Alta Performance::01 Estratégia TRI & Interpretação",
+     "ENEM: Laboratório de Alta Performance::02 Matemática: Funções, Geometria & Gráficos",
+     "ENEM: Laboratório de Alta Performance::03 Física: Cinemática, Energia & Circuitos",
+     "ENEM: Laboratório de Alta Performance::04 Química: Soluções, pH & Estequiometria",
+     "ENEM: Laboratório de Alta Performance::05 Biologia, Humanas & Redação Nota 1000",
+     "ENEM: Laboratório de Alta Performance::06 Arena ENEM (Simulados Cronometrados)"
+    ],
+    "items": 60,
+    "cardTypes": {
+     "enem-editorial": 24,
+     "enem-graph-canvas": 17,
+     "enem-bench-3d": 17,
+     "enem-arena": 2
+    },
+    "types": [
+     {
+      "id": "enem-bench-3d",
+      "name": "ENEM · Bancada 3D"
+     },
+     {
+      "id": "enem-graph-canvas",
+      "name": "ENEM · Gráfico vivo"
+     },
+     {
+      "id": "enem-editorial",
+      "name": "ENEM · Leitura e Redação"
+     },
+     {
+      "id": "enem-arena",
+      "name": "ENEM · Arena"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Classifique as três questões de Matemática pelo custo real de resolução.",
+     "Classifique as três questões de Natureza antes de começar a resolver.",
+     "Classifique pelo que o comando pede, não pelo tamanho do texto."
+    ]
    }
   },
   {
@@ -2056,6 +2283,80 @@
    }
   },
   {
+   "id": "mcat",
+   "kind": "deck",
+   "name": "MCAT Active Lab",
+   "description": "Practice the MCAT by working with the science. Turn a 3D amino acid in your hand and watch protons leave as the pH rises. Slide an arrow along an optical bench until the lens throws the image you need. Place hormones on a nephron, metabolism in a cell and functions on a brain. Read enzyme plots, titration curves and spectra with a live crosshair, and find the sentence that carries a CARS argument.\n\nThe deck has 60 interactive items in six chapters and covers all four sections: Chemical and Physical Foundations, CARS, Biological and Biochemical Foundations, and Psychological, Social and Biological Foundations. Amino acid pKa values, lens distances and enzyme plots are calculated, not sketched.\n\nEvery item ends with a short explanation and the exam trap to watch for. Two timed runs give you six questions each, and you can replay them whenever you like.\n\nWorks with mouse, touch and keyboard, in light and dark themes.\n\nIndependent study material. MCAT is a registered trademark of the Association of American Medical Colleges, which does not sponsor or endorse this deck.",
+   "author": "Zibhelina",
+   "tags": [
+    "mcat",
+    "pre-med",
+    "biochemistry",
+    "chemistry",
+    "physics",
+    "biology",
+    "psychology",
+    "cars",
+    "3d",
+    "interactive"
+   ],
+   "version": "2",
+   "updated": "2026-12-23",
+   "path": "entries/decks/mcat.json",
+   "bytes": 1193523,
+   "cover": "covers/decks/mcat.webp",
+   "media": [
+    "media/decks/mcat/01-amino-3d-dark.webp",
+    "media/decks/mcat/02-optics-3d-light.webp",
+    "media/decks/mcat/03-nephron-plate-dark.webp",
+    "media/decks/mcat/04-brain-plate-light.webp",
+    "media/decks/mcat/05-kinetics-dark.webp",
+    "media/decks/mcat/06-arena-dark.webp"
+   ],
+   "summary": {
+    "decks": [
+     "MCAT Active Lab",
+     "MCAT Active Lab::01 Amino Acids, pI & 3D Molecular Structure (BBLS)",
+     "MCAT Active Lab::02 Optics, Lenses & Physical Sciences (CPBS)",
+     "MCAT Active Lab::03 Nephron, Bioenergetics & Cellular Localization (BBLS)",
+     "MCAT Active Lab::04 Enzyme Kinetics, Spectroscopy & Experimental Data (CPBS/BBLS)",
+     "MCAT Active Lab::05 Neuroanatomy, Behavior & CARS Reasoning (PSBB/CARS)",
+     "MCAT Active Lab::06 MCAT Rapid Recall Arena"
+    ],
+    "items": 60,
+    "cardTypes": {
+     "mcat-mol-3d": 16,
+     "mcat-data-lab": 22,
+     "mcat-plate": 20,
+     "mcat-arena": 2
+    },
+    "types": [
+     {
+      "id": "mcat-mol-3d",
+      "name": "MCAT 3D Bench"
+     },
+     {
+      "id": "mcat-plate",
+      "name": "MCAT Specimen Plate"
+     },
+     {
+      "id": "mcat-data-lab",
+      "name": "MCAT Data Lab"
+     },
+     {
+      "id": "mcat-arena",
+      "name": "MCAT Rapid Recall Arena"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Dial the pH to the isoelectric point of free aspartic acid.",
+     "Dial the pH to the isoelectric point of free lysine.",
+     "Dial the pH where half of tyrosine's phenol groups have lost their proton."
+    ]
+   }
+  },
+  {
    "id": "medical-pharmacology-pathology",
    "kind": "deck",
    "name": "Medical Pharmacology & Pathology",
@@ -2422,6 +2723,81 @@
      "Identify the ascending interval by ear.",
      "Identify the descending interval by ear.",
      "Identify the harmonic interval by ear."
+    ]
+   }
+  },
+  {
+   "id": "nclex-ngn",
+   "kind": "deck",
+   "name": "Next Gen NCLEX-RN Clinical Lab",
+   "description": "Practice clinical judgment for the 2026 NCLEX-RN by doing the work. Read a live ECG on a 3D bedside monitor and choose the first action. Key a safe rate into a 3D infusion pump, or hold an order that would harm the client. Highlight the findings that matter in a nurse's note, sort provider orders, and link a condition to its actions and monitoring in a Next Gen bowtie.\n\nThe deck has 60 interactive items in six chapters: Cardiac Telemetry & Hemodynamics, Pharmacology, Safe IV Dosing & Antidotes, ABGs, Critical Labs & Deterioration, NGN Extended Matrix & Orders, NGN Bowtie & RN/LPN/UAP Delegation, and the Rapid Response Shift Arena. Pump orders change their numbers between reviews, so you practice the method and not one answer.\n\nEvery item ends with a short reason why the answer is right and the NCLEX trap to watch for. Highlight, matrix, bowtie and delegation items give partial credit. Two timed shifts give you six clients each, and you can replay them whenever you like.\n\nWorks with mouse, touch and keyboard, in light and dark themes.\n\nFor exam preparation only. This is not medical advice and does not replace your facility's policies. Independent study material, not affiliated with or endorsed by the National Council of State Boards of Nursing. NCLEX-RN is a registered trademark of NCSBN.",
+   "author": "Zibhelina",
+   "tags": [
+    "nclex",
+    "nclex-rn",
+    "ngn",
+    "nursing",
+    "clinical judgment",
+    "pharmacology",
+    "ecg",
+    "abg",
+    "dosage calculation",
+    "delegation",
+    "interactive"
+   ],
+   "version": "2",
+   "updated": "2026-12-23",
+   "path": "entries/decks/nclex-ngn.json",
+   "bytes": 994112,
+   "cover": "covers/decks/nclex-ngn.webp",
+   "media": [
+    "media/decks/nclex-ngn/01-telemetry-monitor-dark.webp",
+    "media/decks/nclex-ngn/02-infusion-pump-light.webp",
+    "media/decks/nclex-ngn/03-highlight-cues-dark.webp",
+    "media/decks/nclex-ngn/04-order-matrix-light.webp",
+    "media/decks/nclex-ngn/05-ngn-bowtie-dark.webp",
+    "media/decks/nclex-ngn/06-rapid-response-shift-dark.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Next Gen NCLEX-RN Clinical Lab",
+     "Next Gen NCLEX-RN Clinical Lab::01 Cardiac Telemetry & Hemodynamics",
+     "Next Gen NCLEX-RN Clinical Lab::02 Pharmacology, Safe IV Dosing & Antidotes",
+     "Next Gen NCLEX-RN Clinical Lab::03 ABGs, Critical Labs & Deterioration",
+     "Next Gen NCLEX-RN Clinical Lab::04 NGN Extended Matrix & Orders",
+     "Next Gen NCLEX-RN Clinical Lab::05 NGN Bowtie & RN/LPN/UAP Delegation",
+     "Next Gen NCLEX-RN Clinical Lab::06 Rapid Response Shift Arena"
+    ],
+    "items": 60,
+    "cardTypes": {
+     "nclex-device-3d": 17,
+     "nclex-chart": 25,
+     "nclex-bowtie": 16,
+     "nclex-shift": 2
+    },
+    "types": [
+     {
+      "id": "nclex-device-3d",
+      "name": "NCLEX Bedside Device"
+     },
+     {
+      "id": "nclex-chart",
+      "name": "NCLEX Chart"
+     },
+     {
+      "id": "nclex-bowtie",
+      "name": "NCLEX Bowtie & Delegation"
+     },
+     {
+      "id": "nclex-shift",
+      "name": "NCLEX Rapid Response Shift"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Name this rhythm and choose the first action.",
+     "Name the cause of this strip and choose the first drug.",
+     "Name this finding and choose the first action."
     ]
    }
   },
