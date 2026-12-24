@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T01:11:10.238Z",
+ "generated": "2026-12-24T01:39:39.564Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -274,6 +274,168 @@
    }
   },
   {
+   "id": "ayu-mirage",
+   "kind": "theme",
+   "name": "Ayu Mirage",
+   "description": "Soft velvet blue-slate surfaces paired with calm warm-ivory ink and golden apricot highlights for long, low-fatigue sessions. Adapted from the Ayu palette (MIT).",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "dark",
+    "ayu",
+    "slate",
+    "warm",
+    "code"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/ayu-mirage.json",
+   "bytes": 2175,
+   "summary": {
+    "theme": {
+     "id": "ayu-mirage",
+     "name": "Ayu Mirage",
+     "scheme": "dark",
+     "vars": {
+      "--background": "#1f2430",
+      "--foreground": "#dfdcd4",
+      "--card": "#272d3b",
+      "--popover": "#2e3545",
+      "--primary": "#ffcc66",
+      "--primary-foreground": "#1b1b1a",
+      "--secondary": "#2d3444",
+      "--muted": "#2f3646",
+      "--muted-foreground": "#b2bac9",
+      "--accent": "#333b4d",
+      "--destructive": "#f2777a",
+      "--border": "#394254",
+      "--input": "#485369",
+      "--ring": "#ffcc66",
+      "--chart-1": "#ffcc66",
+      "--chart-2": "#73d0ff",
+      "--chart-3": "#bae67e",
+      "--chart-4": "#d4bfff",
+      "--chart-5": "#8a919e",
+      "--sidebar": "#1a1f29",
+      "--sidebar-accent": "#252b38",
+      "--sidebar-border": "#2b3242",
+      "--highlight": "#ffcc66",
+      "--success": "#bae67e",
+      "--warning": "#f7b84b",
+      "--danger": "#f2777a",
+      "--again": "#f2777a",
+      "--hard": "#f7b84b",
+      "--good": "#bae67e",
+      "--easy": "#73d0ff",
+      "--new": "#73d0ff",
+      "--learn": "#ffa759",
+      "--review": "#bae67e",
+      "--card-foreground": "#dfdcd4",
+      "--popover-foreground": "#dfdcd4",
+      "--secondary-foreground": "#dfdcd4",
+      "--accent-foreground": "#dfdcd4",
+      "--sidebar-foreground": "#dfdcd4",
+      "--sidebar-primary": "#ffcc66",
+      "--sidebar-primary-foreground": "#1b1b1a",
+      "--sidebar-accent-foreground": "#dfdcd4",
+      "--sidebar-ring": "#ffcc66",
+      "--card-highlight": "#73d0ff",
+      "--radius": "0.625rem",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "midnight"
+    }
+   }
+  },
+  {
+   "id": "biochemistry-organic-chemistry",
+   "kind": "deck",
+   "name": "Biochemistry & Organic Chemistry",
+   "description": "Master foundational biochemistry and organic chemistry by manipulating live molecules, curves, spectra, and reaction schemes instead of flipping static flashcards.\n\nOrganized into 8 structured chapters (74 original, verified cards): all 20 L-amino acids with head-to-head confusable pairs; Henderson-Hasselbalch titration curves, pI, and oligopeptide net charge; interactive Michaelis-Menten and Lineweaver-Burk inhibition plots with a live [I] slider; clickable Glycolysis, PDH/Citric Acid Cycle, and Oxidative Phosphorylation maps; inverted IR transmittance and 1H-NMR multiplet spectra; SN1/SN2/E1/E2 competition with stereochemical outcomes; carbonyl, redox, and electrophilic aromatic substitution bench reactions; and two timed 12-round velocity drills.\n\nEvery card pairs direct manipulation with targeted soft-fail retries and concise mechanistic explanations aligned with Lehninger (8th ed.), Klein (4th ed.), and Silverstein (8th ed.). Designed for keyboard, mouse, and touch in light and dark themes.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "biochemistry",
+    "organic-chemistry",
+    "amino-acids",
+    "mcat",
+    "premed",
+    "metabolism",
+    "spectroscopy",
+    "kinetics",
+    "science"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/decks/biochemistry-organic-chemistry.json",
+   "bytes": 1721665,
+   "cover": "covers/decks/biochemistry-organic-chemistry.webp",
+   "media": [
+    "media/decks/biochemistry-organic-chemistry/01-amino-acid-structure-desktop.webp",
+    "media/decks/biochemistry-organic-chemistry/02-kinetics-lineweaver-desktop.webp",
+    "media/decks/biochemistry-organic-chemistry/03-spectroscopy-reaction-desktop.webp",
+    "media/decks/biochemistry-organic-chemistry/04-pathway-drill-phone.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Biochem & Orgo",
+     "Biochem & Orgo::01 All 20 Amino Acids: Structures, Polarity & Codes",
+     "Biochem & Orgo::02 Amino Acid pKa, Charge & Titration Curves",
+     "Biochem & Orgo::03 Enzyme Kinetics & Michaelis-Menten Inhibition",
+     "Biochem & Orgo::04 Glycolysis, Citric Acid Cycle & Oxidative Phosphorylation",
+     "Biochem & Orgo::05 Organic Functional Groups & Spectroscopy (IR / NMR)",
+     "Biochem & Orgo::06 Substitution & Elimination (SN1, SN2, E1, E2)",
+     "Biochem & Orgo::07 Carbonyl, Oxidation/Reduction & Aromatic Reactions",
+     "Biochem & Orgo::08 Amino Acid & Reagent Velocity Blitz"
+    ],
+    "items": 74,
+    "cardTypes": {
+     "mol-structure-lab": 15,
+     "ph-titration-lab": 9,
+     "kinetics-curve-lab": 9,
+     "pathway-map-lab": 11,
+     "spec-group-lab": 10,
+     "reaction-bench-lab": 18,
+     "chem-velocity-drill": 2
+    },
+    "types": [
+     {
+      "id": "mol-structure-lab",
+      "name": "Molecular Structure Lab"
+     },
+     {
+      "id": "ph-titration-lab",
+      "name": "pH & Titration Lab"
+     },
+     {
+      "id": "kinetics-curve-lab",
+      "name": "Enzyme Kinetics Lab"
+     },
+     {
+      "id": "pathway-map-lab",
+      "name": "Metabolic Pathway Map Lab"
+     },
+     {
+      "id": "spec-group-lab",
+      "name": "Spectroscopy & Functional Group Lab"
+     },
+     {
+      "id": "reaction-bench-lab",
+      "name": "Reaction Bench Lab"
+     },
+     {
+      "id": "chem-velocity-drill",
+      "name": "Chemistry Velocity Blitz"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Inspect the skeletal structure at physiological pH 7.4. Classify the side chain and enter ",
+     "Inspect the skeletal structure at physiological pH 7.4. Classify the side chain (by standa",
+     "Match Structure A and Structure B to the right amino acids and select the exact structural"
+    ]
+   }
+  },
+  {
    "id": "botanical-atlas",
    "kind": "deck",
    "name": "Botanical Atlas",
@@ -428,6 +590,656 @@
    }
   },
   {
+   "id": "clinical-vignette",
+   "kind": "type",
+   "name": "Clinical Vignette",
+   "description": "Case-based medical recall cards with a clinical vitals strip, toggleable inline cues, progressive clues, dual choice or typed answering, and collapsible post-grade drawers.\n\nEach vignette opens with a patient header, optional flagged vital signs (high/low arrows alongside color), and prose that supports KaTeX formulas and ==inline key findings== hidden until you press H or click Highlight cues. Progressive clues unlock one at a time via N, Space, or click, while choices use select-first confirmation and typed answers include a domain-safe spelling retry that never triggers on short medical acronyms.\n\nAfter grading, the already-read case vignette folds into a 1-line toggle (V) so the graded verdict and clinical breakdown start cleanly at the top. Distractor rationales and up to four hairline accordion drawers (Mechanism open by default, plus First-Line Management, Key Differentials, and High-Yield Pearl) can be toggled with M, F, D, P, or E. Author a card by filling specialty, patient, stem, question, and answer; include choices for multiple-choice mode or omit choices and supply accepted synonyms for typed recall.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "medicine",
+    "usmle",
+    "pharmacology",
+    "clinical",
+    "vignette",
+    "case-study"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/types/clinical-vignette.json",
+   "bytes": 80422,
+   "cover": "covers/types/clinical-vignette.webp",
+   "media": [
+    "media/types/clinical-vignette/01-front-desktop.webp",
+    "media/types/clinical-vignette/02-result-desktop.webp",
+    "media/types/clinical-vignette/03-front-phone.webp",
+    "media/types/clinical-vignette/04-result-phone.webp"
+   ],
+   "summary": {
+    "types": [
+     {
+      "id": "clinical-vignette",
+      "name": "Clinical Vignette",
+      "description": "Case-based medical recall with a clinical vitals strip, toggleable inline cues, progressive clues, multiple-choice or typed answers, and collapsible pathophysiology drawers.",
+      "grader": "script",
+      "fields": [
+       "specialty",
+       "patient",
+       "vitals",
+       "stem",
+       "question",
+       "clues",
+       "choices",
+       "answer",
+       "accepted",
+       "mechanism",
+       "treatment",
+       "differential",
+       "pearl"
+      ]
+     }
+    ],
+    "items": 8,
+    "samples": [
+     "By what primary mechanism does early oral metoprolol reduce myocardial ischemia in this pa",
+     "Which hepatic enzyme is directly inhibited by warfarin?",
+     "Which laboratory test distinguishes this organism from viridans group streptococci?"
+    ]
+   }
+  },
+  {
+   "id": "cloze-overlapper",
+   "kind": "type",
+   "name": "Cloze Overlapper",
+   "description": "Master ordered lists, protocols, metabolic pathways, and step-by-step workflows with overlapping sequential cloze cards.\n\nEach item defines a single sequence of 2 to 10 steps and automatically generates one FSRS card per position. During review, a configurable sliding context window reveals neighboring steps while keeping the rest of the chain cleanly concealed, preventing answer leaks and preserving true sequential cues.\n\nAuthor items with a public title, optional category kicker, and a private steps array of { text, aliases?, note? } objects, plus optional contextBefore (default 2), contextAfter (default 0), numbered (true for ordinal steps, false for continuous scales), and an overall markdown explanation. Deterministic grading supports aliases, accent and Greek-letter folding, non-leaking first-letter hints (capped at 0.6), one-shot typo retries, and wrong-position diagnostics.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "cloze",
+    "sequences",
+    "memory",
+    "anki",
+    "lists"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/types/cloze-overlapper.json",
+   "bytes": 58859,
+   "cover": "covers/types/cloze-overlapper.webp",
+   "media": [
+    "media/types/cloze-overlapper/01-front-desktop.webp",
+    "media/types/cloze-overlapper/02-result-desktop.webp",
+    "media/types/cloze-overlapper/03-front-phone.webp",
+    "media/types/cloze-overlapper/04-result-phone.webp"
+   ],
+   "summary": {
+    "types": [
+     {
+      "id": "cloze-overlapper",
+      "name": "Cloze Overlapper",
+      "description": "Learn ordered sequences, protocols, cycles, and workflows one step at a time with a sliding context window and aligned full-sequence reveal.",
+      "grader": "script",
+      "fields": [
+       "title",
+       "category",
+       "steps",
+       "contextBefore",
+       "contextAfter",
+       "numbered",
+       "explanation"
+      ]
+     }
+    ],
+    "items": 5,
+    "samples": [
+     "OSI Model (Bottom to Top)",
+     "Citric Acid (Krebs) Cycle",
+     "Safe Feature-Branch Rebase Workflow"
+    ]
+   }
+  },
+  {
+   "id": "cs-algorithms-system-design",
+   "kind": "deck",
+   "name": "CS Algorithms & System Design",
+   "description": "Practice core algorithms, data structures, concurrency, networking, databases, and distributed systems through 72 interactive engineering cards and 60 timed rapid-fire prompts.\n\nEight ordered chapters progress from Big-O recurrences and amortized analysis through arrays, hashing, sliding windows, trees, heaps, tries, graphs, dynamic programming, greedy proofs, OS concurrency, TCP/HTTP networking, storage engines, caching, and Raft consensus.\n\nEvery card uses a purpose-built interactive stage rather than static text recall: click the buggy line or predict stdout with a state-trace table, pick asymptotic growth directly on a calibrated 6-curve Big-O plane, reorder Parsons algorithm blocks while leaving out a bug distractor, diagnose bottleneck nodes or slot architectural fixes on live vector topologies, and complete multi-blank technical specs with character-level diff feedback.\n\nChapter 08 closes the deck with four playable 10-question Velocity Blitz drills (drawn from 60 curated prompts) featuring keyboard shortcuts, an optional 60-second pace bar, mute-by-default WebAudio cues, and a full accuracy, speed, and streak breakdown.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "computer-science",
+    "algorithms",
+    "data-structures",
+    "system-design",
+    "interviews",
+    "networking",
+    "databases",
+    "distributed-systems"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/decks/cs-algorithms-system-design.json",
+   "bytes": 373039,
+   "cover": "covers/decks/cs-algorithms-system-design.webp",
+   "media": [
+    "media/decks/cs-algorithms-system-design/01-code-trace-desktop.webp",
+    "media/decks/cs-algorithms-system-design/02-arch-lab-desktop.webp",
+    "media/decks/cs-algorithms-system-design/03-speed-blitz-desktop.webp",
+    "media/decks/cs-algorithms-system-design/04-phone-study.webp"
+   ],
+   "summary": {
+    "decks": [
+     "CS & System Design",
+     "CS & System Design::01 Big-O, Recurrences & Amortized Analysis",
+     "CS & System Design::02 Arrays, Hashing, Sliding Window & Two Pointers",
+     "CS & System Design::03 Trees, Heaps, Tries & Balanced BSTs",
+     "CS & System Design::04 Graphs: BFS, DFS, Topological Sort & Shortest Paths",
+     "CS & System Design::05 Dynamic Programming & Greedy Choice",
+     "CS & System Design::06 OS, Concurrency & Networking Primitives",
+     "CS & System Design::07 Databases, Indexing, Caching & Distributed Systems",
+     "CS & System Design::08 Complexity & Bug-Hunt Velocity Blitz"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "cs-bigo-curve": 13,
+     "cs-code-trace": 16,
+     "cs-parsons": 12,
+     "cs-spec-cloze": 14,
+     "cs-arch-lab": 13,
+     "cs-speed-blitz": 4
+    },
+    "types": [
+     {
+      "id": "cs-code-trace",
+      "name": "Code trace"
+     },
+     {
+      "id": "cs-bigo-curve",
+      "name": "Big-O complexity curve"
+     },
+     {
+      "id": "cs-parsons",
+      "name": "Parsons algorithm reorderer"
+     },
+     {
+      "id": "cs-arch-lab",
+      "name": "System architecture lab"
+     },
+     {
+      "id": "cs-spec-cloze",
+      "name": "Technical spec cloze"
+     },
+     {
+      "id": "cs-speed-blitz",
+      "name": "CS velocity blitz"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Dynamic array doubling: A dynamic array starts at capacity 1 and doubles its capacity when",
+     "Merge Sort recurrence: Solve T(n) = 2T(n/2) + Θ(n) with T(1) = Θ(1) and select its tight a",
+     "Tower of Hanoi recurrence: Moving n disks satisfies T(n) = 2T(n - 1) + 1 with T(1) = 1. Se"
+    ]
+   }
+  },
+  {
+   "id": "e-ink-paperwhite",
+   "kind": "theme",
+   "name": "E-Ink Paperwhite",
+   "description": "Matte paperwhite canvas, crisp carbon ink, sharp corners, and strictly achromatic chrome inspired by e-ink readers. Keeps FSRS ratings restrained and readable without visual clutter.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "light",
+    "minimal",
+    "monochrome",
+    "e-ink",
+    "editorial"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/e-ink-paperwhite.json",
+   "bytes": 2233,
+   "summary": {
+    "theme": {
+     "id": "e-ink-paperwhite",
+     "name": "E-Ink Paperwhite",
+     "scheme": "light",
+     "vars": {
+      "--background": "#f8f8f6",
+      "--foreground": "#111111",
+      "--card": "#ffffff",
+      "--popover": "#ffffff",
+      "--primary": "#1a1a1a",
+      "--primary-foreground": "#ffffff",
+      "--secondary": "#e3e3e3",
+      "--muted": "#ebebeb",
+      "--muted-foreground": "#525252",
+      "--accent": "#dbdbdb",
+      "--destructive": "#9e2a2b",
+      "--border": "#cccccc",
+      "--input": "#b0b0b0",
+      "--ring": "#333333",
+      "--chart-1": "#1a1a1a",
+      "--chart-2": "#404040",
+      "--chart-3": "#666666",
+      "--chart-4": "#8c8c8c",
+      "--chart-5": "#adadad",
+      "--sidebar": "#f0f0f0",
+      "--sidebar-accent": "#e2e2e2",
+      "--sidebar-border": "#d4d4d4",
+      "--highlight": "#1a1a1a",
+      "--card-highlight": "#2e2e2e",
+      "--success": "#27633b",
+      "--warning": "#85570b",
+      "--danger": "#9e2a2b",
+      "--again": "#9e2a2b",
+      "--hard": "#85570b",
+      "--good": "#27633b",
+      "--easy": "#24557a",
+      "--new": "#24557a",
+      "--learn": "#8e4a1c",
+      "--review": "#27633b",
+      "--card-foreground": "#111111",
+      "--popover-foreground": "#111111",
+      "--secondary-foreground": "#111111",
+      "--accent-foreground": "#111111",
+      "--sidebar-foreground": "#111111",
+      "--sidebar-primary": "#1a1a1a",
+      "--sidebar-primary-foreground": "#ffffff",
+      "--sidebar-accent-foreground": "#111111",
+      "--sidebar-ring": "#333333",
+      "--radius": "0.375rem",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "snow"
+    }
+   }
+  },
+  {
+   "id": "english-gre-ielts-vocab",
+   "kind": "deck",
+   "name": "English Academic & Exam Vocabulary",
+   "description": "Master high-leverage GRE Verbal and IELTS Academic Band 8–9 vocabulary through active lexical mechanics instead of passive front-and-back flips.\n\nOrganized into 8 progressive chapters covering Latin and Greek roots, contextual precision, pragmatic tone and register, classic confusable pairs (enervate/invigorate, disinterested/uninterested, proscribe/prescribe, venal/venial), multi-blank academic collocations, empirical science discourse, and law, policy, and economics.\n\nEvery card uses a purpose-built interactive workbench: assemble prefixes, roots, and suffixes in the Morpheme Builder; recall words in natural prose with rhythm cues, soft-fail typo retries, and a 3-tab Etymology, Usage, and Antonyms dossier; triage confusable pairs into contrasting sentences; fill multi-blank academic collocations with character-level diffs; calibrate connotation and register on a 2D editorial matrix; and test retrieval velocity in three 60-second Lexicon Precision Sprints with streak tracking and personal-best metrics.\n\n72 original commercial-clean cards across 6 custom interactive card types (zero static flips), designed for keyboard, mouse, and touch in light and dark themes.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "english",
+    "vocabulary",
+    "gre",
+    "ielts",
+    "academic",
+    "etymology",
+    "exam",
+    "interactive"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/decks/english-gre-ielts-vocab.json",
+   "bytes": 383766,
+   "cover": "covers/decks/english-gre-ielts-vocab.webp",
+   "media": [
+    "media/decks/english-gre-ielts-vocab/01-morpheme-builder.webp",
+    "media/decks/english-gre-ielts-vocab/02-context-mining.webp",
+    "media/decks/english-gre-ielts-vocab/03-tone-matrix-light.webp",
+    "media/decks/english-gre-ielts-vocab/04-precision-sprint.webp"
+   ],
+   "summary": {
+    "decks": [
+     "English Academic Vocabulary",
+     "English Academic Vocabulary::01 Latin & Greek Roots",
+     "English Academic Vocabulary::02 Precision & Nuance",
+     "English Academic Vocabulary::03 Tone, Rhetoric & Argument",
+     "English Academic Vocabulary::04 Confusable Pairs",
+     "English Academic Vocabulary::05 Academic Collocations",
+     "English Academic Vocabulary::06 Science, Logic & Evidence",
+     "English Academic Vocabulary::07 Law, Policy & Economics",
+     "English Academic Vocabulary::08 Speed Synonym & Precision Blitz"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "lex-morpheme-builder": 14,
+     "lex-context-mining": 16,
+     "lex-tone-scale": 13,
+     "lex-confusable-triage": 13,
+     "lex-collocation-cloze": 13,
+     "lex-precision-sprint": 3
+    },
+    "types": [
+     {
+      "id": "lex-context-mining",
+      "name": "Context Mining"
+     },
+     {
+      "id": "lex-morpheme-builder",
+      "name": "Morpheme Builder"
+     },
+     {
+      "id": "lex-confusable-triage",
+      "name": "Confusable Pair Triage"
+     },
+     {
+      "id": "lex-collocation-cloze",
+      "name": "Academic Collocation Cloze"
+     },
+     {
+      "id": "lex-tone-scale",
+      "name": "Connotation & Register Instrument"
+     },
+     {
+      "id": "lex-precision-sprint",
+      "name": "Lexicon Precision Sprint"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "noun",
+     "verb",
+     "adjective"
+    ]
+   }
+  },
+  {
+   "id": "espresso-study",
+   "kind": "theme",
+   "name": "Espresso Study",
+   "description": "Deep roasted-coffee surfaces, warm crema ink, and toasted caramel accents tuned for zero blue-light glare during 2am review sessions.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "dark",
+    "warm",
+    "coffee",
+    "sepia",
+    "cozy"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/espresso-study.json",
+   "bytes": 2165,
+   "summary": {
+    "theme": {
+     "id": "espresso-study",
+     "name": "Espresso Study",
+     "scheme": "dark",
+     "vars": {
+      "--background": "#161210",
+      "--foreground": "#eae0d5",
+      "--card": "#201a17",
+      "--popover": "#27201c",
+      "--primary": "#dfa05c",
+      "--primary-foreground": "#1b1b1a",
+      "--secondary": "#2c241f",
+      "--muted": "#28211d",
+      "--muted-foreground": "#c7b9ac",
+      "--accent": "#352b25",
+      "--destructive": "#ea786a",
+      "--border": "#42362f",
+      "--input": "#4c3e36",
+      "--ring": "#dfa05c",
+      "--chart-1": "#dfa05c",
+      "--chart-2": "#82b7bf",
+      "--chart-3": "#e5b567",
+      "--chart-4": "#8fc27d",
+      "--chart-5": "#9e8e80",
+      "--sidebar": "#110e0c",
+      "--sidebar-accent": "#241d19",
+      "--sidebar-border": "#2a221d",
+      "--highlight": "#dfa05c",
+      "--success": "#8fc27d",
+      "--warning": "#e5b567",
+      "--danger": "#ea786a",
+      "--again": "#ea786a",
+      "--hard": "#e5b567",
+      "--good": "#8fc27d",
+      "--easy": "#82b7bf",
+      "--new": "#82b7bf",
+      "--learn": "#e0955a",
+      "--review": "#8fc27d",
+      "--card-foreground": "#eae0d5",
+      "--popover-foreground": "#eae0d5",
+      "--secondary-foreground": "#eae0d5",
+      "--accent-foreground": "#eae0d5",
+      "--sidebar-foreground": "#eae0d5",
+      "--sidebar-primary": "#dfa05c",
+      "--sidebar-primary-foreground": "#1b1b1a",
+      "--sidebar-accent-foreground": "#eae0d5",
+      "--sidebar-ring": "#dfa05c",
+      "--card-highlight": "#dfa05c",
+      "--radius": "0.75rem",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "midnight"
+    }
+   }
+  },
+  {
+   "id": "flexoki-dark",
+   "kind": "theme",
+   "name": "Flexoki Dark",
+   "description": "Warm inkwell black with low-glare parchment text and restrained analog accents for late-night review. Adapted from Flexoki by Steph Ango (MIT).",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "dark",
+    "warm",
+    "flexoki",
+    "editorial"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/flexoki-dark.json",
+   "bytes": 2161,
+   "summary": {
+    "theme": {
+     "id": "flexoki-dark",
+     "name": "Flexoki Dark",
+     "scheme": "dark",
+     "vars": {
+      "--background": "#100f0f",
+      "--foreground": "#dad8ce",
+      "--card": "#1c1b1a",
+      "--popover": "#242321",
+      "--primary": "#5abdac",
+      "--primary-foreground": "#1b1b1a",
+      "--secondary": "#282726",
+      "--muted": "#252422",
+      "--muted-foreground": "#bdbbb2",
+      "--accent": "#2e2d2b",
+      "--destructive": "#e56a62",
+      "--border": "#3a3936",
+      "--input": "#454340",
+      "--ring": "#5abdac",
+      "--chart-1": "#5abdac",
+      "--chart-2": "#66a6db",
+      "--chart-3": "#e29a3b",
+      "--chart-4": "#85b954",
+      "--chart-5": "#878580",
+      "--sidebar": "#161514",
+      "--sidebar-accent": "#242321",
+      "--sidebar-border": "#2d2c2a",
+      "--highlight": "#5abdac",
+      "--success": "#85b954",
+      "--warning": "#e29a3b",
+      "--danger": "#e56a62",
+      "--again": "#e56a62",
+      "--hard": "#e29a3b",
+      "--good": "#85b954",
+      "--easy": "#66a6db",
+      "--new": "#66a6db",
+      "--learn": "#e68545",
+      "--review": "#85b954",
+      "--card-foreground": "#dad8ce",
+      "--popover-foreground": "#dad8ce",
+      "--secondary-foreground": "#dad8ce",
+      "--accent-foreground": "#dad8ce",
+      "--sidebar-foreground": "#dad8ce",
+      "--sidebar-primary": "#5abdac",
+      "--sidebar-primary-foreground": "#1b1b1a",
+      "--sidebar-accent-foreground": "#dad8ce",
+      "--sidebar-ring": "#5abdac",
+      "--card-highlight": "#e68545",
+      "--radius": "0.625rem",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "midnight"
+    }
+   }
+  },
+  {
+   "id": "flexoki-light",
+   "kind": "theme",
+   "name": "Flexoki Light",
+   "description": "Warm cream paper, deep carbon ink, and muted analog pigments tuned for long reading sessions. Adapted from Flexoki by Steph Ango (MIT).",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "light",
+    "paper",
+    "warm",
+    "flexoki",
+    "editorial"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/flexoki-light.json",
+   "bytes": 2169,
+   "summary": {
+    "theme": {
+     "id": "flexoki-light",
+     "name": "Flexoki Light",
+     "scheme": "light",
+     "vars": {
+      "--background": "#fffcf0",
+      "--foreground": "#100f0f",
+      "--card": "#ffffff",
+      "--popover": "#ffffff",
+      "--primary": "#1c6e67",
+      "--primary-foreground": "#ffffff",
+      "--secondary": "#e6e4d9",
+      "--muted": "#f2f0e5",
+      "--muted-foreground": "#5e5d58",
+      "--accent": "#e6e4d9",
+      "--destructive": "#af3029",
+      "--border": "#dad8ce",
+      "--input": "#c4c2b8",
+      "--ring": "#1c6e67",
+      "--chart-1": "#1c6e67",
+      "--chart-2": "#205ea6",
+      "--chart-3": "#8a4d05",
+      "--chart-4": "#356b26",
+      "--chart-5": "#878580",
+      "--sidebar": "#f2f0e5",
+      "--sidebar-accent": "#e6e4d9",
+      "--sidebar-border": "#dfddd3",
+      "--highlight": "#1c6e67",
+      "--success": "#356b26",
+      "--warning": "#8a4d05",
+      "--danger": "#af3029",
+      "--again": "#af3029",
+      "--hard": "#8a4d05",
+      "--good": "#356b26",
+      "--easy": "#205ea6",
+      "--new": "#205ea6",
+      "--learn": "#ad4b12",
+      "--review": "#356b26",
+      "--radius": "0.625rem",
+      "--card-foreground": "#100f0f",
+      "--popover-foreground": "#100f0f",
+      "--secondary-foreground": "#100f0f",
+      "--accent-foreground": "#100f0f",
+      "--sidebar-foreground": "#100f0f",
+      "--sidebar-primary": "#1c6e67",
+      "--sidebar-primary-foreground": "#ffffff",
+      "--sidebar-accent-foreground": "#100f0f",
+      "--sidebar-ring": "#1c6e67",
+      "--card-highlight": "#af3029",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "paper"
+    }
+   }
+  },
+  {
+   "id": "french-essentials-mastery",
+   "kind": "deck",
+   "name": "French Essentials & Verb Fluency",
+   "description": "Master high-leverage French grammar, verb fluency, spoken contractions, and false friends through six custom interactive mechanics across eight structured chapters.\n\nMove far beyond static flip-cards with accent-smart conjugation production (with diacritic retry hints and 6-person booktabs paradigms), a live avoir/être and participle-agreement selector, a zero-shift word-bank sentence builder, multi-blank Parisian dialogue clozes, and a two-part faux-amis contrast studio.\n\nFinish with Chapter 8's replayable Gender & Conjugation Sprint drills, drawing 12 fresh randomized rounds per run from 72 verified noun-gender and irregular-verb prompts with mute-by-default WebAudio feedback and speed/accuracy tracking.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "french",
+    "languages",
+    "grammar",
+    "verbs",
+    "conjugation",
+    "pronouns",
+    "articles",
+    "faux-amis",
+    "fluency",
+    "drill"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/decks/french-essentials-mastery.json",
+   "bytes": 306158,
+   "cover": "covers/decks/french-essentials-mastery.webp",
+   "media": [
+    "media/decks/french-essentials-mastery/01-conj-desktop.webp",
+    "media/decks/french-essentials-mastery/02-dialogue-desktop.webp",
+    "media/decks/french-essentials-mastery/03-faux-amis-phone.webp",
+    "media/decks/french-essentials-mastery/04-blitz-desktop.webp"
+   ],
+   "summary": {
+    "decks": [
+     "French Essentials",
+     "French Essentials::01 Gender, Articles & Partitives",
+     "French Essentials::02 Power Irregular Verbs",
+     "French Essentials::03 Passé Composé: Avoir vs. Être & Agreement",
+     "French Essentials::04 Imparfait, Future & Conditional",
+     "French Essentials::05 Object, Adverbial & Stress Pronouns",
+     "French Essentials::06 Negation & Spoken Contractions",
+     "French Essentials::07 Faux Amis & High-Frequency Idioms",
+     "French Essentials::08 Gender & Conjugation Sprint"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "fr-dialogue-cloze": 16,
+     "fr-faux-amis": 12,
+     "fr-conj-matrix": 16,
+     "fr-aux-agree": 12,
+     "fr-word-bank": 14,
+     "fr-gender-verb-blitz": 2
+    },
+    "types": [
+     {
+      "id": "fr-conj-matrix",
+      "name": "French Conjugation Matrix"
+     },
+     {
+      "id": "fr-aux-agree",
+      "name": "French Auxiliary & Agreement Selector"
+     },
+     {
+      "id": "fr-word-bank",
+      "name": "French Word-Bank Sentence Builder"
+     },
+     {
+      "id": "fr-dialogue-cloze",
+      "name": "French Multi-Blank Dialogue Cloze"
+     },
+     {
+      "id": "fr-faux-amis",
+      "name": "French Faux-Ami & Contrast Studio"
+     },
+     {
+      "id": "fr-gender-verb-blitz",
+      "name": "French Gender & Verb Blitz"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Complete this morning café exchange with the exact definite articles (le, la, l', les).",
+     "Fill each blank with the exact indefinite article (un, une, des) matching the noun's gramm",
+     "Complete this Parisian market exchange using exact partitive articles (du, de la, de l') f"
+    ]
+   }
+  },
+  {
    "id": "countries-of-the-world",
    "kind": "deck",
    "name": "Geography",
@@ -514,6 +1326,153 @@
      "Angola",
      "Benin"
     ]
+   }
+  },
+  {
+   "id": "github-dark",
+   "kind": "theme",
+   "name": "GitHub Dark",
+   "description": "Deep slate-navy night surfaces, crisp cool-white text, and Primer blue accents for distraction-free late-night technical study.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "dark",
+    "github",
+    "blue",
+    "code"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/github-dark.json",
+   "bytes": 2133,
+   "summary": {
+    "theme": {
+     "id": "github-dark",
+     "name": "GitHub Dark",
+     "scheme": "dark",
+     "vars": {
+      "--background": "#0d1117",
+      "--foreground": "#e6edf3",
+      "--card": "#161b22",
+      "--popover": "#1c2128",
+      "--primary": "#58a6ff",
+      "--primary-foreground": "#1b1b1a",
+      "--secondary": "#21262d",
+      "--muted": "#21262d",
+      "--muted-foreground": "#a8b2bd",
+      "--accent": "#292f37",
+      "--destructive": "#ff7b72",
+      "--border": "#30363d",
+      "--input": "#404852",
+      "--ring": "#58a6ff",
+      "--chart-1": "#58a6ff",
+      "--chart-2": "#3fb950",
+      "--chart-3": "#e3b341",
+      "--chart-4": "#bc8cff",
+      "--chart-5": "#8b949e",
+      "--sidebar": "#010409",
+      "--sidebar-accent": "#161b22",
+      "--sidebar-border": "#21262d",
+      "--highlight": "#58a6ff",
+      "--success": "#3fb950",
+      "--warning": "#e3b341",
+      "--danger": "#ff7b72",
+      "--again": "#ff7b72",
+      "--hard": "#e3b341",
+      "--good": "#3fb950",
+      "--easy": "#58a6ff",
+      "--new": "#58a6ff",
+      "--learn": "#f0883e",
+      "--review": "#3fb950",
+      "--card-foreground": "#e6edf3",
+      "--popover-foreground": "#e6edf3",
+      "--secondary-foreground": "#e6edf3",
+      "--accent-foreground": "#e6edf3",
+      "--sidebar-foreground": "#e6edf3",
+      "--sidebar-primary": "#58a6ff",
+      "--sidebar-primary-foreground": "#1b1b1a",
+      "--sidebar-accent-foreground": "#e6edf3",
+      "--sidebar-ring": "#58a6ff",
+      "--card-highlight": "#58a6ff",
+      "--radius": "0.5rem",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "midnight"
+    }
+   }
+  },
+  {
+   "id": "github-light",
+   "kind": "theme",
+   "name": "GitHub Light",
+   "description": "Crisp white canvas, soft cool-grey cards, slate hairlines, and classic Primer blue highlights built for technical decks and code review.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "light",
+    "github",
+    "blue",
+    "minimal",
+    "code"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/github-light.json",
+   "bytes": 2159,
+   "summary": {
+    "theme": {
+     "id": "github-light",
+     "name": "GitHub Light",
+     "scheme": "light",
+     "vars": {
+      "--background": "#ffffff",
+      "--foreground": "#1f2328",
+      "--card": "#f6f8fa",
+      "--popover": "#ffffff",
+      "--primary": "#0969da",
+      "--primary-foreground": "#ffffff",
+      "--secondary": "#eef1f4",
+      "--muted": "#eaeef2",
+      "--muted-foreground": "#57606a",
+      "--accent": "#eaeef2",
+      "--destructive": "#cf222e",
+      "--border": "#d0d7de",
+      "--input": "#afb8c1",
+      "--ring": "#0969da",
+      "--chart-1": "#0969da",
+      "--chart-2": "#1a7f37",
+      "--chart-3": "#8a5a00",
+      "--chart-4": "#8250df",
+      "--chart-5": "#6e7781",
+      "--sidebar": "#f6f8fa",
+      "--sidebar-accent": "#eaeef2",
+      "--sidebar-border": "#d8dee4",
+      "--highlight": "#0969da",
+      "--card-highlight": "#0969da",
+      "--success": "#1a7f37",
+      "--warning": "#8a5a00",
+      "--danger": "#cf222e",
+      "--again": "#cf222e",
+      "--hard": "#8a5a00",
+      "--good": "#1a7f37",
+      "--easy": "#0969da",
+      "--new": "#0969da",
+      "--learn": "#9a4c10",
+      "--review": "#1a7f37",
+      "--card-foreground": "#1f2328",
+      "--popover-foreground": "#1f2328",
+      "--secondary-foreground": "#1f2328",
+      "--accent-foreground": "#1f2328",
+      "--sidebar-foreground": "#1f2328",
+      "--sidebar-primary": "#0969da",
+      "--sidebar-primary-foreground": "#ffffff",
+      "--sidebar-accent-foreground": "#1f2328",
+      "--sidebar-ring": "#0969da",
+      "--radius": "0.5rem",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "snow"
+    }
    }
   },
   {
@@ -681,6 +1640,178 @@
    }
   },
   {
+   "id": "japanese-core-mining",
+   "kind": "deck",
+   "name": "Japanese Core: Mining, Pitch & Grammar",
+   "description": "Master foundational Japanese grammar, spoken pitch accent, and everyday immersion reading through 72 original, interactive cards spanning eight progressive chapters.\n\nInstead of passive front-and-back flips, every chapter pairs a purpose-built direct-manipulation mechanic with verified linguistic payoffs: place multi-slot particles (は・が・に・で・を) in context, conjugate Godan/Ichidan verbs and い/な-adjectives with a live Romaji-to-Hiragana converter (plus native IME and phone-dock support), click NHK Tokyo pitch-accent downsteps on an interactive SVG mora contour with WebAudio synthesis, and mine N5–N4 sentences featuring toggleable furigana, pitch graphs, and three-tab Gloss/Grammar/Kanji drawers.\n\nLater chapters tackle notorious learner bottlenecks—transitive (を) vs. intransitive (が) verb pairs, counter rendaku and geminate sound changes with 1–10 reference strips, four-level keigo politeness ladders, and four untracked 12-prompt Velocity Sprints tracking accuracy, speed (q/m), and streaks.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "japanese",
+    "grammar",
+    "pitch-accent",
+    "vocabulary",
+    "jlpt",
+    "language"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/decks/japanese-core-mining.json",
+   "bytes": 493140,
+   "cover": "covers/decks/japanese-core-mining.webp",
+   "media": [
+    "media/decks/japanese-core-mining/01-pitch-studio.webp",
+    "media/decks/japanese-core-mining/02-sentence-mining.webp",
+    "media/decks/japanese-core-mining/03-conjugator-pairs.webp",
+    "media/decks/japanese-core-mining/04-velocity-sprint.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Japanese Core",
+     "Japanese Core::01 Core Particles (は・が・に・で・を)",
+     "Japanese Core::02 Essential Verbs & Te-Form",
+     "Japanese Core::03 I-Adjectives & Na-Adjectives",
+     "Japanese Core::04 NHK Pitch Accent Minimal Pairs",
+     "Japanese Core::05 Everyday Sentence Mining (N5–N4)",
+     "Japanese Core::06 Transitive vs. Intransitive Pairs",
+     "Japanese Core::07 Counters, Time & Keigo Nuance",
+     "Japanese Core::08 Pitch & Kana Velocity Sprint"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "jp-particle-builder": 10,
+     "jp-conjugator": 17,
+     "jp-pitch-clicker": 10,
+     "jp-sentence-mining": 12,
+     "jp-pair-lab": 10,
+     "jp-counter-register": 9,
+     "jp-velocity-sprint": 4
+    },
+    "types": [
+     {
+      "id": "jp-particle-builder",
+      "name": "Japanese Particle Builder"
+     },
+     {
+      "id": "jp-conjugator",
+      "name": "Japanese Conjugator"
+     },
+     {
+      "id": "jp-pitch-clicker",
+      "name": "Japanese NHK Pitch-Accent Studio"
+     },
+     {
+      "id": "jp-sentence-mining",
+      "name": "Japanese Sentence Mining (Lapis)"
+     },
+     {
+      "id": "jp-pair-lab",
+      "name": "Japanese Transitive / Intransitive Pair Lab"
+     },
+     {
+      "id": "jp-counter-register",
+      "name": "Japanese Counters & Keigo Registers"
+     },
+     {
+      "id": "jp-velocity-sprint",
+      "name": "Japanese Velocity Sprint"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Particle Builder 01 · Topic & Direct Object",
+     "Particle Builder 02 · Question-Word Subject",
+     "Particle Builder 03 · Action Venue vs. Existence"
+    ]
+   }
+  },
+  {
+   "id": "korean-hangul-grammar",
+   "kind": "deck",
+   "name": "Korean Hangul, Vocab & Grammar",
+   "description": "Master Hangul syllable architecture, NIKL batchim sound-change rules, core particles, speech levels, irregular verbs, SOV clause building, and dual number systems through seven interactive Korean workbenches.\n\nOrganized into eight progressive chapters totaling 74 original cards (71 FSRS mastery cards across six custom interactive mechanics plus 3 timed Velocity Sprints drawing from 78 verified prompts), every item cites National Institute of Korean Language (NIKL) orthography and pronunciation standards and teaches both why a form works and which learner trap it avoids.\n\nAssemble real Unicode Hangul blocks from initial, medial, and batchim jamo on a live wongoji grid; diagnose spoken pronunciation and phonological processes across marked syllable boundaries; slot batchim-conditioned particles directly into natural sentences with zero-space attachment; transform dictionary stems across 해요체, 합니다체, 반말, irregulars, and tenses using either a Korean keyboard or a tap-friendly syllable composer; build SOV sentences with clause connectors; pair Native and Sino-Korean numbers with counters; and test retrieval automaticity in Chapter 8's velocity sprints.\n\nDesigned for desktop keyboard, mouse, and mobile touch in light and dark themes with deterministic grading, zero-leak soft-fail retry hints, and full Watch mode support.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "korean",
+    "hangul",
+    "grammar",
+    "vocabulary",
+    "language",
+    "particles",
+    "conjugation",
+    "batchim"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/decks/korean-hangul-grammar.json",
+   "bytes": 355099,
+   "cover": "covers/decks/korean-hangul-grammar.webp",
+   "media": [
+    "media/decks/korean-hangul-grammar/01-syllable-desktop.webp",
+    "media/decks/korean-hangul-grammar/02-batchim-result-desktop.webp",
+    "media/decks/korean-hangul-grammar/03-particle-phone.webp",
+    "media/decks/korean-hangul-grammar/04-sprint-result-desktop.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Korean Mastery",
+     "Korean Mastery::01 Hangul Syllable Blocks & Vowel Harmony",
+     "Korean Mastery::02 Batchim & Sound-Change Rules",
+     "Korean Mastery::03 Core Particles (은/는, 이/가, 을/를, 에/에서)",
+     "Korean Mastery::04 Speech Levels & Politeness (해요체 · 합니다체 · 반말)",
+     "Korean Mastery::05 Essential Verbs, Irregulars & Tense",
+     "Korean Mastery::06 Connectors & Clause Patterns (-고, -지만, -아서/어서, -(으)니까)",
+     "Korean Mastery::07 Native vs. Sino-Korean Numbers & Core Vocab",
+     "Korean Mastery::08 Hangul & Particle Velocity Sprint"
+    ],
+    "items": 74,
+    "cardTypes": {
+     "kr-syllable-block": 10,
+     "kr-batchim-analyzer": 11,
+     "kr-particle-picker": 12,
+     "kr-speech-transformer": 18,
+     "kr-sentence-builder": 10,
+     "kr-number-counter": 10,
+     "kr-velocity-sprint": 3
+    },
+    "types": [
+     {
+      "id": "kr-batchim-analyzer",
+      "name": "Korean Batchim & Sound-Change Analyzer"
+     },
+     {
+      "id": "kr-number-counter",
+      "name": "Korean Number & Counter Selector"
+     },
+     {
+      "id": "kr-particle-picker",
+      "name": "Korean Batchim-Aware Particle Picker"
+     },
+     {
+      "id": "kr-sentence-builder",
+      "name": "Korean SOV Sentence Builder"
+     },
+     {
+      "id": "kr-speech-transformer",
+      "name": "Korean Speech-Level & Irregular Verb Transformer"
+     },
+     {
+      "id": "kr-syllable-block",
+      "name": "Korean Syllable Block Assembler"
+     },
+     {
+      "id": "kr-velocity-sprint",
+      "name": "Korean Velocity Sprint"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Assemble the syllable ga — first syllable of _족 (gajok, family).",
+     "Assemble the syllable go — first syllable of _기 (gogi, meat).",
+     "Assemble the syllable nu — first syllable of _구 (nugu, who)."
+    ]
+   }
+  },
+  {
    "id": "lantern-words",
    "kind": "type",
    "name": "Lantern Words",
@@ -769,6 +1900,246 @@
    }
   },
   {
+   "id": "mandarin-hsk-tones",
+   "kind": "deck",
+   "name": "Mandarin HSK: Tones, Vocab & Measure Words",
+   "description": "Master the six core bottlenecks of HSK 1–3 Mandarin Chinese through direct manipulation instead of passive flashcard flipping. Every chapter pairs a real linguistic hurdle—pitch contours, live tone sandhi, contextual vocabulary, measure words, sentence syntax, and near-twin radicals—with its own custom interactive instrument.\n\nBuild true pitch intuition on a live Chao 5-level tone canvas (with mute-by-default WebAudio formant glide synthesis), deduce spoken sandhi shifts for 不, 一, and 3+3 chains, mine core verbs and idioms inside full sentences with soft-fail Pinyin detection, match classifiers to visual noun categories, assemble 把/被/了/过/得 word order while dodging grammar traps, and dissect confusable characters side by side.\n\nIncludes 72 hand-verified cards across 8 structured subdecks (68 FSRS cards + 4 timed fluency sprint drills covering lexical tones, sandhi reflexes, measure words, and an interleaved capstone blitz).",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "mandarin",
+    "chinese",
+    "hsk",
+    "tones",
+    "pinyin",
+    "measure-words",
+    "grammar",
+    "languages"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/decks/mandarin-hsk-tones.json",
+   "bytes": 303364,
+   "cover": "covers/decks/mandarin-hsk-tones.webp",
+   "media": [
+    "media/decks/mandarin-hsk-tones/01-tone-contour-desktop.webp",
+    "media/decks/mandarin-hsk-tones/02-sentence-mine-desktop.webp",
+    "media/decks/mandarin-hsk-tones/03-grammar-classifiers-desktop.webp",
+    "media/decks/mandarin-hsk-tones/04-sprint-mobile.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Mandarin HSK",
+     "Mandarin HSK::01 Four Tones & Neutral Tone",
+     "Mandarin HSK::02 Tone Sandhi Rules (不, 一, 3+3)",
+     "Mandarin HSK::03 HSK 1–2 Core Verbs & Everyday Words",
+     "Mandarin HSK::04 Essential Measure Words (量词)",
+     "Mandarin HSK::05 Core Grammar Structures (把, 被, 了, 过, 得)",
+     "Mandarin HSK::06 Confusable Characters & Radicals",
+     "Mandarin HSK::07 High-Frequency Compounds & Chengyu Idioms",
+     "Mandarin HSK::08 Tone Contour & Measure-Word Blitz"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "mandarin-tone-contour": 17,
+     "mandarin-sentence-mine": 16,
+     "mandarin-measure-lab": 10,
+     "mandarin-word-order": 13,
+     "mandarin-radical-contrast": 12,
+     "mandarin-tone-blitz": 4
+    },
+    "types": [
+     {
+      "id": "mandarin-tone-contour",
+      "name": "Mandarin Tone Contour"
+     },
+     {
+      "id": "mandarin-sentence-mine",
+      "name": "Mandarin Sentence Mine"
+     },
+     {
+      "id": "mandarin-measure-lab",
+      "name": "Mandarin Measure Word Lab"
+     },
+     {
+      "id": "mandarin-word-order",
+      "name": "Mandarin Word Order"
+     },
+     {
+      "id": "mandarin-radical-contrast",
+      "name": "Mandarin Radical Contrast"
+     },
+     {
+      "id": "mandarin-tone-blitz",
+      "name": "Mandarin Tone & Classifier Blitz"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "妈 — Identify tone contour",
+     "麻 — Identify tone contour",
+     "马 — Identify tone contour"
+    ]
+   }
+  },
+  {
+   "id": "matcha-cream",
+   "kind": "theme",
+   "name": "Matcha Cream",
+   "description": "Steamed oat-cream canvas, calm sage-matcha chrome, and deep forest-charcoal ink for effortless multi-hour study. Uses terracotta card targets so interactive prompts stay distinct from green correct states.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "light",
+    "green",
+    "paper",
+    "matcha",
+    "calm"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/matcha-cream.json",
+   "bytes": 2229,
+   "summary": {
+    "theme": {
+     "id": "matcha-cream",
+     "name": "Matcha Cream",
+     "scheme": "light",
+     "vars": {
+      "--background": "#f6f4ec",
+      "--foreground": "#1c261e",
+      "--card": "#fcfbf7",
+      "--popover": "#fcfbf7",
+      "--primary": "#3b6944",
+      "--primary-foreground": "#ffffff",
+      "--secondary": "#e2e6da",
+      "--muted": "#eaece3",
+      "--muted-foreground": "#4e5d50",
+      "--accent": "#dbe1d2",
+      "--destructive": "#b33834",
+      "--border": "#cfd6c6",
+      "--input": "#b9c3ae",
+      "--ring": "#3b6944",
+      "--chart-1": "#3b6944",
+      "--chart-2": "#27627f",
+      "--chart-3": "#7d4e0d",
+      "--chart-4": "#a84e32",
+      "--chart-5": "#738275",
+      "--sidebar": "#eceee5",
+      "--sidebar-accent": "#dfe5d6",
+      "--sidebar-border": "#d5dccb",
+      "--highlight": "#3b6944",
+      "--success": "#2e6b3d",
+      "--warning": "#7d4e0d",
+      "--danger": "#b33834",
+      "--again": "#b33834",
+      "--hard": "#7d4e0d",
+      "--good": "#2e6b3d",
+      "--easy": "#27627f",
+      "--new": "#27627f",
+      "--learn": "#a35524",
+      "--review": "#2e6b3d",
+      "--radius": "0.75rem",
+      "--card-foreground": "#1c261e",
+      "--popover-foreground": "#1c261e",
+      "--secondary-foreground": "#1c261e",
+      "--accent-foreground": "#1c261e",
+      "--sidebar-foreground": "#1c261e",
+      "--sidebar-primary": "#3b6944",
+      "--sidebar-primary-foreground": "#ffffff",
+      "--sidebar-accent-foreground": "#1c261e",
+      "--sidebar-ring": "#3b6944",
+      "--card-highlight": "#a84e32",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "paper"
+    }
+   }
+  },
+  {
+   "id": "medical-pharmacology-pathology",
+   "kind": "deck",
+   "name": "Medical Pharmacology & Pathology",
+   "description": "High-yield medical pharmacology and general pathology crafted for USMLE Step 1 and Step 2 CK active recall. Covers autonomic drugs, cardiovascular and renal pharmacology, antimicrobials and resistance mechanisms, CNS and psychopharmacology, endocrine and pharmacokinetic laws, general pathology, integrated clinical vignettes, and timed emergency consult drills.\n\nSix purpose-built interactive card engines replace passive front-and-back flipping: clinical vignettes with objective vitals strips, toggleable cue highlighting, progressive clues, and AnKing-style collapsible drawers; interactive vector target locators across the nephron, autonomic synapse, bacterial cell, and signaling superfamilies; four-pair toxicity and antidote bijection boards; causal pathophysiology cascade builders; multi-blank monograph and KaTeX equation clozes with character-level diffs; and six timed Ward Rounds Blitz sprints with server-verified KPIs and missed-item pearls.\n\nEvery card includes an explicit textbook citation grounded in Goodman & Gilman, Katzung, Robbins, and Pathoma, zero answer leakage before grading, deterministic server-side scoring, and full Watch mode support.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "medicine",
+    "pharmacology",
+    "pathology",
+    "usmle",
+    "step1",
+    "step2",
+    "clinical",
+    "toxicology",
+    "antimicrobials",
+    "cardiology"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/decks/medical-pharmacology-pathology.json",
+   "bytes": 362248,
+   "cover": "covers/decks/medical-pharmacology-pathology.webp",
+   "media": [
+    "media/decks/medical-pharmacology-pathology/01-vignette-desktop.webp",
+    "media/decks/medical-pharmacology-pathology/02-locator-desktop.webp",
+    "media/decks/medical-pharmacology-pathology/03-blitz-desktop.webp",
+    "media/decks/medical-pharmacology-pathology/04-phone-study.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Medical Pharm & Path",
+     "Medical Pharm & Path::01 Autonomic Nervous System Drugs",
+     "Medical Pharm & Path::02 Cardiovascular & Diuretic Pharmacology",
+     "Medical Pharm & Path::03 Antimicrobials & Resistance Mechanisms",
+     "Medical Pharm & Path::04 CNS, Analgesic & Psychopharmacology",
+     "Medical Pharm & Path::05 Endocrine, Renal & Metabolic Pharmacology",
+     "Medical Pharm & Path::06 General Pathology: Inflammation, Hemodynamics & Neoplasia",
+     "Medical Pharm & Path::07 High-Yield Clinical Vignettes",
+     "Medical Pharm & Path::08 Rapid Drug-Target & Antidote Blitz"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "med-vignette-cloze": 16,
+     "med-target-locator": 13,
+     "med-toxicity-matcher": 13,
+     "med-cascade-builder": 12,
+     "med-rule-cloze": 12,
+     "med-ward-blitz": 6
+    },
+    "types": [
+     {
+      "id": "med-cascade-builder",
+      "name": "Causal Cascade Sequence Builder"
+     },
+     {
+      "id": "med-rule-cloze",
+      "name": "Monograph Rule & PK/PD Cloze"
+     },
+     {
+      "id": "med-target-locator",
+      "name": "Anatomical & Molecular Target Locator"
+     },
+     {
+      "id": "med-toxicity-matcher",
+      "name": "Clinical Toxicity & Antidote Matcher"
+     },
+     {
+      "id": "med-vignette-cloze",
+      "name": "Clinical Vignette Cloze"
+     },
+     {
+      "id": "med-ward-blitz",
+      "name": "Ward Rounds Blitz"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "After securing the airway and decontaminating his skin, which drug is the immediate first-",
+     "A patient who ate home-canned green beans develops descending symmetric cranial nerve pals",
+     "Clonidine and methyldopa (via α-methylnorepinephrine) reduce central sympathetic outflow f"
+    ]
+   }
+  },
+  {
    "id": "midnight-jade",
    "kind": "theme",
    "name": "Midnight Jade",
@@ -842,6 +2213,219 @@
    }
   },
   {
+   "id": "monokai-pro",
+   "kind": "theme",
+   "name": "Monokai Pro",
+   "description": "Iconic warm charcoal surfaces with crisp ivory text and balanced amber, coral, mint, and cyan syntax accents for CS and programming decks.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "dark",
+    "monokai",
+    "warm",
+    "code"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/monokai-pro.json",
+   "bytes": 2145,
+   "summary": {
+    "theme": {
+     "id": "monokai-pro",
+     "name": "Monokai Pro",
+     "scheme": "dark",
+     "vars": {
+      "--background": "#2d2a2e",
+      "--foreground": "#fcfcfa",
+      "--card": "#363338",
+      "--popover": "#3e3a40",
+      "--primary": "#ffd866",
+      "--primary-foreground": "#1b1b1a",
+      "--secondary": "#413d44",
+      "--muted": "#403c43",
+      "--muted-foreground": "#c2bec4",
+      "--accent": "#49444c",
+      "--destructive": "#ff6e91",
+      "--border": "#4e4952",
+      "--input": "#5d5762",
+      "--ring": "#ffd866",
+      "--chart-1": "#ffd866",
+      "--chart-2": "#78dce8",
+      "--chart-3": "#a9dc76",
+      "--chart-4": "#ab9df2",
+      "--chart-5": "#939293",
+      "--sidebar": "#221f22",
+      "--sidebar-accent": "#322e33",
+      "--sidebar-border": "#38343a",
+      "--highlight": "#ffd866",
+      "--success": "#a9dc76",
+      "--warning": "#fc9867",
+      "--danger": "#ff6e91",
+      "--again": "#ff6e91",
+      "--hard": "#fc9867",
+      "--good": "#a9dc76",
+      "--easy": "#78dce8",
+      "--new": "#78dce8",
+      "--learn": "#fc9867",
+      "--review": "#a9dc76",
+      "--card-foreground": "#fcfcfa",
+      "--popover-foreground": "#fcfcfa",
+      "--secondary-foreground": "#fcfcfa",
+      "--accent-foreground": "#fcfcfa",
+      "--sidebar-foreground": "#fcfcfa",
+      "--sidebar-primary": "#ffd866",
+      "--sidebar-primary-foreground": "#1b1b1a",
+      "--sidebar-accent-foreground": "#fcfcfa",
+      "--sidebar-ring": "#ffd866",
+      "--card-highlight": "#78dce8",
+      "--radius": "0.5rem",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "midnight"
+    }
+   }
+  },
+  {
+   "id": "multi-blank-cloze",
+   "kind": "type",
+   "name": "Multi-Blank Cloze",
+   "description": "Type multiple connected blanks inside a single passage with per-blank progress tracking, non-punitive typo hints, and character-level diff feedback.\n\nAuthor passages with inline {{answer}}, {{answer|alt1|alt2}} for accepted synonyms, and {{answer::hint}} for optional placeholder hints. Markdown formatting, inline or fenced code, and KaTeX math render seamlessly around every blank, and optional case-sensitive mode supports exact CLI flags, code identifiers, and symbols.\n\nAfter checking, each blank turns into an inline verdict chip: matched answers highlight cleanly, while misses show an exact character-level LCS diff alongside a compact missed-blanks breakdown and optional explanation. Minor 1-character typos, accent slips, or capitalization slips trigger a soft-fail retry naming only the blank number before counting against you.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "cloze",
+    "typed",
+    "fill-in-the-blank",
+    "diff",
+    "languages",
+    "code",
+    "math"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/types/multi-blank-cloze.json",
+   "bytes": 50675,
+   "cover": "covers/types/multi-blank-cloze.webp",
+   "media": [
+    "media/types/multi-blank-cloze/01-front-desktop.webp",
+    "media/types/multi-blank-cloze/02-result-desktop.webp",
+    "media/types/multi-blank-cloze/03-front-phone.webp",
+    "media/types/multi-blank-cloze/04-result-phone.webp"
+   ],
+   "summary": {
+    "types": [
+     {
+      "id": "multi-blank-cloze",
+      "name": "Multi-Blank Cloze",
+      "description": "Type 1 to 5 inline blanks in one passage with per-blank progress tracking, soft-fail typo hints, and character-level diff feedback.",
+      "grader": "script",
+      "fields": [
+       "title",
+       "context",
+       "text",
+       "caseSensitive",
+       "explanation"
+      ]
+     }
+    ],
+    "items": 8,
+    "samples": [
+     "To open a reliable connection, the client sends [SYN], the server replies with [SYN-ACK], ",
+     "Branch feat was cut from old-api, and you want only feat's commits replayed onto main: git",
+     "In a SQL query, [WHERE] filters individual rows before aggregation, [GROUP BY] collapses r"
+    ]
+   }
+  },
+  {
+   "id": "music-ear-training-fretboard",
+   "kind": "deck",
+   "name": "Music Theory, Ear Training & Guitar Fretboard",
+   "description": "Build true relative pitch, harmonic intuition, sight-reading fluency, and instant guitar neck navigation with seven purpose-built interactive music instruments instead of static flashcards.\n\nStructured into 8 progressive chapters (74 verified cards): recognize all 12 ascending, descending, and harmonic intervals by ear with randomized roots, acoustic ratios, and inversions; distinguish root-position, suspended, first-inversion, and seventh chords with playable voicing breakdowns; assemble 8 voice-led cadences and jazz/pop progressions using Roman numeral tiles; master all 24 Major and minor keys on a dual-ring SVG Circle of Fifths with engraved treble key signatures; read treble and bass clefs, ledger lines, key signatures, and visual staff intervals; map natural notes, +2/+3 B-string warp octaves, movable intervals, triads, and CAGED chord shapes directly on an interactive 6-string fretboard; and sharpen recall speed in three on-demand Velocity Blitz drills.\n\nEvery listening instrument synthesizes warm, click-free 12-TET audio directly in WebAudio with zero autoplay, keyboard shortcuts, and persistent mute preferences. Built for desktop and phone screens in both dark and light themes.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "music-theory",
+    "ear-training",
+    "guitar",
+    "fretboard",
+    "sight-reading",
+    "circle-of-fifths",
+    "chords",
+    "intervals",
+    "cadences",
+    "caged",
+    "interactive"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/decks/music-ear-training-fretboard.json",
+   "bytes": 493917,
+   "cover": "covers/decks/music-ear-training-fretboard.webp",
+   "media": [
+    "media/decks/music-ear-training-fretboard/01-ear-fretboard-desktop.webp",
+    "media/decks/music-ear-training-fretboard/02-circle-staff-desktop.webp",
+    "media/decks/music-ear-training-fretboard/03-cadence-sprint-desktop.webp",
+    "media/decks/music-ear-training-fretboard/04-mobile-study.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Music & Fretboard",
+     "Music & Fretboard::01 Melodic & Harmonic Intervals by Ear",
+     "Music & Fretboard::02 Triads by Ear",
+     "Music & Fretboard::03 Seventh Chords & Cadences",
+     "Music & Fretboard::04 Key Signatures & The Circle of Fifths",
+     "Music & Fretboard::05 Staff Sight-Reading & Clef Fluency",
+     "Music & Fretboard::06 Guitar Fretboard: Natural Notes & Octaves",
+     "Music & Fretboard::07 Guitar Intervals, Triads & CAGED Shapes",
+     "Music & Fretboard::08 Relative-Pitch & Fretboard Velocity Blitz"
+    ],
+    "items": 74,
+    "cardTypes": {
+     "ear-interval": 12,
+     "ear-chord": 14,
+     "cadence-builder": 8,
+     "circle-of-fifths": 12,
+     "staff-reader": 10,
+     "guitar-fretboard": 15,
+     "studio-sprint": 3
+    },
+    "types": [
+     {
+      "id": "ear-interval",
+      "name": "Interval Ear Trainer"
+     },
+     {
+      "id": "ear-chord",
+      "name": "Chord Quality Ear Trainer"
+     },
+     {
+      "id": "cadence-builder",
+      "name": "Cadence & Progression Builder"
+     },
+     {
+      "id": "circle-of-fifths",
+      "name": "Circle of Fifths"
+     },
+     {
+      "id": "staff-reader",
+      "name": "Staff Sight-Reading"
+     },
+     {
+      "id": "guitar-fretboard",
+      "name": "Guitar Fretboard"
+     },
+     {
+      "id": "studio-sprint",
+      "name": "Studio Velocity Sprint"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Identify the ascending interval by ear.",
+     "Identify the descending interval by ear.",
+     "Identify the harmonic interval by ear."
+    ]
+   }
+  },
+  {
    "id": "night-sky-constellations",
    "kind": "deck",
    "name": "Night Sky Constellations",
@@ -887,6 +2471,138 @@
      "Connect the three stars of Orion's Belt.",
      "Which three bright stars in a row mark Orion's belt?",
      "Which constellation is drawn in gold?"
+    ]
+   }
+  },
+  {
+   "id": "sakura-washi",
+   "kind": "theme",
+   "name": "Sakura Washi",
+   "description": "Subtle blush-tinted washi paper paired with sumi ink, rose-ash hairlines, and a muted plum-blossom accent inspired by Japanese stationery.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "light",
+    "paper",
+    "warm",
+    "sakura",
+    "stationery"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/sakura-washi.json",
+   "bytes": 2167,
+   "summary": {
+    "theme": {
+     "id": "sakura-washi",
+     "name": "Sakura Washi",
+     "scheme": "light",
+     "vars": {
+      "--background": "#fbf6f5",
+      "--foreground": "#241b1e",
+      "--card": "#fffdfc",
+      "--popover": "#fffdfc",
+      "--primary": "#8c3b5a",
+      "--primary-foreground": "#ffffff",
+      "--secondary": "#e9dddb",
+      "--muted": "#f1e7e6",
+      "--muted-foreground": "#615054",
+      "--accent": "#e4d5d4",
+      "--destructive": "#b23242",
+      "--border": "#dbcecd",
+      "--input": "#c7b6b5",
+      "--ring": "#8c3b5a",
+      "--chart-1": "#8c3b5a",
+      "--chart-2": "#2b5d8a",
+      "--chart-3": "#7f4c0d",
+      "--chart-4": "#2e6b4a",
+      "--chart-5": "#887377",
+      "--sidebar": "#f3eae9",
+      "--sidebar-accent": "#e7d9d8",
+      "--sidebar-border": "#dfd2d1",
+      "--highlight": "#8c3b5a",
+      "--success": "#2e6b4a",
+      "--warning": "#7f4c0d",
+      "--danger": "#b23242",
+      "--again": "#b23242",
+      "--hard": "#7f4c0d",
+      "--good": "#2e6b4a",
+      "--easy": "#2b5d8a",
+      "--new": "#2b5d8a",
+      "--learn": "#a34d2e",
+      "--review": "#2e6b4a",
+      "--radius": "0.75rem",
+      "--card-foreground": "#241b1e",
+      "--popover-foreground": "#241b1e",
+      "--secondary-foreground": "#241b1e",
+      "--accent-foreground": "#241b1e",
+      "--sidebar-foreground": "#241b1e",
+      "--sidebar-primary": "#8c3b5a",
+      "--sidebar-primary-foreground": "#ffffff",
+      "--sidebar-accent-foreground": "#241b1e",
+      "--sidebar-ring": "#8c3b5a",
+      "--card-highlight": "#8c3b5a",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "paper"
+    }
+   }
+  },
+  {
+   "id": "language-mining",
+   "kind": "type",
+   "name": "Sentence Mining",
+   "description": "Mine vocabulary from authentic sentences with a toggleable phonetic reading strip, inline SVG prosody contours, mute-by-default tone audio, and tabbed dictionary notes.\n\nDesigned for immersion learners studying Japanese, Mandarin, English, or any stress-accented language, Sentence Mining highlights the target word directly inside its source sentence while keeping translations, glosses, grammar breakdowns, and etymology strictly private until grading. Press R to peek at the phonetic reading and pitch or tone diagram without spoiling the meaning, or switch a card to self mode for rapid mental recall.\n\nTo author cards, provide sentence (wrap the target word in {{...}} or match target automatically), target, language (ja, zh, en, or any BCP-47 tag), reading (phonetics only), pitch (Japanese downstep 0–N, LHH/HLL, or kana:N; Mandarin 1-4 or tuo3 xie2; English syllables|0,2,0,0 or IPA stress), meaning, accepted synonyms, and optional gloss, grammar, etymology, frequency, hint, and source fields.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "language",
+    "japanese",
+    "chinese",
+    "vocabulary",
+    "pitch-accent"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/types/language-mining.json",
+   "bytes": 88918,
+   "cover": "covers/types/language-mining.webp",
+   "media": [
+    "media/types/language-mining/01-front-desktop.webp",
+    "media/types/language-mining/02-result-desktop.webp",
+    "media/types/language-mining/03-front-phone.webp",
+    "media/types/language-mining/04-result-phone.webp"
+   ],
+   "summary": {
+    "types": [
+     {
+      "id": "language-mining",
+      "name": "Sentence Mining",
+      "description": "Mine vocabulary in authentic context sentences with a toggleable phonetic reading strip, inline SVG pitch-accent / Chao tone / stress diagrams, mute-by-default prosody audio, and tabbed dictionary notes.",
+      "grader": "script",
+      "fields": [
+       "sentence",
+       "target",
+       "language",
+       "reading",
+       "pitch",
+       "frequency",
+       "hint",
+       "meaning",
+       "accepted",
+       "gloss",
+       "grammar",
+       "etymology",
+       "source",
+       "audio",
+       "mode"
+      ]
+     }
+    ],
+    "items": 8,
+    "samples": [
+     "締め切りまでまだ[余裕]があるので、細かいところまで丁寧に見直そう。",
+     "厳しい冬を越えた老木にも、春になれば新しい[命]が宿る。",
+     "古いレコードが静かに流れるその喫茶店は、どこか懐かしい[雰囲気]に包まれていた。"
     ]
    }
   },
@@ -945,6 +2661,143 @@
      "Follow Orion's Belt down and to the left. Tap Sirius.",
      "Follow the Big Dipper's pointer stars, Merak to Dubhe. Tap Polaris.",
      "Connect the three stars of Orion's Belt."
+    ]
+   }
+  },
+  {
+   "id": "spanish-core-conjugation",
+   "kind": "deck",
+   "name": "Spanish Core & Conjugation Mastery",
+   "description": "Build durable recall of Spanish grammar and verb morphology across eight progressive chapters — from noun gender traps and ser/estar or por/para contrasts to stem-changers, irregular preterites, preterite-imperfect aspect, present subjunctive triggers, clitic pronoun order, and timed conjugation sprints.\n\nThe deck contains 72 original cards built on six custom interactive card types (68 spaced-repetition cards plus 4 randomized velocity drills drawing from 76 verified verb prompts). Every conjugation, accent mark, and grammar note follows RAE Nueva gramática and Ortografía 2010 standards for neutral Pan-Hispanic Spanish, with full 6-person paradigm tables (including explicitly labeled vosotros/as) revealed after every verb prompt.\n\nSort articles on high-frequency gender exceptions (el problema, la mano, el agua fría), solve minimal-pair contrast slots side-by-side, type conjugations with accent-smart soft-fail retries that catch tilde slips without spoiling the answer, complete multi-blank dialogues in context, assemble double-object clitic and WEIRDO clauses from shuffled word banks, and test automaticity in Chapter 8's Conjugation Velocity Blitz.\n\nBuilt for desktop keyboard, mouse, and mobile touch in light and dark themes with deterministic server-side grading, character-level diffs, and full Watch mode support.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "spanish",
+    "languages",
+    "conjugation",
+    "grammar",
+    "vocabulary",
+    "drill"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/decks/spanish-core-conjugation.json",
+   "bytes": 306810,
+   "cover": "covers/decks/spanish-core-conjugation.webp",
+   "media": [
+    "media/decks/spanish-core-conjugation/01-conjugation-desktop.webp",
+    "media/decks/spanish-core-conjugation/02-contrast-desktop.webp",
+    "media/decks/spanish-core-conjugation/03-wordbank-phone.webp",
+    "media/decks/spanish-core-conjugation/04-velocity-drill-desktop.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Spanish Mastery",
+     "Spanish Mastery::01 Core Nouns & Gender (el / la)",
+     "Spanish Mastery::02 Ser vs. Estar & Por vs. Para",
+     "Spanish Mastery::03 Present Tense & Stem-Changers",
+     "Spanish Mastery::04 Preterite Irregulars",
+     "Spanish Mastery::05 Preterite vs. Imperfect in Context",
+     "Spanish Mastery::06 Present Subjunctive Triggers (WEIRDO)",
+     "Spanish Mastery::07 Object Pronouns & Word Order",
+     "Spanish Mastery::08 Conjugation Velocity Blitz"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "es-gender-sorter": 11,
+     "es-contrast-slot": 16,
+     "es-conjugation-matrix": 16,
+     "es-dialogue-cloze": 13,
+     "es-word-bank": 12,
+     "es-velocity-drill": 4
+    },
+    "types": [
+     {
+      "id": "es-gender-sorter",
+      "name": "Spanish Gender & Article Sorter"
+     },
+     {
+      "id": "es-contrast-slot",
+      "name": "Spanish Contrast Slot Lab"
+     },
+     {
+      "id": "es-conjugation-matrix",
+      "name": "Spanish Conjugation Matrix"
+     },
+     {
+      "id": "es-word-bank",
+      "name": "Spanish Word-Bank Builder"
+     },
+     {
+      "id": "es-dialogue-cloze",
+      "name": "Spanish Dialogue Cloze"
+     },
+     {
+      "id": "es-velocity-drill",
+      "name": "Spanish Verb Velocity Drill"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "libro — article & gender",
+     "ventana — article & gender",
+     "decisión — article & gender"
+    ]
+   }
+  },
+  {
+   "id": "verb-conjugation",
+   "kind": "type",
+   "name": "Verb Conjugation",
+   "description": "Drill verb conjugations across languages with a language-aware accent strip, forgiving diacritic and infinitive retries, character-level diffing, and a full 6-person paradigm matrix.\n\nEach card shows the infinitive, English gloss, target pronoun, and optional context sentence with an inline blank. A centered, language-aware accent bar inserts diacritics for Spanish, French, German, Portuguese, or Italian at the caret (falling back to a universal 16-key set for other languages) and hides automatically when Etude's mobile docked input takes over. Typing the un-conjugated infinitive or missing an accent mark or ß/ss spelling triggers a soft retry hint without revealing the answer.\n\nAfter grading, wrong answers display a character-level diff above the intact canonical form, followed by the stem-change pattern, a 6-person booktabs paradigm table highlighting the tested row, and a concise grammar note. Author cards with infinitive, meaning, language, tense, person, and private answer, plus optional sentence, gender, accepted alternates, stemChange, paradigm rows, and explanation markdown.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "languages",
+    "verbs",
+    "conjugation",
+    "grammar",
+    "spanish",
+    "french",
+    "german"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/types/verb-conjugation.json",
+   "bytes": 48607,
+   "cover": "covers/types/verb-conjugation.webp",
+   "media": [
+    "media/types/verb-conjugation/01-front-desktop.webp",
+    "media/types/verb-conjugation/02-result-desktop.webp",
+    "media/types/verb-conjugation/03-front-phone.webp",
+    "media/types/verb-conjugation/04-result-phone.webp"
+   ],
+   "summary": {
+    "types": [
+     {
+      "id": "verb-conjugation",
+      "name": "Verb Conjugation",
+      "description": "Drill verb conjugations across languages with an inline accent strip, forgiving diacritic/infinitive retries, character-level diffing, and a full 6-person paradigm matrix.",
+      "grader": "script",
+      "fields": [
+       "infinitive",
+       "meaning",
+       "language",
+       "tense",
+       "person",
+       "sentence",
+       "gender",
+       "answer",
+       "accepted",
+       "stemChange",
+       "paradigm",
+       "explanation"
+      ]
+     }
+    ],
+    "items": 8,
+    "samples": [
+     "tener",
+     "poder",
+     "ser"
     ]
    }
   },
