@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T20:10:01.359Z",
+ "generated": "2026-12-24T22:34:23.731Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -636,6 +636,57 @@
      "Find the displacement from the velocity–time graph.",
      "Scrub the timeline to the particle's turning point.",
      "Double the speed under constant braking: how far to stop?"
+    ]
+   }
+  },
+  {
+   "id": "piano-hero",
+   "kind": "deck",
+   "name": "Piano Hero",
+   "description": "Master 48 real songs on the piano with clear section-by-section progressions, instant full-song play, four switchable interfaces, and a Freedom Studio with recording and MIDI export.\n\nEvery song opens to a Song Progression Hub showing all three uncut arrangements (Melody with auto left hand, Harmony with simplified bass, and full two-hand Concert) and every phrase with preview audio and star mastery. Jump straight into any part or play the full song from start to finish.\n\nSwitch live between four studio interfaces at any time: Grand 3D (interactive Three.js concert grand piano with liquid glass chrome), Atelier (warm conservatory paper & charcoal print), Zen Glass (full-bleed midnight highway with auto-dimming glass pills), and Classic.\n\nPractice in Learn (waits for every note with guide arcs), Rhythm (adaptive tempo or full speed), or Listen, or switch to Freedom Studio with 10 scale guides, metronome, sustain latch, live chord detection, saved recordings, and standard MIDI (.mid) export. Works with MIDI keyboards, computer keyboard, or touch, in English and Brazilian Portuguese.\n\nPiano samples: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0).",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "piano",
+    "music",
+    "game",
+    "songs"
+   ],
+   "version": "3.1",
+   "updated": "2026-12-24",
+   "path": "entries/decks/piano-hero.json",
+   "bytes": 7605563,
+   "cover": "covers/decks/piano-hero.webp",
+   "media": [
+    "media/decks/piano-hero/01-library-phone.webp",
+    "media/decks/piano-hero/01-library.webp",
+    "media/decks/piano-hero/02-learn-phone.webp",
+    "media/decks/piano-hero/02-learn.webp",
+    "media/decks/piano-hero/03-in-rhythm-phone.webp",
+    "media/decks/piano-hero/03-in-rhythm.webp",
+    "media/decks/piano-hero/04-for-real-phone.webp",
+    "media/decks/piano-hero/04-for-real.webp",
+    "media/decks/piano-hero/05-unlock-phone.webp",
+    "media/decks/piano-hero/05-unlock.webp",
+    "media/decks/piano-hero/06-three-stars-phone.webp",
+    "media/decks/piano-hero/06-three-stars.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Piano Hero"
+    ],
+    "items": 1,
+    "cardTypes": {
+     "piano-hero": 1
+    },
+    "types": [
+     {
+      "id": "piano-hero",
+      "name": "Piano Hero"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Piano Hero"
     ]
    }
   },
@@ -3358,57 +3409,6 @@
      "Connect the three stars of Orion's Belt.",
      "Which three bright stars in a row mark Orion's belt?",
      "Which constellation is drawn in gold?"
-    ]
-   }
-  },
-  {
-   "id": "piano-hero",
-   "kind": "deck",
-   "name": "Piano Hero",
-   "description": "Master 48 real songs on the piano with clear section-by-section progressions, instant full-song play, four switchable interfaces, and a Freedom Studio with recording and MIDI export.\n\nEvery song opens to a Song Progression Hub showing all three uncut arrangements (Melody with auto left hand, Harmony with simplified bass, and full two-hand Concert) and every phrase with preview audio and star mastery. Jump straight into any part or play the full song from start to finish.\n\nSwitch live between four studio interfaces at any time: Grand 3D (interactive Three.js concert grand piano with liquid glass chrome), Atelier (warm conservatory paper & charcoal print), Zen Glass (full-bleed midnight highway with auto-dimming glass pills), and Classic.\n\nPractice in Learn (waits for every note with guide arcs), Rhythm (adaptive tempo or full speed), or Listen, or switch to Freedom Studio with 10 scale guides, metronome, sustain latch, live chord detection, saved recordings, and standard MIDI (.mid) export. Works with MIDI keyboards, computer keyboard, or touch, in English and Brazilian Portuguese.\n\nPiano samples: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0).",
-   "author": "Joao Henrique Costa Araujo",
-   "tags": [
-    "piano",
-    "music",
-    "game",
-    "songs"
-   ],
-   "version": "3.0",
-   "updated": "2026-12-23",
-   "path": "entries/decks/piano-hero.json",
-   "bytes": 7605974,
-   "cover": "covers/decks/piano-hero.webp",
-   "media": [
-    "media/decks/piano-hero/01-library-phone.webp",
-    "media/decks/piano-hero/01-library.webp",
-    "media/decks/piano-hero/02-learn-phone.webp",
-    "media/decks/piano-hero/02-learn.webp",
-    "media/decks/piano-hero/03-in-rhythm-phone.webp",
-    "media/decks/piano-hero/03-in-rhythm.webp",
-    "media/decks/piano-hero/04-for-real-phone.webp",
-    "media/decks/piano-hero/04-for-real.webp",
-    "media/decks/piano-hero/05-unlock-phone.webp",
-    "media/decks/piano-hero/05-unlock.webp",
-    "media/decks/piano-hero/06-three-stars-phone.webp",
-    "media/decks/piano-hero/06-three-stars.webp"
-   ],
-   "summary": {
-    "decks": [
-     "Piano Hero"
-    ],
-    "items": 1,
-    "cardTypes": {
-     "piano-hero": 1
-    },
-    "types": [
-     {
-      "id": "piano-hero",
-      "name": "Piano Hero"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Piano Hero"
     ]
    }
   },
