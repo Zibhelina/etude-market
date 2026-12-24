@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T01:41:45.076Z",
+ "generated": "2026-12-24T02:44:04.793Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -449,10 +449,10 @@
     "interactive",
     "3d"
    ],
-   "version": "2.0",
+   "version": "3.0",
    "updated": "2026-12-23",
    "path": "entries/decks/botanical-atlas.json",
-   "bytes": 10766511,
+   "bytes": 26410839,
    "cover": "covers/decks/botanical-atlas.webp",
    "summary": {
     "decks": [
@@ -495,10 +495,10 @@
     "interactive",
     "3d"
    ],
-   "version": "2.0",
+   "version": "3.0",
    "updated": "2026-12-23",
    "path": "entries/types/botanical-plate.json",
-   "bytes": 10682828,
+   "bytes": 26327156,
    "summary": {
     "types": [
      {
@@ -527,7 +527,7 @@
       ],
       "assets": {
        "files": 18,
-       "bytes": 7452687
+       "bytes": 19185931
       }
      }
     ],
