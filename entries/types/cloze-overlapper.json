@@ -1,0 +1,500 @@
+{
+  "etudeMarket": 1,
+  "kind": "type",
+  "id": "cloze-overlapper",
+  "name": "Cloze Overlapper",
+  "description": "Master ordered lists, protocols, metabolic pathways, and step-by-step workflows with overlapping sequential cloze cards.\n\nEach item defines a single sequence of 2 to 10 steps and automatically generates one FSRS card per position. During review, a configurable sliding context window reveals neighboring steps while keeping the rest of the chain cleanly concealed, preventing answer leaks and preserving true sequential cues.\n\nAuthor items with a public title, optional category kicker, and a private steps array of { text, aliases?, note? } objects, plus optional contextBefore (default 2), contextAfter (default 0), numbered (true for ordinal steps, false for continuous scales), and an overall markdown explanation. Deterministic grading supports aliases, accent and Greek-letter folding, non-leaking first-letter hints (capped at 0.6), one-shot typo retries, and wrong-position diagnostics.",
+  "author": "Joao Henrique Costa Araujo",
+  "tags": [
+    "cloze",
+    "sequences",
+    "memory",
+    "anki",
+    "lists"
+  ],
+  "version": "1",
+  "updated": "2026-12-23",
+  "content": {
+    "etude": "pack/1",
+    "name": "Cloze Overlapper",
+    "decks": [
+      {
+        "name": "Cloze Overlapper — Examples",
+        "description": "Five cross-domain sequences (OSI Model, Citric Acid Cycle, Git Rebase Workflow, Tort Negligence Elements, and Electromagnetic Spectrum) demonstrating overlapping sequential recall."
+      }
+    ],
+    "types": [
+      {
+        "id": "cloze-overlapper",
+        "name": "Cloze Overlapper",
+        "description": "Learn ordered sequences, protocols, cycles, and workflows one step at a time with a sliding context window and aligned full-sequence reveal.",
+        "titleField": "title",
+        "scheduler": "fsrs",
+        "faces": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6",
+          "s7",
+          "s8",
+          "s9",
+          "s10"
+        ],
+        "facesWhen": "const arr = Array.isArray(fields.steps) ? fields.steps : [];\nconst n = Math.min(10, arr.filter((s) => s && typeof s.text === \"string\" && s.text.trim()).length);\nreturn n > 0 ? Array.from({ length: n }, (_, i) => \"s\" + (i + 1)) : [\"s1\"];\n",
+        "fields": [
+          {
+            "name": "title",
+            "kind": "text",
+            "label": "Title",
+            "required": true,
+            "description": "Sequence title shown in the card header and Browse list."
+          },
+          {
+            "name": "category",
+            "kind": "text",
+            "label": "Category",
+            "default": "",
+            "description": "Optional short domain kicker above the title (e.g. NETWORKING, BIOCHEMISTRY)."
+          },
+          {
+            "name": "steps",
+            "kind": "json",
+            "label": "Steps",
+            "required": true,
+            "private": true,
+            "description": "Ordered array of 2 to 10 objects: [{ text, aliases?, note? }]. Each valid step generates one sequential card."
+          },
+          {
+            "name": "contextBefore",
+            "kind": "number",
+            "label": "Context before",
+            "default": 2,
+            "description": "How many preceding steps to reveal as cues (integer 0 to 5)."
+          },
+          {
+            "name": "contextAfter",
+            "kind": "number",
+            "label": "Context after",
+            "default": 0,
+            "description": "How many following steps to reveal as cues (integer 0 to 5)."
+          },
+          {
+            "name": "numbered",
+            "kind": "boolean",
+            "label": "Numbered steps",
+            "default": true,
+            "description": "Show ordinal numbers inside rail nodes (true) or unnumbered dots for continuous scales (false)."
+          },
+          {
+            "name": "explanation",
+            "kind": "markdown",
+            "label": "Explanation",
+            "private": true,
+            "default": "",
+            "description": "Overall mechanism or memory hook shown below the revealed sequence after grading."
+          }
+        ],
+        "grader": {
+          "kind": "script",
+          "code": "function normalize(s) {\n  return String(s ?? \"\")\n    .normalize(\"NFKD\")\n    .replace(/[\\u0300-\\u036f]/g, \"\")\n    .toLowerCase()\n    .replace(/α/g, \"alpha\")\n    .replace(/β/g, \"beta\")\n    .replace(/γ/g, \"gamma\")\n    .replace(/δ/g, \"delta\")\n    // Preserve decimal points between digits without regex lookbehind (QuickJS-safe); run twice for chained decimals like 1.2.3.\n    .replace(/(\\d)\\.(\\d)/g, \"$1\\u0000$2\")\n    .replace(/(\\d)\\.(\\d)/g, \"$1\\u0000$2\")\n    .replace(/[-–—_/]+/g, \" \")\n    .replace(/[.,:;'\"!?()[\\]{}]+/g, \"\")\n    .replace(/\\u0000/g, \".\")\n    .replace(/\\s+/g, \" \")\n    .trim();\n}\n\nfunction tolerance(len) {\n  if (len < 5) return 0;\n  if (len <= 8) return 1;\n  return 2;\n}\n\n// Optimal string alignment (Damerau-Levenshtein with adjacent transpositions).\nfunction osaDistance(a, b) {\n  if (a === b) return 0;\n  const m = a.length;\n  const n = b.length;\n  if (!m) return n;\n  if (!n) return m;\n  const d = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));\n  for (let i = 0; i <= m; i++) d[i][0] = i;\n  for (let j = 0; j <= n; j++) d[0][j] = j;\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      const cost = a[i - 1] === b[j - 1] ? 0 : 1;\n      let v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);\n      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {\n        v = Math.min(v, d[i - 2][j - 2] + 1);\n      }\n      d[i][j] = v;\n    }\n  }\n  return d[m][n];\n}\n\nfunction bestMatch(given, candidates, skipNormSet = null) {\n  let out = { d: Infinity, label: \"\" };\n  for (const label of candidates) {\n    const t = normalize(label);\n    if (!t || (skipNormSet && skipNormSet.has(t))) continue;\n    const tol = tolerance(t.length);\n    if (Math.abs(given.length - t.length) > tol) continue;\n    const d = given === t ? 0 : osaDistance(given, t);\n    if (d <= tol && d < out.d) out = { d, label };\n  }\n  return out;\n}\n\nconst numbered = view?.numbered !== false;\nconst posLabel = (n) => (numbered ? `Step ${n}` : `Position ${n}`);\n\nconst target = key?.target ?? { pos: 1, text: \"\", aliases: [], note: \"\" };\nconst targetText = String(target.text ?? \"\").trim();\nconst steps = Array.isArray(key?.steps) ? key.steps : [];\nconst stepIndex = Number.isInteger(view?.stepIndex) ? view.stepIndex : Math.max(0, (Number(target.pos) || 1) - 1);\nconst stepPos = stepIndex + 1;\n\nconst isObj = answer !== null && typeof answer === \"object\";\nconst rawText = typeof answer === \"string\" ? answer : isObj ? String(answer.text ?? \"\") : \"\";\nconst requestHint = Boolean(isObj && answer.requestHint === true);\nconst hintUsed = Boolean(isObj && answer.hintUsed === true);\nconst typoRetried = Boolean(isObj && answer.typoRetried === true);\n\n// Guard empty/unconfigured step so feedback never emits \"****\".\nif (!targetText) {\n  if (requestHint) {\n    return { retry: \"No answer is configured for this step.\" };\n  }\n  return {\n    score: 0,\n    feedback: \"No answer is configured for this step.\",\n    details: { status: \"empty-target\" },\n  };\n}\n\n// 1. First-letter hint request (NFC-normalized, first alphanumeric when available, never leaks full answer).\nif (requestHint) {\n  const trimmed = targetText.normalize(\"NFC\");\n  const chars = Array.from(trimmed);\n  if (chars.length <= 1) {\n    return { retry: \"Single-character step — recall from surrounding context.\" };\n  }\n  const firstAlnum = trimmed.match(/[\\p{L}\\p{N}]/u);\n  const first = (firstAlnum ? firstAlnum[0] : chars[0]).toUpperCase();\n  const wordCount = trimmed.split(/\\s+/).filter(Boolean).length;\n  if (wordCount <= 1) {\n    return { retry: `First letter: \\u201C${first}\\u201D` };\n  }\n  return { retry: `Starts with \\u201C${first}\\u201D (${wordCount} words)` };\n}\n\n// 2. Empty submission reveals the answer cleanly.\nconst given = normalize(rawText);\nif (!given) {\n  return {\n    score: 0,\n    feedback: `${posLabel(stepPos)} is **${targetText}**.`,\n    details: { status: \"blank\" },\n  };\n}\n\n// 3. Exact normalized match on target text or aliases.\nconst targetCandidates = [targetText, ...(Array.isArray(target.aliases) ? target.aliases : [])].filter(Boolean);\nconst targetNormSet = new Set(targetCandidates.map(normalize).filter(Boolean));\nif (targetNormSet.has(given)) {\n  if (hintUsed) {\n    return {\n      score: 0.6,\n      feedback: \"Answered with first-letter hint.\",\n      details: { status: \"hinted\" },\n    };\n  }\n  return { score: 1, details: { status: \"exact\" } };\n}\n\n// 4. Wrong-position detection (checked before target typo retry; skips duplicate-step candidates matching target).\nconst own = bestMatch(given, targetCandidates);\nlet other = { d: Infinity, pos: 0, label: \"\" };\nfor (let j = 0; j < steps.length; j++) {\n  if (j === stepIndex) continue;\n  const s = steps[j];\n  if (!s) continue;\n  const cands = [s.text, ...(Array.isArray(s.aliases) ? s.aliases : [])].filter(Boolean);\n  const m = bestMatch(given, cands, targetNormSet);\n  if (m.d < other.d) {\n    other = { d: m.d, pos: s.pos ?? j + 1, label: s.text };\n  }\n}\n\n// Strict `other.d < own.d` lets equidistant typos (e.g. \"Miosis\" between \"Mitosis\" & \"Meiosis\") get a spelling retry.\nif (Number.isFinite(other.d) && (other.d === 0 || other.d < own.d)) {\n  return {\n    score: 0,\n    feedback: `That\\u2019s ${posLabel(other.pos)} in this sequence \\u2014 ${posLabel(stepPos)} is **${targetText}**.`,\n    details: { status: \"wrong-position\", confusedStep: other.pos },\n  };\n}\n\n// 5. Close misspelling of target (first slip asks for retry; second accepts with partial deduction).\nif (Number.isFinite(own.d)) {\n  if (!typoRetried) {\n    return { retry: \"Close \\u2014 check your spelling and try again.\" };\n  }\n  return {\n    score: hintUsed ? 0.5 : 0.85,\n    feedback: `Accepted with minor spelling difference${hintUsed ? \" (and first-letter hint)\" : \"\"} \\u2014 canonical spelling: **${targetText}**.`,\n    details: { status: \"typo-accepted\" },\n  };\n}\n\n// 6. Miss.\nreturn {\n  score: 0,\n  feedback: `${posLabel(stepPos)} is **${targetText}**.`,\n  details: { status: \"wrong\" },\n};\n"
+        },
+        "instructions": "Recall the highlighted step in the ordered sequence from the visible context window. Exact matches and configured aliases score full credit; first-letter hints cap credit at 0.6; a close spelling slip triggers one non-leaking retry; naming a step from a different position in the sequence is flagged as wrong-position.",
+        "prepare": "const rawSteps = Array.isArray(fields.steps) ? fields.steps : [];\nconst steps = rawSteps\n  .filter((s) => s && typeof s.text === \"string\" && s.text.trim().length > 0)\n  .slice(0, 10)\n  .map((s, idx) => ({\n    pos: idx + 1,\n    text: s.text.trim(),\n    aliases: Array.isArray(s.aliases)\n      ? [...new Set(s.aliases.filter((a) => typeof a === \"string\" && a.trim().length > 0).map((a) => a.trim()))]\n      : [],\n    note: typeof s.note === \"string\" ? s.note.trim() : \"\",\n  }));\n\nconst match = /^s(\\d+)$/.exec(String(face ?? \"s1\"));\nconst parsed = match ? Number(match[1]) - 1 : 0;\nconst stepIndex = steps.length > 0 ? Math.max(0, Math.min(steps.length - 1, parsed)) : 0;\n\nconst clampInt = (v, fallback, lo, hi) => {\n  if (v === undefined || v === null || v === \"\") return fallback;\n  const n = Number(v);\n  if (!Number.isFinite(n)) return fallback;\n  return Math.max(lo, Math.min(hi, Math.round(n)));\n};\n\nconst contextBefore = clampInt(fields.contextBefore, 2, 0, 5);\nconst contextAfter = clampInt(fields.contextAfter, 0, 0, 5);\nconst numbered = fields.numbered !== false;\nconst title = typeof fields.title === \"string\" ? fields.title.trim() : \"\";\nconst category = typeof fields.category === \"string\" ? fields.category.trim() : \"\";\nconst faceName = `s${stepIndex + 1}`;\n\n// Deterministic non-leaky digest built strictly from public metadata.\nfunction fnv1aHex(str) {\n  let h = 0x811c9dc5;\n  for (let i = 0; i < str.length; i++) {\n    h ^= str.charCodeAt(i);\n    h = Math.imul(h, 0x01000193) >>> 0;\n  }\n  return \"co_\" + h.toString(16).padStart(8, \"0\");\n}\n\nconst cardKey = fnv1aHex(\n  `${title}\\0${category}\\0${faceName}\\0${steps.length}\\0${contextBefore}\\0${contextAfter}\\0${numbered ? 1 : 0}`,\n);\n\n// Hard zero-leak invariant: target and hidden rows expose ONLY { pos, state }.\nconst rows = steps.map((s, idx) => {\n  if (idx === stepIndex) return { pos: s.pos, state: \"target\" };\n  const inBefore = idx >= stepIndex - contextBefore && idx < stepIndex;\n  const inAfter = idx > stepIndex && idx <= stepIndex + contextAfter;\n  if (inBefore || inAfter) return { pos: s.pos, state: \"context\", text: s.text };\n  return { pos: s.pos, state: \"hidden\" };\n});\n\nconst target = steps[stepIndex] ?? { pos: 1, text: \"\", aliases: [], note: \"\" };\nconst explanation = typeof fields.explanation === \"string\" ? fields.explanation.trim() : \"\";\n\n// Only conceal strings of length >= 2 so 1-char first-letter hints are never redacted.\nconst conceal = [\n  ...new Set(\n    [target.text, ...target.aliases]\n      .filter((s) => typeof s === \"string\" && s.trim().length >= 2)\n      .map((s) => s.trim()),\n  ),\n];\n\nreturn {\n  view: {\n    title,\n    category,\n    numbered,\n    stepIndex,\n    stepNumber: stepIndex + 1,\n    totalSteps: steps.length,\n    face: faceName,\n    cardKey,\n    contextBefore,\n    contextAfter,\n    rows,\n  },\n  key: {\n    target,\n    steps,\n    explanation,\n  },\n  ...(conceal.length > 0 ? { retry: { conceal } } : {}),\n};\n",
+        "demo": "return { text: String(key?.target?.text ?? \"\") };\n",
+        "template": {
+          "html": "<div class=\"co-card\">\n  <header class=\"co-head\">\n    <div class=\"co-head-text\">\n      {{#category}}<div class=\"co-kicker\">{{category}}</div>{{/category}}\n      <h2 class=\"co-title\">{{title}}</h2>\n    </div>\n    <div class=\"co-progress\" data-morph=\"atom\"></div>\n  </header>\n\n  <ol class=\"co-rail\" data-morph=\"unit\"></ol>\n\n  <div class=\"co-actions-foot only-result\" hidden></div>\n  <div class=\"co-expl e-reveal only-result\" data-morph=\"unit\" hidden></div>\n</div>\n",
+          "css": ".co-card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n/* Header */\n.co-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 12px;\n  min-width: 0;\n}\n\n.co-head-text {\n  min-width: 0;\n  flex: 1 1 auto;\n}\n\n.co-kicker {\n  font-size: 0.72rem;\n  font-weight: 600;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n  color: color-mix(in oklab, var(--foreground) 58%, transparent);\n  line-height: 1.2;\n  margin-bottom: 3px;\n}\n\n.co-title {\n  font-size: 1.1875rem;\n  font-weight: 600;\n  letter-spacing: -0.015em;\n  line-height: 1.28;\n  color: var(--foreground);\n  margin: 0;\n}\n\n.co-progress {\n  flex: none;\n  font-size: 0.78rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  color: color-mix(in oklab, var(--foreground) 62%, transparent);\n  white-space: nowrap;\n  padding-top: 2px;\n}\n\n/* Vertical Sequence Rail */\n.co-rail {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n}\n\n.co-row {\n  display: grid;\n  grid-template-columns: 28px minmax(0, 1fr);\n  column-gap: 12px;\n  align-items: stretch;\n  min-width: 0;\n}\n\n/* Split-segment spine: zero bleed behind hollow nodes */\n.co-rail-col {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  width: 28px;\n  flex: none;\n}\n\n.co-line-top,\n.co-line-bot {\n  width: 1px;\n  background: color-mix(in oklab, var(--foreground) 20%, transparent);\n}\n\n.co-line-top {\n  flex: 0 0 5px;\n}\n\n.co-line-bot {\n  flex: 1 1 6px;\n  min-height: 6px;\n}\n\n.co-row:first-child .co-line-top {\n  opacity: 0;\n}\n\n.co-row:last-child .co-line-bot {\n  opacity: 0;\n}\n\n.co-row.is-hidden .co-line-top {\n  flex: 0 0 3px;\n}\n\n.co-row.is-context .co-line-top {\n  flex: 0 0 5px;\n}\n\n.co-row.is-revealed .co-line-top {\n  flex: 0 0 4px;\n}\n\n.co-row.is-target .co-line-top {\n  flex: 0 0 8px;\n}\n\n.co-row.is-target-result .co-line-top {\n  flex: 0 0 9px;\n}\n\n.co-node {\n  width: 22px;\n  height: 22px;\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 9999px;\n  font-size: 0.72rem;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n  border: 1px solid color-mix(in oklab, var(--foreground) 26%, transparent);\n  background: var(--muted);\n  color: color-mix(in oklab, var(--foreground) 76%, transparent);\n  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;\n}\n\n.co-row.is-hidden .co-node {\n  background: transparent;\n  border-color: color-mix(in oklab, var(--foreground) 24%, transparent);\n  color: color-mix(in oklab, var(--foreground) 54%, transparent);\n}\n\n.co-row.is-target .co-node {\n  background: var(--primary);\n  border-color: var(--primary);\n  color: var(--primary-foreground);\n}\n\n.co-row.is-confused .co-node {\n  border-color: color-mix(in oklab, var(--warning) 55%, var(--border));\n  color: var(--foreground);\n}\n\n.co-row.is-target-result.is-tone-correct .co-node {\n  border-color: var(--success);\n  background: color-mix(in oklab, var(--success) 16%, transparent);\n  color: var(--success);\n}\n\n.co-row.is-target-result.is-tone-partial .co-node {\n  border-color: var(--warning);\n  background: color-mix(in oklab, var(--warning) 16%, transparent);\n  color: var(--warning);\n}\n\n.co-row.is-target-result.is-tone-wrong .co-node {\n  border-color: var(--danger);\n  background: color-mix(in oklab, var(--danger) 16%, transparent);\n  color: var(--danger);\n}\n\n.co-row.is-target-result.is-tone-preview .co-node {\n  border-color: var(--foreground);\n  background: var(--muted);\n  color: var(--foreground);\n}\n\n/* Unnumbered dot mode: tighter 14px node height + 4px top-line compensation keeps continuous spine & 0.0px center alignment */\n.co-rail.is-unnumbered .co-node {\n  width: 22px;\n  height: 14px;\n  border-color: transparent;\n  background: transparent;\n}\n\n.co-rail.is-unnumbered .co-row.is-hidden .co-line-top {\n  flex: 0 0 7px;\n}\n\n.co-rail.is-unnumbered .co-row.is-context .co-line-top {\n  flex: 0 0 9px;\n}\n\n.co-rail.is-unnumbered .co-row.is-revealed .co-line-top {\n  flex: 0 0 8px;\n}\n\n.co-rail.is-unnumbered .co-row.is-target .co-line-top {\n  flex: 0 0 12px;\n}\n\n.co-rail.is-unnumbered .co-row.is-target-result .co-line-top {\n  flex: 0 0 13px;\n}\n\n.co-dot {\n  width: 8px;\n  height: 8px;\n  border-radius: 9999px;\n  display: block;\n  background: color-mix(in oklab, var(--foreground) 58%, transparent);\n}\n\n.co-row.is-hidden .co-dot {\n  background: transparent;\n  border: 1.5px solid color-mix(in oklab, var(--foreground) 38%, transparent);\n}\n\n.co-row.is-target .co-dot {\n  width: 11px;\n  height: 11px;\n  background: var(--primary);\n  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 22%, transparent);\n}\n\n.co-row.is-target-result.is-tone-correct .co-dot {\n  width: 10px;\n  height: 10px;\n  background: var(--success);\n}\n\n.co-row.is-target-result.is-tone-partial .co-dot {\n  width: 10px;\n  height: 10px;\n  background: var(--warning);\n}\n\n.co-row.is-target-result.is-tone-wrong .co-dot {\n  width: 10px;\n  height: 10px;\n  background: var(--danger);\n}\n\n.co-row.is-target-result.is-tone-preview .co-dot {\n  width: 10px;\n  height: 10px;\n  background: var(--foreground);\n}\n\n/* Row Bodies */\n.co-body {\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n}\n\n.co-row.is-context .co-body {\n  padding: 5px 0 7px;\n}\n\n.co-row.is-revealed .co-body {\n  padding: 4px 0 5px;\n}\n\n.co-row.is-hidden .co-body {\n  padding: 3px 0 4px;\n  justify-content: center;\n}\n\n.co-row.is-target .co-body {\n  padding: 0 0 6px;\n}\n\n.co-row.is-target-result .co-body {\n  padding: 2px 0 5px;\n}\n\n.co-text-line {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  column-gap: 8px;\n  row-gap: 2px;\n  min-width: 0;\n}\n\n.co-text {\n  font-size: 0.95rem;\n  line-height: 1.4;\n  color: var(--foreground);\n  overflow-wrap: break-word;\n}\n\n.co-confused-pill {\n  display: inline-flex;\n  align-items: center;\n  font-size: 0.72rem;\n  font-weight: 500;\n  line-height: 1.25;\n  padding: 1px 7px;\n  border-radius: 6px;\n  border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);\n  background: color-mix(in oklab, var(--muted) 70%, transparent);\n  color: color-mix(in oklab, var(--foreground) 72%, transparent);\n  white-space: nowrap;\n}\n\n.co-hidden-mask {\n  display: inline-flex;\n  align-items: center;\n  height: 22px;\n  user-select: none;\n}\n\n.co-mask-bar {\n  display: inline-block;\n  width: 52px;\n  height: 5px;\n  border-radius: 999px;\n  background: color-mix(in oklab, var(--foreground) 22%, transparent);\n  vertical-align: middle;\n}\n\n/* Target Input + First Letter Hint Control */\n.co-slot {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n\n.co-input {\n  flex: 1 1 0;\n  min-width: 0;\n  width: auto;\n  height: 38px;\n  padding: 0 11px;\n  border-radius: 8px;\n  border-color: color-mix(in oklab, var(--foreground) 22%, transparent);\n  font-size: 0.95rem;\n  line-height: 1.2;\n}\n\n.co-dock-slot {\n  display: none;\n  align-items: center;\n  justify-content: center;\n  flex: 0 1 auto;\n  min-width: 64px;\n  max-width: 100%;\n  height: 30px;\n  padding: 0 10px;\n  border: 1px solid color-mix(in oklab, var(--primary) 46%, var(--border));\n  border-radius: 6px;\n  background: color-mix(in oklab, var(--primary) 11%, transparent);\n  font-size: 0.9375rem;\n  line-height: 1.3;\n  color: var(--foreground);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.co-dock-slot.is-empty {\n  font-family: var(--font-mono);\n  font-size: 0.85rem;\n  font-weight: 500;\n  letter-spacing: 0.08em;\n  color: color-mix(in oklab, var(--primary) 88%, var(--foreground));\n}\n\nhtml[data-etude-dock] .co-slot {\n  justify-content: space-between;\n}\n\nhtml[data-etude-dock] .co-dock-slot {\n  display: inline-flex;\n}\n\n.co-hint-btn {\n  flex: none;\n  height: 38px;\n  padding: 0 11px;\n  border-radius: 8px;\n  border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent);\n  background: transparent;\n  color: color-mix(in oklab, var(--foreground) 74%, transparent);\n  font: 500 0.8125rem/1 var(--font-sans);\n  white-space: nowrap;\n  cursor: pointer;\n  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, opacity 140ms ease;\n}\n\n.co-hint-btn:hover:not(:disabled) {\n  background: var(--accent);\n  color: var(--foreground);\n  border-color: color-mix(in oklab, var(--foreground) 32%, transparent);\n}\n\n.co-hint-btn:focus-visible {\n  outline: none;\n  border-color: var(--ring);\n  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);\n}\n\n.co-hint-btn:disabled,\n.co-hint-btn.is-used {\n  opacity: 0.55;\n  cursor: default;\n}\n\n/* Result Target Surface */\n.co-target-box {\n  padding: 7px 10px;\n  border-radius: 8px;\n  border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);\n  background: color-mix(in oklab, var(--muted) 55%, transparent);\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.co-row.is-tone-correct .co-target-box {\n  border-color: color-mix(in oklab, var(--success) 52%, transparent);\n  background: color-mix(in oklab, var(--success) 8%, transparent);\n}\n\n.co-row.is-tone-partial .co-target-box {\n  border-color: color-mix(in oklab, var(--warning) 52%, transparent);\n  background: color-mix(in oklab, var(--warning) 8%, transparent);\n}\n\n.co-row.is-tone-wrong .co-target-box {\n  border-color: color-mix(in oklab, var(--danger) 52%, transparent);\n  background: color-mix(in oklab, var(--danger) 8%, transparent);\n}\n\n.co-row.is-tone-preview .co-target-box {\n  border-color: color-mix(in oklab, var(--foreground) 18%, transparent);\n  background: color-mix(in oklab, var(--muted) 55%, transparent);\n}\n\n.co-target-main {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  column-gap: 10px;\n  row-gap: 2px;\n  min-width: 0;\n}\n\n.co-target-answer {\n  font-size: 0.95rem;\n  font-weight: 600;\n  line-height: 1.4;\n  color: var(--foreground);\n}\n\n.co-attempt {\n  font-size: 0.82rem;\n  line-height: 1.35;\n  color: color-mix(in oklab, var(--foreground) 64%, transparent);\n}\n\n.co-attempt-val {\n  text-decoration: line-through;\n  text-decoration-color: color-mix(in oklab, var(--foreground) 55%, transparent);\n}\n\n.co-feedback {\n  font-size: 0.8125rem;\n  font-weight: 500;\n  line-height: 1.35;\n  color: color-mix(in oklab, var(--foreground) 72%, transparent);\n}\n\n/* Per-step notes */\n.co-step-note {\n  font-size: 0.84rem;\n  line-height: 1.42;\n  color: color-mix(in oklab, var(--foreground) 76%, transparent);\n  margin-top: 1px;\n  overflow-wrap: break-word;\n}\n\n.co-step-note[hidden] {\n  display: none;\n}\n\n.co-step-note code {\n  font: 0.88em var(--font-mono);\n  background: var(--muted);\n  padding: 0.08em 0.32em;\n  border-radius: 4px;\n}\n\n.co-step-note .katex {\n  font-size: 0.98em;\n}\n\n/* Notes toggle row */\n.co-actions-foot {\n  display: flex;\n  align-items: center;\n  padding-left: 40px;\n  margin-top: -4px;\n}\n\n.co-actions-foot[hidden] {\n  display: none;\n}\n\n.co-notes-toggle {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 32px;\n  padding: 0 10px;\n  border-radius: 8px;\n  border: 1px solid color-mix(in oklab, var(--foreground) 24%, transparent);\n  background: transparent;\n  color: color-mix(in oklab, var(--foreground) 80%, transparent);\n  font: 500 0.8125rem/1 var(--font-sans);\n  cursor: pointer;\n  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;\n}\n\n.co-notes-toggle:hover {\n  background: var(--accent);\n  color: var(--foreground);\n  border-color: color-mix(in oklab, var(--foreground) 26%, transparent);\n}\n\n.co-notes-toggle:focus-visible {\n  outline: none;\n  color: var(--foreground);\n  border-color: var(--ring);\n  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);\n}\n\n/* Overall explanation */\n.co-expl {\n  gap: 0.25rem;\n  padding-top: 0.75rem;\n}\n\n.co-expl[hidden] {\n  display: none;\n}\n\n.co-expl-body {\n  font-size: 0.91rem;\n  line-height: 1.5;\n  color: var(--foreground);\n}\n\n/* Mobile & coarse touch targets */\n@media (max-width: 480px), (pointer: coarse) {\n  .co-row.is-target .co-line-top {\n    flex: 0 0 11px;\n  }\n\n  .co-rail.is-unnumbered .co-row.is-target .co-line-top {\n    flex: 0 0 15px;\n  }\n\n  .co-input {\n    height: 44px;\n    font-size: 16px;\n    border-radius: 10px;\n  }\n\n  .co-hint-btn {\n    height: 44px;\n    padding: 0 12px;\n    border-radius: 10px;\n  }\n\n  .co-target-box {\n    border-radius: 10px;\n  }\n\n  .co-notes-toggle {\n    height: 40px;\n    padding: 0 12px;\n    border-radius: 10px;\n  }\n}\n\n@media (max-width: 480px) {\n  .co-card {\n    gap: 10px;\n  }\n\n  .co-row.is-target .co-body {\n    padding: 2px 0 3px;\n  }\n\n  .co-hint-btn {\n    height: 40px;\n  }\n\n  .co-row.is-revealed .co-body {\n    padding: 3px 0 4px;\n  }\n\n  .co-row.is-revealed .co-line-top {\n    flex: 0 0 3px;\n  }\n\n  .co-rail.is-unnumbered .co-row.is-revealed .co-line-top {\n    flex: 0 0 7px;\n  }\n\n  .co-target-box {\n    padding: 7px 10px;\n  }\n\n  .co-expl {\n    padding-top: 0.65rem;\n  }\n\n  .co-expl-body {\n    font-size: 0.88rem;\n    line-height: 1.45;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .co-card * {\n    transition-duration: 0ms !important;\n    animation-duration: 0ms !important;\n  }\n}\n",
+          "js": "const view = etude.view || {};\nconst rail = etude.$(\".co-rail\");\nconst titleEl = etude.$(\".co-title\");\nconst progressEl = etude.$(\".co-progress\");\nconst footEl = etude.$(\".co-actions-foot\");\nconst explEl = etude.$(\".co-expl\");\n\nconst numbered = view.numbered !== false;\nconst cardKey = typeof view.cardKey === \"string\" ? view.cardKey : \"\";\nconst stepNumber = Number(view.stepNumber) || 1;\nconst totalSteps = Number(view.totalSteps) || (Array.isArray(view.rows) ? view.rows.length : 1);\nconst stepIndex = Number.isInteger(view.stepIndex) ? view.stepIndex : Math.max(0, stepNumber - 1);\n\nconst isFrontPreview = etude.mode === \"preview\" || document.body.dataset.preview === \"1\";\nconst posLabel = (n) => (numbered ? `Step ${n}` : `Position ${n}`);\n\n// Visually deduplicate redundant \"<Category>: \" prefix in the card header while preserving full title in Browse.\nif (titleEl && typeof view.category === \"string\" && view.category.trim() && typeof view.title === \"string\") {\n  const cat = view.category.trim();\n  const rawTitle = view.title.trim();\n  const escaped = cat.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\n  const deduped = rawTitle.replace(new RegExp(`^${escaped}\\\\s*[:\\\\-–—]\\\\s*`, \"i\"), \"\").trim();\n  if (deduped && deduped !== rawTitle) titleEl.textContent = deduped;\n}\n\nif (progressEl) {\n  progressEl.textContent = numbered ? `Step ${stepNumber} of ${totalSteps}` : `${stepNumber} of ${totalSteps}`;\n}\nif (rail) {\n  rail.classList.toggle(\"is-unnumbered\", !numbered);\n}\n\n// Sanitize rendered markdown/KaTeX HTML in an inert <template> before insertion into the live DOM.\nconst DANGEROUS_TAGS = \"script, iframe, object, embed, style, link, meta, base, form\";\nconst URL_ATTRS = new Set([\"href\", \"src\", \"xlink:href\", \"action\", \"formaction\"]);\nfunction renderSafeMd(container, html) {\n  const tpl = document.createElement(\"template\");\n  tpl.innerHTML = String(html ?? \"\");\n  for (const bad of tpl.content.querySelectorAll(DANGEROUS_TAGS)) bad.remove();\n  for (const el of tpl.content.querySelectorAll(\"*\")) {\n    for (const attr of Array.from(el.attributes)) {\n      const name = attr.name.toLowerCase();\n      if (name.startsWith(\"on\") || name === \"srcdoc\") {\n        el.removeAttribute(attr.name);\n        continue;\n      }\n      if (URL_ATTRS.has(name)) {\n        const val = attr.value.replace(/[\\u0000-\\u0020]+/g, \"\").toLowerCase();\n        if (val.startsWith(\"javascript:\") || val.startsWith(\"vbscript:\") || val.startsWith(\"data:\")) {\n          el.removeAttribute(attr.name);\n        }\n      }\n    }\n  }\n  container.replaceChildren(tpl.content);\n}\n\n// Single-key consume-on-mount retryState pref (capped draft + 15s TTL prevents stale state or quota errors).\nconst RETRY_TTL_MS = 15000;\nconst DRAFT_CAP = 200;\nconst prefs = etude.prefs || {};\nlet hintUsed = false;\nlet typoRetried = false;\nlet savedDraft = \"\";\n\nif (!isFrontPreview && etude.mode === \"answer\") {\n  const st = prefs.retryState;\n  const now = Date.now();\n  const valid =\n    Boolean(cardKey) &&\n    st &&\n    typeof st === \"object\" &&\n    st.k === cardKey &&\n    typeof st.at === \"number\" &&\n    now - st.at < RETRY_TTL_MS &&\n    now - st.at >= -5000;\n  if (valid) {\n    hintUsed = Boolean(st.h);\n    typoRetried = Boolean(st.t);\n    savedDraft = typeof st.d === \"string\" ? st.d.slice(0, DRAFT_CAP) : \"\";\n  }\n  if (prefs.retryState != null) {\n    etude.setPref(\"retryState\", null);\n  }\n}\n\nfunction saveRetryState(h, t, draft) {\n  if (!cardKey || isFrontPreview || etude.mode !== \"answer\") return;\n  etude.setPref(\"retryState\", {\n    k: cardKey,\n    h: Boolean(h),\n    t: Boolean(t),\n    d: String(draft ?? \"\").slice(0, DRAFT_CAP),\n    at: Date.now(),\n  });\n}\n\nfunction clearRetryState() {\n  if (document.body.dataset.preview === \"1\" || etude.mode === \"preview\") return;\n  if (etude.prefs?.retryState != null) etude.setPref(\"retryState\", null);\n}\n\nfunction createSpine(pos) {\n  const col = document.createElement(\"div\");\n  col.className = \"co-rail-col\";\n  const top = document.createElement(\"span\");\n  top.className = \"co-line-top\";\n  top.setAttribute(\"aria-hidden\", \"true\");\n  const node = document.createElement(\"span\");\n  node.className = \"co-node\";\n  node.setAttribute(\"aria-hidden\", \"true\");\n  if (numbered) {\n    node.textContent = String(pos);\n  } else {\n    const dot = document.createElement(\"span\");\n    dot.className = \"co-dot\";\n    node.append(dot);\n  }\n  const bot = document.createElement(\"span\");\n  bot.className = \"co-line-bot\";\n  bot.setAttribute(\"aria-hidden\", \"true\");\n  col.append(top, node, bot);\n  return col;\n}\n\nfunction initialAnswerText() {\n  if (typeof etude.answer === \"string\") return etude.answer;\n  if (etude.answer && typeof etude.answer === \"object\" && typeof etude.answer.text === \"string\") return etude.answer.text;\n  return savedDraft;\n}\n\nfunction placeholderText(pos) {\n  if (!numbered) {\n    return pos === 1 ? \"First in sequence...\" : \"Next in sequence...\";\n  }\n  if (pos === 1) {\n    return Number(view.contextAfter) > 0 ? \"Step 1 (first in sequence)...\" : \"First step in sequence...\";\n  }\n  return `Step ${pos}...`;\n}\n\nlet input = null;\nlet hintBtn = null;\nlet dockSlot = null;\n\nfunction syncDockSlot() {\n  if (!dockSlot || !input) return;\n  const val = input.value;\n  if (val.trim()) {\n    dockSlot.textContent = val;\n    dockSlot.classList.remove(\"is-empty\");\n  } else {\n    dockSlot.textContent = \"[ \\u2026 ]\";\n    dockSlot.classList.add(\"is-empty\");\n  }\n}\n\nfunction triggerHint() {\n  if (etude.mode !== \"answer\" || isFrontPreview || hintUsed || !input) return;\n  hintUsed = true;\n  if (hintBtn) {\n    hintBtn.disabled = true;\n    hintBtn.textContent = \"Hint shown\";\n    hintBtn.classList.add(\"is-used\");\n  }\n  const text = input.value;\n  saveRetryState(true, typoRetried, text);\n  etude.submit({ text, requestHint: true, hintUsed: true, typoRetried });\n}\n\nfunction renderAnswerRail() {\n  if (!rail) return;\n  const frag = document.createDocumentFragment();\n  const rows = Array.isArray(view.rows) ? view.rows : [];\n  for (const row of rows) {\n    const pos = Number(row.pos) || 1;\n    const state = row.state === \"context\" || row.state === \"target\" ? row.state : \"hidden\";\n    const li = document.createElement(\"li\");\n    li.className = `co-row is-${state}`;\n    li.dataset.pos = String(pos);\n    li.append(createSpine(pos));\n\n    const body = document.createElement(\"div\");\n    body.className = \"co-body\";\n\n    if (state === \"context\") {\n      const textEl = document.createElement(\"div\");\n      textEl.className = \"co-text\";\n      textEl.textContent = String(row.text ?? \"\");\n      body.append(textEl);\n    } else if (state === \"hidden\") {\n      const mask = document.createElement(\"span\");\n      mask.className = \"co-hidden-mask\";\n      mask.setAttribute(\"aria-label\", \"Hidden step\");\n      const bar = document.createElement(\"span\");\n      bar.className = \"co-mask-bar\";\n      bar.setAttribute(\"aria-hidden\", \"true\");\n      mask.append(bar);\n      body.append(mask);\n    } else {\n      const slot = document.createElement(\"div\");\n      slot.className = \"co-slot\";\n\n      input = document.createElement(\"input\");\n      input.type = \"text\";\n      input.className = \"e-input co-input\";\n      input.autocomplete = \"off\";\n      input.autocapitalize = \"off\";\n      input.spellcheck = false;\n      input.placeholder = placeholderText(pos);\n      input.setAttribute(\"aria-label\", numbered ? `Step ${pos}` : `Recall step ${pos}`);\n      const initVal = initialAnswerText();\n      if (initVal) input.value = initVal;\n\n      if (isFrontPreview) {\n        input.disabled = true;\n        input.tabIndex = -1;\n      } else {\n        input.setAttribute(\"data-autofocus\", \"\");\n        input.addEventListener(\"input\", syncDockSlot);\n        input.addEventListener(\"keydown\", (e) => {\n          if (e.key === \"Enter\" && !e.isComposing && e.keyCode !== 229) {\n            e.preventDefault();\n            etude.submit();\n          }\n        });\n        if (typoRetried && savedDraft) {\n          input.addEventListener(\n            \"focus\",\n            () => {\n              try {\n                input.select();\n              } catch {}\n            },\n            { once: true },\n          );\n        }\n      }\n\n      dockSlot = document.createElement(\"div\");\n      dockSlot.className = \"co-dock-slot\";\n      dockSlot.setAttribute(\"aria-hidden\", \"true\");\n      syncDockSlot();\n\n      hintBtn = document.createElement(\"button\");\n      hintBtn.type = \"button\";\n      hintBtn.className = \"co-hint-btn\";\n      hintBtn.setAttribute(\"aria-keyshortcuts\", \"Alt+H\");\n      if (hintUsed) {\n        hintBtn.disabled = true;\n        hintBtn.textContent = \"Hint shown\";\n        hintBtn.classList.add(\"is-used\");\n      } else {\n        hintBtn.textContent = \"First letter\";\n      }\n      if (isFrontPreview) {\n        hintBtn.disabled = true;\n        hintBtn.tabIndex = -1;\n      } else {\n        hintBtn.addEventListener(\"click\", triggerHint);\n      }\n\n      slot.append(input, dockSlot, hintBtn);\n      body.append(slot);\n    }\n\n    li.append(body);\n    frag.append(li);\n  }\n  rail.replaceChildren(frag);\n}\n\nrenderAnswerRail();\n\nwindow.addEventListener(\"keydown\", (e) => {\n  if (etude.mode !== \"answer\" || isFrontPreview) return;\n  if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === \"h\") {\n    e.preventDefault();\n    triggerHint();\n  }\n});\n\n// Keep Check enabled even when empty so a stuck learner can reveal cleanly (score 0).\netude.getAnswer(() => {\n  const text = input ? input.value : \"\";\n  if (etude.mode === \"answer\" && !isFrontPreview && cardKey && text.trim().length > 0) {\n    saveRetryState(hintUsed, true, text);\n  }\n  return { text, hintUsed, typoRetried };\n});\n\nfunction feedbackCaption(status, confusedStep) {\n  if (status === \"hinted\") return \"Answered with first-letter hint\";\n  if (status === \"typo-accepted\") return \"Accepted with minor spelling difference\";\n  if (status === \"wrong-position\" && confusedStep > 0) return `That\\u2019s ${posLabel(confusedStep)} in this sequence`;\n  if (status === \"blank\") return \"Revealed\";\n  return \"\";\n}\n\netude.onResult(({ grade, key, answer, preview }) => {\n  const isPreview = Boolean(preview || document.body.dataset.preview === \"1\" || etude.mode === \"preview\");\n  if (!isPreview) clearRetryState();\n\n  const steps = Array.isArray(key?.steps) && key.steps.length\n    ? key.steps\n    : Array.isArray(view.rows)\n      ? view.rows.map((r) => ({ pos: r.pos, text: r.text ?? key?.target?.text ?? \"\", note: \"\" }))\n      : [];\n\n  const given = (\n    typeof answer === \"string\"\n      ? answer\n      : answer && typeof answer === \"object\" && typeof answer.text === \"string\"\n        ? answer.text\n        : input\n          ? input.value\n          : \"\"\n  ).trim();\n\n  const status = String(grade?.details?.status ?? \"\");\n  const confusedStep = Number(grade?.details?.confusedStep) || 0;\n  let tone = \"preview\";\n  if (!isPreview) {\n    const score = typeof grade?.score === \"number\" ? grade.score : 0;\n    tone = score >= 0.8 ? \"correct\" : score >= 0.5 ? \"partial\" : \"wrong\";\n  }\n\n  const extraNoteEls = [];\n  if (rail) {\n    const frag = document.createDocumentFragment();\n    steps.forEach((step, idx) => {\n      const pos = Number(step.pos) || idx + 1;\n      const isTarget = idx === stepIndex;\n      const isConfused = !isPreview && status === \"wrong-position\" && pos === confusedStep;\n      const li = document.createElement(\"li\");\n      li.className = isTarget\n        ? `co-row is-target-result is-tone-${tone}`\n        : `co-row is-revealed${isConfused ? \" is-confused\" : \"\"}`;\n      li.dataset.pos = String(pos);\n      li.append(createSpine(pos));\n\n      const body = document.createElement(\"div\");\n      body.className = \"co-body\";\n\n      if (isTarget) {\n        const box = document.createElement(\"div\");\n        box.className = \"co-target-box\";\n\n        const mainLine = document.createElement(\"div\");\n        mainLine.className = \"co-target-main\";\n        const canonical = String(step.text ?? \"\");\n        const ansSpan = document.createElement(\"span\");\n        ansSpan.className = \"co-target-answer\";\n        ansSpan.textContent = canonical;\n        mainLine.append(ansSpan);\n\n        const showAttempt =\n          !isPreview &&\n          Boolean(given) &&\n          (tone === \"wrong\" || (status === \"typo-accepted\" && given.toLowerCase() !== canonical.trim().toLowerCase()));\n        if (showAttempt) {\n          const attempt = document.createElement(\"span\");\n          attempt.className = \"co-attempt\";\n          const lbl = document.createElement(\"span\");\n          lbl.textContent = \"You typed: \";\n          const val = document.createElement(\"span\");\n          val.className = \"co-attempt-val\";\n          val.textContent = given;\n          attempt.append(lbl, val);\n          mainLine.append(attempt);\n        }\n        box.append(mainLine);\n\n        if (!isPreview) {\n          const caption = feedbackCaption(status, confusedStep);\n          if (caption) {\n            const fb = document.createElement(\"div\");\n            fb.className = \"co-feedback\";\n            fb.textContent = caption;\n            box.append(fb);\n          }\n        }\n\n        if (typeof step.note === \"string\" && step.note.trim()) {\n          const noteEl = document.createElement(\"div\");\n          noteEl.className = \"co-step-note\";\n          renderSafeMd(noteEl, etude.mdInline(step.note));\n          box.append(noteEl);\n        }\n\n        body.append(box);\n      } else {\n        const textLine = document.createElement(\"div\");\n        textLine.className = \"co-text-line\";\n        const textEl = document.createElement(\"span\");\n        textEl.className = \"co-text\";\n        textEl.textContent = String(step.text ?? \"\");\n        textLine.append(textEl);\n\n        if (isConfused) {\n          const pill = document.createElement(\"span\");\n          pill.className = \"co-confused-pill\";\n          pill.textContent = \"You typed this\";\n          textLine.append(pill);\n        }\n        body.append(textLine);\n\n        if (typeof step.note === \"string\" && step.note.trim()) {\n          const noteEl = document.createElement(\"div\");\n          noteEl.className = \"co-step-note co-extra-note\";\n          noteEl.hidden = true;\n          renderSafeMd(noteEl, etude.mdInline(step.note));\n          extraNoteEls.push(noteEl);\n          body.append(noteEl);\n        }\n      }\n\n      li.append(body);\n      frag.append(li);\n    });\n    rail.replaceChildren(frag);\n  }\n\n  if (footEl) {\n    if (extraNoteEls.length > 0) {\n      let expanded = false;\n      const btn = document.createElement(\"button\");\n      btn.type = \"button\";\n      btn.className = \"co-notes-toggle\";\n      btn.setAttribute(\"aria-expanded\", \"false\");\n      btn.textContent = \"\\u25B8 Show all notes\";\n      btn.addEventListener(\"click\", () => {\n        expanded = !expanded;\n        btn.setAttribute(\"aria-expanded\", String(expanded));\n        btn.textContent = expanded ? \"\\u25BE Hide extra notes\" : \"\\u25B8 Show all notes\";\n        for (const el of extraNoteEls) el.hidden = !expanded;\n      });\n      footEl.replaceChildren(btn);\n      footEl.hidden = false;\n    } else {\n      footEl.replaceChildren();\n      footEl.hidden = true;\n    }\n  }\n\n  if (explEl) {\n    const explanation = typeof key?.explanation === \"string\" ? key.explanation.trim() : \"\";\n    if (explanation) {\n      const heading = document.createElement(\"div\");\n      heading.className = \"e-section-title\";\n      heading.textContent = \"Why this order\";\n      const prose = document.createElement(\"div\");\n      prose.className = \"prose co-expl-body\";\n      renderSafeMd(prose, etude.md(explanation));\n      explEl.replaceChildren(heading, prose);\n      explEl.hidden = false;\n    } else {\n      explEl.replaceChildren();\n      explEl.hidden = true;\n    }\n  }\n});\n"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "co-osi-model",
+        "type": "cloze-overlapper",
+        "deck": "Cloze Overlapper — Examples",
+        "tags": [
+          "networking",
+          "osi-model",
+          "protocols"
+        ],
+        "source": "ISO/IEC 7498-1 (OSI Basic Reference Model)",
+        "fields": {
+          "title": "OSI Model (Bottom to Top)",
+          "category": "NETWORKING",
+          "contextBefore": 2,
+          "contextAfter": 0,
+          "numbered": true,
+          "steps": [
+            {
+              "text": "Physical",
+              "aliases": [
+                "Layer 1",
+                "L1",
+                "Physical layer"
+              ],
+              "note": "Raw bits over copper, fiber, or radio carrier (Ethernet PHY, 802.11 RF)."
+            },
+            {
+              "text": "Data Link",
+              "aliases": [
+                "Layer 2",
+                "L2",
+                "Data Link layer",
+                "Datalink",
+                "Link"
+              ],
+              "note": "Hop-to-hop frames, MAC addressing, and link error detection (Ethernet, Wi-Fi)."
+            },
+            {
+              "text": "Network",
+              "aliases": [
+                "Layer 3",
+                "L3",
+                "Network layer"
+              ],
+              "note": "Logical addressing and packet routing across networks (IPv4, IPv6, ICMP)."
+            },
+            {
+              "text": "Transport",
+              "aliases": [
+                "Layer 4",
+                "L4",
+                "Transport layer"
+              ],
+              "note": "End-to-end segments, ports, congestion control, and reliability (TCP, UDP)."
+            },
+            {
+              "text": "Session",
+              "aliases": [
+                "Layer 5",
+                "L5",
+                "Session layer"
+              ],
+              "note": "Dialog control, synchronization checkpoints, and session teardown (RPC, NetBIOS)."
+            },
+            {
+              "text": "Presentation",
+              "aliases": [
+                "Layer 6",
+                "L6",
+                "Presentation layer"
+              ],
+              "note": "Encoding, serialization, compression, and encryption (TLS, JSON, ASN.1)."
+            },
+            {
+              "text": "Application",
+              "aliases": [
+                "Layer 7",
+                "L7",
+                "Application layer"
+              ],
+              "note": "User-facing network protocols (HTTP, DNS, SMTP, SSH)."
+            }
+          ],
+          "explanation": "Encapsulation wraps payload moving **down** the stack (L7 → L1: data, segment, packet, frame, bits); decapsulation strips headers moving **up** (L1 → L7). Mnemonic: *Please Do Not Throw Sausage Pizza Away*."
+        }
+      },
+      {
+        "id": "co-krebs-cycle",
+        "type": "cloze-overlapper",
+        "deck": "Cloze Overlapper — Examples",
+        "tags": [
+          "biochemistry",
+          "metabolism",
+          "krebs-cycle"
+        ],
+        "source": "Lehninger Principles of Biochemistry (Nelson & Cox)",
+        "fields": {
+          "title": "Citric Acid (Krebs) Cycle",
+          "category": "BIOCHEMISTRY",
+          "contextBefore": 2,
+          "contextAfter": 0,
+          "numbered": true,
+          "steps": [
+            {
+              "text": "Citrate",
+              "aliases": [
+                "Citric acid"
+              ],
+              "note": "$\\text{C}_6$; formed when citrate synthase condenses acetyl-CoA ($\\text{C}_2$) with oxaloacetate ($\\text{C}_4$)."
+            },
+            {
+              "text": "Isocitrate",
+              "aliases": [
+                "Isocitric acid"
+              ],
+              "note": "$\\text{C}_6$; aconitase isomerizes citrate via *cis*-aconitate to prepare for decarboxylation."
+            },
+            {
+              "text": "α-Ketoglutarate",
+              "aliases": [
+                "Alpha-ketoglutarate",
+                "alpha ketoglutarate",
+                "a-ketoglutarate",
+                "2-oxoglutarate",
+                "oxoglutarate"
+              ],
+              "note": "$\\text{C}_5$; first oxidative decarboxylation — releases $\\text{CO}_2$ and yields $\\text{NADH}$."
+            },
+            {
+              "text": "Succinyl-CoA",
+              "aliases": [
+                "Succinyl CoA",
+                "Succinyl coenzyme A"
+              ],
+              "note": "$\\text{C}_4$; second oxidative decarboxylation — releases $\\text{CO}_2$ and yields a second $\\text{NADH}$."
+            },
+            {
+              "text": "Succinate",
+              "aliases": [
+                "Succinic acid"
+              ],
+              "note": "$\\text{C}_4$; thioester cleavage drives substrate-level phosphorylation ($\\text{GTP}$ or $\\text{ATP}$)."
+            },
+            {
+              "text": "Fumarate",
+              "aliases": [
+                "Fumaric acid"
+              ],
+              "note": "$\\text{C}_4$; succinate dehydrogenase oxidizes succinate, reducing $\\text{FAD} \\to \\text{FADH}_2$ (Complex II)."
+            },
+            {
+              "text": "Malate",
+              "aliases": [
+                "L-Malate",
+                "Malic acid"
+              ],
+              "note": "$\\text{C}_4$; fumarase hydrates the double bond of fumarate using $\\text{H}_2\\text{O}$."
+            },
+            {
+              "text": "Oxaloacetate",
+              "aliases": [
+                "OAA",
+                "Oxaloacetic acid"
+              ],
+              "note": "$\\text{C}_4$; malate dehydrogenase produces the third $\\text{NADH}$, regenerating the acceptor for the next turn."
+            }
+          ],
+          "explanation": "Each turn oxidizes one acetyl-CoA ($\\text{C}_2$) to $2\\,\\text{CO}_2$, yielding $3\\,\\text{NADH}$, $1\\,\\text{FADH}_2$, and $1\\,\\text{GTP}$ or $\\text{ATP}$. Carbon count: $\\text{C}_6 \\to \\text{C}_6 \\to \\text{C}_5 \\to \\text{C}_4$ across the remaining steps."
+        }
+      },
+      {
+        "id": "co-git-rebase",
+        "type": "cloze-overlapper",
+        "deck": "Cloze Overlapper — Examples",
+        "tags": [
+          "git",
+          "software-engineering",
+          "workflow"
+        ],
+        "source": "Pro Git (Chacon & Straub)",
+        "fields": {
+          "title": "Safe Feature-Branch Rebase Workflow",
+          "category": "GIT WORKFLOW",
+          "contextBefore": 2,
+          "contextAfter": 0,
+          "numbered": true,
+          "steps": [
+            {
+              "text": "Fetch remote refs",
+              "aliases": [
+                "Fetch",
+                "Git fetch",
+                "Fetch origin",
+                "Fetch latest",
+                "Fetch upstream"
+              ],
+              "note": "Run `git fetch origin` to refresh remote-tracking branches without touching your working tree."
+            },
+            {
+              "text": "Rebase onto main",
+              "aliases": [
+                "Rebase",
+                "Git rebase",
+                "Rebase onto origin/main",
+                "Rebase on main"
+              ],
+              "note": "Run `git rebase origin/main` on your feature branch to replay local commits atop fresh upstream history."
+            },
+            {
+              "text": "Resolve conflicts",
+              "aliases": [
+                "Fix conflicts",
+                "Resolve merge conflicts",
+                "Continue rebase",
+                "Stage and continue"
+              ],
+              "note": "Fix conflicted files, stage with `git add <file>`, then continue via `git rebase --continue` (or cancel with `--abort`)."
+            },
+            {
+              "text": "Run test suite",
+              "aliases": [
+                "Run tests",
+                "Test",
+                "Verify tests",
+                "Check tests",
+                "Re-run tests"
+              ],
+              "note": "A clean rebase can still introduce semantic regressions against newer upstream code — verify tests before pushing."
+            },
+            {
+              "text": "Force-push with lease",
+              "aliases": [
+                "Push with lease",
+                "Force push with lease",
+                "Git push --force-with-lease",
+                "Push"
+              ],
+              "note": "Run `git push --force-with-lease` so Git aborts if someone else pushed new commits to the remote branch."
+            }
+          ],
+          "explanation": "Rebasing rewrites commit hashes, so two guardrails matter: fetching first so `origin/main` is current, and pushing with `--force-with-lease` instead of bare `--force` to prevent clobbering concurrent remote work."
+        }
+      },
+      {
+        "id": "co-negligence-elements",
+        "type": "cloze-overlapper",
+        "deck": "Cloze Overlapper — Examples",
+        "tags": [
+          "law",
+          "torts",
+          "negligence"
+        ],
+        "source": "Restatement (Third) of Torts: Physical and Emotional Harm",
+        "fields": {
+          "title": "Prima Facie Elements of Negligence",
+          "category": "TORT LAW",
+          "contextBefore": 1,
+          "contextAfter": 1,
+          "numbered": true,
+          "steps": [
+            {
+              "text": "Duty",
+              "aliases": [
+                "Duty of care",
+                "Legal duty"
+              ],
+              "note": "Defendant owed the plaintiff a legally recognized obligation to exercise reasonable care."
+            },
+            {
+              "text": "Breach",
+              "aliases": [
+                "Breach of duty"
+              ],
+              "note": "Defendant’s conduct fell below the standard of a reasonably prudent person in like circumstances."
+            },
+            {
+              "text": "Causation",
+              "aliases": [
+                "Cause",
+                "Actual and proximate cause",
+                "Proximate cause",
+                "Factual and legal causation"
+              ],
+              "note": "Both *actual cause* (but-for test) and *proximate cause* (foreseeable scope of risk) connect breach to injury."
+            },
+            {
+              "text": "Damages",
+              "aliases": [
+                "Damage",
+                "Harm",
+                "Injury",
+                "Actual harm",
+                "Actual damages"
+              ],
+              "note": "Plaintiff suffered legally cognizable physical, property, or economic harm — negligence requires actual loss."
+            }
+          ],
+          "explanation": "A plaintiff must establish all four links in order — Duty, Breach, Causation, and Damages — because carelessness without actual harm is not actionable negligence."
+        }
+      },
+      {
+        "id": "co-em-spectrum",
+        "type": "cloze-overlapper",
+        "deck": "Cloze Overlapper — Examples",
+        "tags": [
+          "physics",
+          "electromagnetism",
+          "spectrum"
+        ],
+        "source": "NIST / CODATA Electromagnetic Spectrum Reference",
+        "fields": {
+          "title": "Electromagnetic Spectrum (Longest → Shortest λ)",
+          "category": "PHYSICS",
+          "contextBefore": 2,
+          "contextAfter": 0,
+          "numbered": false,
+          "steps": [
+            {
+              "text": "Radio",
+              "aliases": [
+                "Radio waves",
+                "Radio wave"
+              ],
+              "note": "$\\lambda \\gtrsim 1\\,\\text{m}$ ($f \\lesssim 300\\,\\text{MHz}$); broadcast, radio astronomy, and long-range links."
+            },
+            {
+              "text": "Microwave",
+              "aliases": [
+                "Microwaves",
+                "Microwave radiation"
+              ],
+              "note": "$\\lambda \\approx 1\\,\\text{mm}\\text{--}1\\,\\text{m}$; Wi-Fi, radar, satellite links, and the cosmic microwave background."
+            },
+            {
+              "text": "Infrared",
+              "aliases": [
+                "IR",
+                "Infrared radiation",
+                "Infrared light"
+              ],
+              "note": "$\\lambda \\approx 700\\,\\text{nm}\\text{--}1\\,\\text{mm}$; thermal emission, fiber-optic windows, and night sensors."
+            },
+            {
+              "text": "Visible",
+              "aliases": [
+                "Visible light",
+                "Optical",
+                "Visible spectrum"
+              ],
+              "note": "$\\lambda \\approx 380\\text{--}700\\,\\text{nm}$; human visual band from red (longest $\\lambda$) to violet (shortest $\\lambda$)."
+            },
+            {
+              "text": "Ultraviolet",
+              "aliases": [
+                "UV",
+                "Ultraviolet light",
+                "Ultraviolet radiation"
+              ],
+              "note": "$\\lambda \\approx 10\\text{--}380\\,\\text{nm}$; solar ionizing edge largely filtered by stratospheric ozone ($\\text{O}_3$)."
+            },
+            {
+              "text": "X-ray",
+              "aliases": [
+                "X-rays",
+                "Xray",
+                "Xrays",
+                "X ray",
+                "X rays"
+              ],
+              "note": "$\\lambda \\approx 0.01\\text{--}10\\,\\text{nm}$; inner-shell electron transitions and medical radiography."
+            },
+            {
+              "text": "Gamma",
+              "aliases": [
+                "Gamma rays",
+                "Gamma ray",
+                "Gamma radiation"
+              ],
+              "note": "$\\lambda \\lesssim 0.01\\,\\text{nm}$; highest photon energy, emitted by nuclear decay and astrophysical bursts."
+            }
+          ],
+          "explanation": "Photon energy scales inversely with wavelength ($E = hf = hc/\\lambda$): moving from Radio to Gamma shortens $\\lambda$ and raises frequency and ionizing energy."
+        }
+      }
+    ]
+  }
+}

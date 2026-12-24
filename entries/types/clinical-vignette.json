@@ -1,0 +1,660 @@
+{
+  "etudeMarket": 1,
+  "kind": "type",
+  "id": "clinical-vignette",
+  "name": "Clinical Vignette",
+  "description": "Case-based medical recall cards with a clinical vitals strip, toggleable inline cues, progressive clues, dual choice or typed answering, and collapsible post-grade drawers.\n\nEach vignette opens with a patient header, optional flagged vital signs (high/low arrows alongside color), and prose that supports KaTeX formulas and ==inline key findings== hidden until you press H or click Highlight cues. Progressive clues unlock one at a time via N, Space, or click, while choices use select-first confirmation and typed answers include a domain-safe spelling retry that never triggers on short medical acronyms.\n\nAfter grading, the already-read case vignette folds into a 1-line toggle (V) so the graded verdict and clinical breakdown start cleanly at the top. Distractor rationales and up to four hairline accordion drawers (Mechanism open by default, plus First-Line Management, Key Differentials, and High-Yield Pearl) can be toggled with M, F, D, P, or E. Author a card by filling specialty, patient, stem, question, and answer; include choices for multiple-choice mode or omit choices and supply accepted synonyms for typed recall.",
+  "author": "Joao Henrique Costa Araujo",
+  "tags": [
+    "medicine",
+    "usmle",
+    "pharmacology",
+    "clinical",
+    "vignette",
+    "case-study"
+  ],
+  "version": "1",
+  "updated": "2026-12-23",
+  "content": {
+    "etude": "pack/1",
+    "name": "Clinical Vignette",
+    "decks": [
+      {
+        "name": "Clinical Vignette — Examples",
+        "description": "Eight original medical vignettes across cardiology, pharmacology, infectious disease, endocrinology, neurology, nephrology, pulmonology, and hematology demonstrating choice and typed recall."
+      }
+    ],
+    "types": [
+      {
+        "id": "clinical-vignette",
+        "name": "Clinical Vignette",
+        "description": "Case-based medical recall with a clinical vitals strip, toggleable inline cues, progressive clues, multiple-choice or typed answers, and collapsible pathophysiology drawers.",
+        "titleField": "patient",
+        "fields": [
+          {
+            "name": "specialty",
+            "kind": "text",
+            "required": true,
+            "description": "Clinical discipline label (e.g. Cardiology, Pharmacology, Neurology)."
+          },
+          {
+            "name": "patient",
+            "kind": "text",
+            "required": true,
+            "description": "Concise clinical one-liner shown as the card title in Browse and Search."
+          },
+          {
+            "name": "vitals",
+            "kind": "json",
+            "description": "Optional array of { label, value, flag?: 'high' | 'low' | 'normal' } vital sign objects."
+          },
+          {
+            "name": "stem",
+            "kind": "markdown",
+            "required": true,
+            "description": "Clinical vignette prose. Supports KaTeX math ($...$) and inline ==key finding== cue spans."
+          },
+          {
+            "name": "question",
+            "kind": "text",
+            "required": true,
+            "description": "Focused diagnostic, mechanistic, or management question (supports inline markdown and KaTeX)."
+          },
+          {
+            "name": "clues",
+            "kind": "list",
+            "description": "Optional progressive pre-answer hint clues revealed one by one."
+          },
+          {
+            "name": "choices",
+            "kind": "json",
+            "private": true,
+            "description": "Optional multiple-choice options: [{ text, correct?: true, why?: '...' }]. Omit for typed recall."
+          },
+          {
+            "name": "answer",
+            "kind": "text",
+            "required": true,
+            "private": true,
+            "description": "Canonical answer (diagnosis, drug, enzyme, or matching choice text)."
+          },
+          {
+            "name": "accepted",
+            "kind": "list",
+            "private": true,
+            "description": "Optional accepted synonyms or abbreviations for typed recall."
+          },
+          {
+            "name": "mechanism",
+            "kind": "markdown",
+            "private": true,
+            "description": "Pathophysiology or pharmacology drawer (expanded by default after grading)."
+          },
+          {
+            "name": "treatment",
+            "kind": "markdown",
+            "private": true,
+            "description": "First-line management drawer (collapsed by default)."
+          },
+          {
+            "name": "differential",
+            "kind": "markdown",
+            "private": true,
+            "description": "Key differentials drawer (collapsed by default)."
+          },
+          {
+            "name": "pearl",
+            "kind": "markdown",
+            "private": true,
+            "description": "High-yield clinical pearl drawer (collapsed by default)."
+          }
+        ],
+        "grader": {
+          "kind": "script",
+          "code": "// Deterministic grader for choice and typed clinical vignettes with domain-safe spelling retry.\n\nfunction normalizeText(s) {\n  return String(s ?? \"\")\n    .normalize(\"NFKD\")\n    .replace(/[\\u0300-\\u036f]/g, \"\")\n    .toLowerCase()\n    .replace(/[-/\\u2013\\u2014]+/g, \" \")\n    .replace(/\\s+/g, \" \")\n    .trim()\n    .replace(/[.!?;:,]+$/, \"\")\n    .trim();\n}\n\nfunction damerauLevenshtein(a, b) {\n  const m = a.length;\n  const n = b.length;\n  if (m === 0) return n;\n  if (n === 0) return m;\n  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));\n  for (let i = 0; i <= m; i++) dp[i][0] = i;\n  for (let j = 0; j <= n; j++) dp[0][j] = j;\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      const cost = a[i - 1] === b[j - 1] ? 0 : 1;\n      let val = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);\n      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {\n        val = Math.min(val, dp[i - 2][j - 2] + 1);\n      }\n      dp[i][j] = val;\n    }\n  }\n  return dp[m][n];\n}\n\nif (key && key.mode === \"choice\") {\n  const chosenList = Array.isArray(answer)\n    ? answer.map((x) => String(x ?? \"\").trim()).filter(Boolean)\n    : typeof answer === \"string\" && answer.trim()\n      ? [answer.trim()]\n      : [];\n  const chosen = new Set(chosenList);\n  const right = new Set(Array.isArray(key.correct) ? key.correct.map(String) : []);\n  const exact = right.size > 0 && chosen.size === right.size && [...chosen].every((id) => right.has(id));\n  return { score: exact ? 1 : 0, details: { chosen: [...chosen] } };\n}\n\nconst normGiven = normalizeText(answer);\nif (!normGiven) {\n  return { score: 0 };\n}\n\nconst rawTargets = [key ? key.answer : \"\", ...(Array.isArray(key && key.accepted) ? key.accepted : [])];\nconst targets = [...new Set(rawTargets.map(normalizeText).filter(Boolean))];\n\nif (targets.includes(normGiven)) {\n  return { score: 1 };\n}\n\n// Domain-safe spelling-slip retry:\n// Never retry short tokens (length < 6, e.g. ACE/ARB/DKA/VSD/ASD/SIADH) or mismatched subtype digits.\nconst givenDigits = normGiven.replace(/\\D+/g, \"\");\nfor (const target of targets) {\n  if (target.length < 6) continue;\n  const maxDist = target.length >= 10 ? 2 : 1;\n  if (Math.abs(normGiven.length - target.length) > maxDist) continue;\n  const targetDigits = target.replace(/\\D+/g, \"\");\n  if (targetDigits && givenDigits !== targetDigits) continue;\n  const dist = damerauLevenshtein(normGiven, target);\n  if (dist >= 1 && dist <= maxDist) {\n    return { retry: \"Close — check your spelling and try again.\" };\n  }\n}\n\nreturn { score: 0 };\n"
+        },
+        "prepare": "// Zero-leak prepare script: strips answer, accepted, correct, why, and all clinical drawers from view.\nconst CODE_RE = /(^|\\n)(`{3,}|~{3,})[^\\n]*\\n[\\s\\S]*?(\\n\\2[ \\t]*(?=\\n|$)|$)|(?<!`)(`+)(?!`)[^\\n]*?(?<!`)\\4(?!`)/g;\nconst CUE_RE = /==([^\\n=](?:[^\\n]*?[^\\n=])?)==/;\n\nconst specialty = String(fields.specialty ?? \"\").trim();\nconst patient = String(fields.patient ?? \"\").trim();\nconst stem = String(fields.stem ?? \"\").trim();\nconst question = String(fields.question ?? \"\").trim();\nconst answer = String(fields.answer ?? \"\").trim();\n\nconst accepted = Array.isArray(fields.accepted)\n  ? fields.accepted.map((a) => String(a ?? \"\").trim()).filter(Boolean)\n  : [];\n\nconst vitals = Array.isArray(fields.vitals)\n  ? fields.vitals\n      .filter((v) => v && typeof v === \"object\" && String(v.label ?? \"\").trim() && String(v.value ?? \"\").trim())\n      .map((v) => {\n        const raw = typeof v.flag === \"string\" ? v.flag.trim().toLowerCase() : \"normal\";\n        const flag = raw === \"high\" || raw === \"low\" ? raw : \"normal\";\n        return { label: String(v.label).trim(), value: String(v.value).trim(), flag };\n      })\n  : [];\n\nconst clues = Array.isArray(fields.clues)\n  ? fields.clues.map((c) => String(c ?? \"\").trim()).filter(Boolean)\n  : [];\n\nconst strippedStem = stem.replace(CODE_RE, \" \");\nconst hasCues = CUE_RE.test(strippedStem);\n\nconst rawChoices = Array.isArray(fields.choices) ? fields.choices : [];\nconst normalizedChoices = rawChoices\n  .map((entry, idx) => {\n    if (typeof entry === \"string\") {\n      const text = entry.trim();\n      return text ? { id: \"o\" + idx, text, correct: false, why: \"\" } : null;\n    }\n    if (!entry || typeof entry !== \"object\") return null;\n    const text = String(entry.text ?? \"\").trim();\n    if (!text) return null;\n    return {\n      id: \"o\" + idx,\n      text,\n      correct: entry.correct === true,\n      why: typeof entry.why === \"string\" ? entry.why.trim() : \"\",\n    };\n  })\n  .filter(Boolean);\n\nconst hasChoices = normalizedChoices.length > 0;\nconst mode = hasChoices ? \"choice\" : \"typed\";\n\nlet viewChoices;\nlet correctIds;\nlet whyMap;\n\nif (hasChoices) {\n  let ids = normalizedChoices.filter((c) => c.correct).map((c) => c.id);\n  if (!ids.length && answer) {\n    ids = normalizedChoices.filter((c) => std.looseEqual(c.text, answer)).map((c) => c.id);\n  }\n  if (!ids.length && accepted.length) {\n    ids = normalizedChoices\n      .filter((c) => accepted.some((a) => std.looseEqual(c.text, a)))\n      .map((c) => c.id);\n  }\n  correctIds = ids;\n  whyMap = {};\n  for (const c of normalizedChoices) {\n    if (c.why) whyMap[c.id] = c.why;\n  }\n  const shuffled = rng && typeof rng.shuffle === \"function\" ? rng.shuffle(normalizedChoices) : normalizedChoices.slice();\n  viewChoices = shuffled.map((c) => ({ id: c.id, text: c.text }));\n}\n\nconst view = {\n  specialty,\n  patient,\n  vitals,\n  stem,\n  hasCues,\n  question,\n  clues,\n  mode,\n  ...(hasChoices ? { choices: viewChoices } : {}),\n};\n\nconst key = {\n  mode,\n  answer,\n  accepted,\n  ...(hasChoices ? { correct: correctIds, why: whyMap } : {}),\n  mechanism: String(fields.mechanism ?? \"\").trim(),\n  treatment: String(fields.treatment ?? \"\").trim(),\n  differential: String(fields.differential ?? \"\").trim(),\n  pearl: String(fields.pearl ?? \"\").trim(),\n};\n\nconst conceal = [answer, ...accepted].filter(Boolean);\n\nreturn {\n  view,\n  key,\n  ...(conceal.length ? { retry: { conceal } } : {}),\n};\n",
+        "demo": "return key.mode === \"choice\" ? (key.correct && key.correct[0] ? key.correct[0] : \"\") : (key.answer ?? \"\");\n",
+        "template": {
+          "html": "<div id=\"cv-root\" class=\"cv-root\" data-cues=\"off\" data-vignette=\"open\">\n  <header class=\"cv-header\">\n    <div class=\"cv-specialty\" id=\"cv-specialty\"></div>\n    <h1 class=\"cv-patient\" id=\"cv-patient\" data-etude-prompt></h1>\n  </header>\n\n  <div class=\"cv-vitals\" id=\"cv-vitals\" role=\"region\" aria-label=\"Vital signs\" hidden></div>\n\n  <button\n    type=\"button\"\n    class=\"cv-vignette-toggle only-result\"\n    id=\"cv-vignette-toggle\"\n    aria-expanded=\"false\"\n    aria-controls=\"cv-case-body\"\n  >\n    <span class=\"cv-vignette-left\">\n      <svg class=\"cv-chevron\" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\">\n        <path d=\"M4.25 2.5L7.75 6L4.25 9.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      </svg>\n      <span class=\"cv-vignette-title\">Case vignette</span>\n    </span>\n    <kbd class=\"cv-kbd\" aria-hidden=\"true\">V</kbd>\n  </button>\n\n  <div class=\"cv-case-body\" id=\"cv-case-body\">\n    <section class=\"cv-stem prose\" id=\"cv-stem\" aria-label=\"Clinical vignette\"></section>\n\n    <div class=\"cv-tools\" id=\"cv-tools\" hidden></div>\n\n    <ol class=\"cv-clues\" id=\"cv-clues\" aria-live=\"polite\" hidden></ol>\n  </div>\n\n  <div class=\"cv-question\" id=\"cv-question\"></div>\n\n  <div class=\"cv-response\" id=\"cv-response\"></div>\n\n  <section class=\"cv-drawers only-result\" id=\"cv-drawers\" data-morph=\"unit\" hidden></section>\n</div>\n",
+          "css": "/* Clinical Vignette — Etude × paper-3b1b editorial card styles */\n\n#card {\n  width: 100%;\n  align-items: stretch;\n  gap: 0;\n}\n\n#cv-root {\n  --cv-flag-high: light-dark(#b53d2e, #f38ba8);\n  --cv-flag-low: light-dark(#2457a6, #89b4fa);\n  --cv-cue-bg: light-dark(rgba(180, 118, 22, 0.14), rgba(235, 190, 96, 0.16));\n  --cv-cue-rule: light-dark(rgba(164, 98, 10, 0.72), rgba(235, 190, 96, 0.76));\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  min-width: 0;\n}\n\n.cv-sr-only {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n/* 1. Patient Header */\n.cv-header {\n  display: flex;\n  flex-direction: column;\n  gap: 0.16rem;\n  padding-bottom: 0.5rem;\n}\n\n.cv-header.is-no-vitals {\n  border-bottom: 1px solid var(--border);\n  margin-bottom: 0.68rem;\n}\n\n.cv-specialty {\n  font: 500 0.8rem/1.2 var(--font-sans);\n  color: var(--muted-foreground);\n}\n\n.cv-patient {\n  margin: 0;\n  font: 600 1.0625rem/1.3 var(--font-sans);\n  letter-spacing: -0.012em;\n  color: var(--foreground);\n}\n\n/* 2. Vitals Strip */\n.cv-vitals {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 0.3rem 1.15rem;\n  padding: 0.4rem 0;\n  border-top: 1px solid var(--border);\n  border-bottom: 1px solid var(--border);\n  margin-bottom: 0.68rem;\n}\n\n.cv-vitals[hidden] {\n  display: none;\n}\n\n.cv-vital {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 0.35rem;\n  min-width: 0;\n  white-space: nowrap;\n}\n\n.cv-vital-label {\n  font: 500 0.78rem/1.2 var(--font-sans);\n  color: var(--muted-foreground);\n}\n\n.cv-vital-val {\n  font: 500 0.9rem/1.25 var(--font-sans);\n  font-variant-numeric: tabular-nums;\n  color: var(--foreground);\n}\n\n.cv-vital-val.is-high {\n  color: var(--cv-flag-high);\n  font-weight: 600;\n}\n\n.cv-vital-val.is-low {\n  color: var(--cv-flag-low);\n  font-weight: 600;\n}\n\n.cv-flag-arrow {\n  display: inline-block;\n  margin-left: 0.15rem;\n  font-size: 0.82em;\n  line-height: 1;\n}\n\n/* 3. Result-Mode Vignette Fold & Vignette Stem with Zero-Reflow Inline Cues */\nbody[data-mode=\"result\"] .cv-vitals,\nbody[data-mode=\"result\"] .cv-header.is-no-vitals {\n  margin-bottom: 0;\n}\n\n.cv-vignette-toggle {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 0.75rem;\n  width: 100%;\n  min-height: 2.3rem;\n  padding: 0.38rem 0;\n  border: none;\n  border-bottom: 1px solid var(--border);\n  border-radius: 0;\n  background: transparent;\n  color: var(--muted-foreground);\n  font: 500 0.85rem/1.3 var(--font-sans);\n  cursor: pointer;\n  text-align: left;\n  transition: background-color 140ms ease-out, color 140ms ease-out;\n}\n\n.cv-vignette-toggle:hover {\n  color: var(--foreground);\n  background: color-mix(in oklab, var(--accent) 55%, transparent);\n}\n\n.cv-vignette-toggle:focus-visible {\n  outline: none;\n  box-shadow: inset 0 0 0 1.5px var(--ring);\n  border-radius: 4px;\n}\n\n.cv-vignette-toggle[aria-expanded=\"true\"] {\n  color: var(--foreground);\n  border-bottom-color: transparent;\n}\n\n.cv-vignette-left {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.5rem;\n  min-width: 0;\n}\n\n.cv-vignette-toggle[aria-expanded=\"true\"] .cv-chevron {\n  transform: rotate(90deg);\n}\n\n.cv-case-body[hidden] {\n  display: none;\n}\n\nbody[data-mode=\"result\"] .cv-case-body:not([hidden]) {\n  padding: 0.2rem 0 0.72rem;\n  border-bottom: 1px solid var(--border);\n}\n\n.cv-stem.prose {\n  max-width: none;\n  font-size: 0.96rem;\n  line-height: 1.56;\n  color: var(--foreground);\n}\n\n.cv-stem.prose p {\n  margin: 0.55em 0;\n}\n\n.cv-stem.prose > :first-child {\n  margin-top: 0;\n}\n\n.cv-stem.prose > :last-child {\n  margin-bottom: 0;\n}\n\n.cv-cue {\n  background: transparent;\n  color: inherit;\n  box-shadow: none;\n  border-radius: 2px;\n  padding: 0 2px;\n  margin: 0 -2px;\n  transition: background-color 140ms ease-out, box-shadow 140ms ease-out;\n}\n\n#cv-root[data-cues=\"on\"] .cv-cue {\n  background: var(--cv-cue-bg);\n  box-shadow: inset 0 -1.5px 0 var(--cv-cue-rule);\n}\n\n/* 4. Editorial Utility Row */\n.cv-tools {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 0.5rem;\n  margin-top: 0.6rem;\n}\n\n.cv-tools[hidden] {\n  display: none;\n}\n\n.cv-tool-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.45rem;\n  height: 2rem;\n  padding: 0 0.7rem;\n  border: 1px solid var(--border);\n  border-radius: calc(var(--radius) - 3px);\n  background: transparent;\n  color: var(--muted-foreground);\n  font: 500 0.8125rem/1 var(--font-sans);\n  cursor: pointer;\n  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;\n}\n\n.cv-tool-btn:hover:not(:disabled) {\n  background: var(--accent);\n  color: var(--foreground);\n}\n\n.cv-tool-btn:focus-visible {\n  outline: none;\n  border-color: var(--ring);\n  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);\n}\n\n.cv-tool-btn[aria-pressed=\"true\"] {\n  border-color: var(--cv-cue-rule);\n  background: var(--cv-cue-bg);\n  color: var(--foreground);\n}\n\n.cv-tool-btn:disabled {\n  opacity: 0.55;\n  cursor: default;\n}\n\n.cv-kbd {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 1.35rem;\n  height: 1.35rem;\n  padding: 0 0.35rem;\n  border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent);\n  border-bottom-width: 1px;\n  border-radius: 4px;\n  background: transparent;\n  font: 500 0.72rem/1 var(--font-mono);\n  color: var(--muted-foreground);\n}\n\n/* 5. Progressive Clues List (uniform 1px hairline, zero thick left stripe) */\n.cv-clues {\n  margin: 0.5rem 0 0;\n  padding: 0;\n  list-style: none;\n  border: 1px solid var(--border);\n  border-radius: calc(var(--radius) - 2px);\n  overflow: hidden;\n}\n\n.cv-clues[hidden] {\n  display: none;\n}\n\n.cv-clue-item {\n  display: grid;\n  grid-template-columns: 1.35rem minmax(0, 1fr);\n  gap: 0.45rem;\n  align-items: baseline;\n  padding: 0.42rem 0.72rem;\n  font-size: 0.88rem;\n  line-height: 1.45;\n  color: var(--foreground);\n  animation: cv-clue-in 150ms ease-out both;\n}\n\n.cv-clue-item + .cv-clue-item {\n  border-top: 1px solid var(--border);\n}\n\n.cv-clue-num {\n  font: 600 0.75rem/1 var(--font-sans);\n  font-variant-numeric: tabular-nums;\n  color: var(--muted-foreground);\n}\n\n.cv-clue-text {\n  min-width: 0;\n}\n\n@keyframes cv-clue-in {\n  from {\n    opacity: 0;\n    transform: translateY(4px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n/* 6. Focused Question Prompt */\n.cv-question {\n  margin-top: 0.75rem;\n  padding-top: 0.68rem;\n  border-top: 1px solid var(--border);\n  font: 600 1.02rem/1.38 var(--font-sans);\n  color: var(--foreground);\n  max-width: none;\n}\n\nbody[data-mode=\"result\"] .cv-question {\n  margin-top: 0;\n  border-top: none;\n  padding-top: 0.68rem;\n}\n\n/* 7. Dual Response Modality */\n.cv-response {\n  margin-top: 0.6rem;\n}\n\n/* 7a. Choice Mode */\n.cv-options {\n  display: flex;\n  flex-direction: column;\n  gap: 0.42rem;\n}\n\n.e-option.cv-option {\n  min-height: 2.45rem;\n  padding: 0.52rem 0.78rem;\n  border-radius: calc(var(--radius) - 2px);\n  transition: border-color 140ms ease-out, background-color 140ms ease-out, opacity 140ms ease-out;\n}\n\n.e-option.cv-option:disabled {\n  cursor: default;\n}\n\n.e-option.cv-option:disabled:hover {\n  background: transparent;\n}\n\n.e-option.cv-option .e-key {\n  width: 1.5rem;\n  height: 1.5rem;\n  border-radius: 0.375rem;\n  font: 600 0.75rem/1 var(--font-sans);\n  margin-top: 0.12rem;\n}\n\n.e-option.cv-option .e-key.is-mark-ok {\n  color: var(--success);\n  border-color: color-mix(in oklab, var(--success) 55%, transparent);\n}\n\n.e-option.cv-option .e-key.is-mark-no {\n  color: var(--danger);\n  border-color: color-mix(in oklab, var(--danger) 55%, transparent);\n}\n\n.cv-option-body {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-width: 0;\n}\n\n.cv-option-text {\n  font-size: 0.95rem;\n  line-height: 1.42;\n  color: var(--foreground);\n}\n\n.cv-option.cv-option-dim .cv-option-text {\n  opacity: 0.72;\n}\n\n.cv-option .e-why {\n  margin-top: 0.28rem;\n  font-size: 0.84rem;\n  line-height: 1.44;\n  color: var(--muted-foreground);\n}\n\n.cv-option .e-why[hidden] {\n  display: none;\n}\n\n/* 7b. Typed Mode */\n.cv-input-wrap {\n  width: 100%;\n}\n\n.e-input.cv-input {\n  min-height: 2.75rem;\n  padding: 0.6rem 0.85rem;\n  font-size: 1rem;\n  line-height: 1.4;\n}\n\n.cv-typed-result {\n  border: 1px solid var(--border);\n  border-radius: calc(var(--radius) - 2px);\n  padding: 0.7rem 0.9rem;\n  display: flex;\n  flex-direction: column;\n  gap: 0.42rem;\n}\n\n.cv-typed-row {\n  display: flex;\n  flex-direction: column;\n  gap: 0.15rem;\n}\n\n.cv-typed-label {\n  font: 500 0.78rem/1.2 var(--font-sans);\n  color: var(--muted-foreground);\n}\n\n.cv-typed-given {\n  font: 500 0.98rem/1.35 var(--font-sans);\n  color: var(--foreground);\n}\n\n.cv-typed-given.is-ok {\n  color: var(--success);\n  font-weight: 600;\n}\n\n.cv-typed-given.is-no {\n  color: var(--danger);\n  text-decoration: line-through;\n}\n\n.cv-typed-given.is-blank {\n  color: var(--muted-foreground);\n  font-style: italic;\n}\n\n.cv-typed-answer {\n  font: 600 1.125rem/1.32 var(--font-sans);\n  letter-spacing: -0.01em;\n  color: var(--foreground);\n}\n\n.cv-typed-aliases {\n  padding-top: 0.45rem;\n  border-top: 1px solid var(--border);\n  font: 400 0.85rem/1.45 var(--font-sans);\n  color: var(--muted-foreground);\n}\n\n.cv-typed-alias {\n  color: var(--foreground);\n  font-weight: 500;\n}\n\n/* 8. Post-Grade Hairline Collapsible Drawers */\n.cv-drawers {\n  margin-top: 0.9rem;\n  border-top: 1px solid var(--border);\n}\n\n.cv-drawers[hidden] {\n  display: none;\n}\n\n.cv-drawers-bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 0.75rem;\n  padding: 0.5rem 0 0.4rem;\n}\n\n.cv-drawers-heading {\n  font: 500 0.78rem/1.2 var(--font-sans);\n  color: var(--muted-foreground);\n}\n\n.cv-expand-all {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.4rem;\n  min-height: 2rem;\n  padding: 0 0.45rem;\n  margin-right: -0.45rem;\n  border: 1px solid transparent;\n  border-radius: calc(var(--radius) - 3px);\n  background: transparent;\n  color: var(--muted-foreground);\n  font: 500 0.8125rem/1 var(--font-sans);\n  cursor: pointer;\n  transition: background-color 140ms ease-out, color 140ms ease-out;\n}\n\n.cv-expand-all:hover {\n  background: var(--accent);\n  color: var(--foreground);\n}\n\n.cv-expand-all:focus-visible {\n  outline: none;\n  border-color: var(--ring);\n  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);\n}\n\n.cv-drawer {\n  border-top: 1px solid var(--border);\n}\n\n.cv-drawer:last-child {\n  border-bottom: 1px solid var(--border);\n}\n\n.cv-drawer-head {\n  list-style: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 0.75rem;\n  min-height: 2.35rem;\n  padding: 0.4rem 0.35rem;\n  margin: 0 -0.35rem;\n  border-radius: 6px;\n  cursor: pointer;\n  user-select: none;\n  transition: background-color 140ms ease-out;\n}\n\n.cv-drawer-head::-webkit-details-marker {\n  display: none;\n}\n\n.cv-drawer-head:hover {\n  background: color-mix(in oklab, var(--accent) 55%, transparent);\n}\n\n.cv-drawer-head:focus-visible {\n  outline: none;\n  box-shadow: inset 0 0 0 1.5px var(--ring);\n}\n\n.cv-drawer-left {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.55rem;\n  min-width: 0;\n}\n\n.cv-chevron {\n  flex: none;\n  color: var(--muted-foreground);\n  transition: transform 150ms ease-out;\n}\n\n.cv-drawer[open] .cv-chevron {\n  transform: rotate(90deg);\n}\n\n.cv-drawer-title {\n  font: 600 0.9375rem/1.3 var(--font-sans);\n  color: var(--foreground);\n}\n\n.cv-drawer-body.prose {\n  padding: 0.05rem 0 0.72rem 1.4rem;\n  font-size: 0.91rem;\n  line-height: 1.55;\n  color: var(--foreground);\n}\n\n.cv-drawer-body.prose p {\n  margin: 0.5em 0;\n}\n\n.cv-drawer-body.prose > :first-child {\n  margin-top: 0;\n}\n\n.cv-drawer-body.prose > :last-child {\n  margin-bottom: 0;\n}\n\n/* Responsive Phone Rules (<= 560px) */\n@media (max-width: 560px) {\n  .cv-patient {\n    font-size: 1.02rem;\n  }\n\n  .cv-vitals {\n    gap: 0.3rem 0.9rem;\n  }\n\n  .cv-vignette-toggle {\n    min-height: 2.65rem;\n  }\n\n  .cv-stem.prose {\n    font-size: 0.93rem;\n    line-height: 1.52;\n  }\n\n  .cv-tool-btn {\n    min-height: 2.5rem;\n    padding: 0 0.85rem;\n  }\n\n  .e-option.cv-option {\n    min-height: 2.65rem;\n  }\n\n  .cv-drawer-head {\n    min-height: 2.65rem;\n  }\n\n  .cv-expand-all {\n    min-height: 2.5rem;\n    padding: 0 0.55rem;\n  }\n\n  .cv-kbd {\n    display: none;\n  }\n\n  .cv-drawer-body.prose {\n    padding-left: 1.25rem;\n  }\n}\n\n/* Reduced Motion */\n@media (prefers-reduced-motion: reduce) {\n  #cv-root *,\n  #cv-root *::before,\n  #cv-root *::after {\n    transition: none !important;\n    animation: none !important;\n  }\n}\n",
+          "js": "const { view } = etude;\nconst root = etude.$(\"#cv-root\");\nconst headerEl = etude.$(\".cv-header\");\nconst specialtyEl = etude.$(\"#cv-specialty\");\nconst patientEl = etude.$(\"#cv-patient\");\nconst vitalsEl = etude.$(\"#cv-vitals\");\nconst vignetteToggleEl = etude.$(\"#cv-vignette-toggle\");\nconst caseBodyEl = etude.$(\"#cv-case-body\");\nconst stemEl = etude.$(\"#cv-stem\");\nconst toolsEl = etude.$(\"#cv-tools\");\nconst cluesEl = etude.$(\"#cv-clues\");\nconst questionEl = etude.$(\"#cv-question\");\nconst responseEl = etude.$(\"#cv-response\");\nconst drawersEl = etude.$(\"#cv-drawers\");\n\nroot.dataset.modeKind = view.mode === \"choice\" ? \"choice\" : \"typed\";\n\nlet vignetteOpen = etude.mode !== \"result\";\n\nfunction setVignetteOpen(next) {\n  vignetteOpen = !!next;\n  root.dataset.vignette = vignetteOpen ? \"open\" : \"closed\";\n  if (vignetteToggleEl) {\n    vignetteToggleEl.setAttribute(\"aria-expanded\", String(vignetteOpen));\n  }\n  if (caseBodyEl) {\n    caseBodyEl.hidden = etude.mode === \"result\" && !vignetteOpen;\n  }\n}\n\nif (vignetteToggleEl) {\n  vignetteToggleEl.addEventListener(\"click\", () => setVignetteOpen(!vignetteOpen));\n}\nsetVignetteOpen(etude.mode !== \"result\");\n\n// 1. Header\nspecialtyEl.textContent = view.specialty ?? \"\";\nspecialtyEl.hidden = !view.specialty;\npatientEl.textContent = view.patient ?? \"\";\n\n// 2. Vitals Strip\nconst vitals = Array.isArray(view.vitals) ? view.vitals : [];\nif (vitals.length) {\n  vitalsEl.innerHTML = vitals\n    .map((v) => {\n      const flag = v.flag === \"high\" || v.flag === \"low\" ? v.flag : \"normal\";\n      const cls = flag === \"high\" ? \" is-high\" : flag === \"low\" ? \" is-low\" : \"\";\n      const arrow =\n        flag === \"high\"\n          ? '<span class=\"cv-flag-arrow\" aria-hidden=\"true\">↑</span><span class=\"cv-sr-only\"> (high)</span>'\n          : flag === \"low\"\n            ? '<span class=\"cv-flag-arrow\" aria-hidden=\"true\">↓</span><span class=\"cv-sr-only\"> (low)</span>'\n            : \"\";\n      return `<div class=\"cv-vital\"><span class=\"cv-vital-label\">${etude.escape(v.label)}</span><span class=\"cv-vital-val${cls}\">${etude.escape(v.value)}${arrow}</span></div>`;\n    })\n    .join(\"\");\n  vitalsEl.hidden = false;\n} else {\n  headerEl.classList.add(\"is-no-vitals\");\n}\n\n// 3. Vignette Stem with zero-reflow ==cue== spans\nfunction prepareStemWithCues(raw) {\n  const src = String(raw ?? \"\");\n  const codeStash = [];\n  const CODE_RE = /(^|\\n)(`{3,}|~{3,})[^\\n]*\\n[\\s\\S]*?(\\n\\2[ \\t]*(?=\\n|$)|$)|(?<!`)(`+)(?!`)[^\\n]*?(?<!`)\\4(?!`)/g;\n  const guarded = src.replace(CODE_RE, (m) => `\\u0002${codeStash.push(m) - 1}\\u0002`);\n  const withMarks = guarded.replace(/==([^\\n=](?:[^\\n]*?[^\\n=])?)==/g, '<mark class=\"cv-cue\">$1</mark>');\n  return withMarks.replace(/\\u0002(\\d+)\\u0002/g, (_, i) => codeStash[Number(i)]);\n}\nstemEl.innerHTML = etude.md(prepareStemWithCues(view.stem));\n\n// 4. Utility Row (Highlight cues + Progressive clues)\nconst hasCues = !!view.hasCues && !!stemEl.querySelector(\".cv-cue\");\nconst clues = Array.isArray(view.clues) ? view.clues : [];\nlet cuesOn = false;\nlet revealedClues = 0;\nlet cueBtn = null;\nlet clueBtn = null;\n\nfunction setCues(next) {\n  if (!hasCues || !cueBtn) return;\n  cuesOn = !!next;\n  root.dataset.cues = cuesOn ? \"on\" : \"off\";\n  cueBtn.setAttribute(\"aria-pressed\", String(cuesOn));\n}\n\nfunction updateClueButton() {\n  if (!clueBtn) return;\n  if (revealedClues >= clues.length) {\n    clueBtn.disabled = true;\n    clueBtn.innerHTML = `<span>All ${clues.length} clues shown</span>`;\n  } else {\n    clueBtn.disabled = false;\n    clueBtn.innerHTML = `<span>Next clue (${revealedClues}/${clues.length})</span><kbd class=\"cv-kbd\" aria-hidden=\"true\">N</kbd>`;\n  }\n}\n\nfunction revealNextClue() {\n  if (etude.mode !== \"answer\" || revealedClues >= clues.length) return;\n  const text = clues[revealedClues];\n  revealedClues += 1;\n  const li = document.createElement(\"li\");\n  li.className = \"cv-clue-item\";\n  li.innerHTML = `<span class=\"cv-clue-num\">${revealedClues}</span><div class=\"cv-clue-text\">${etude.mdInline(text)}</div>`;\n  cluesEl.appendChild(li);\n  cluesEl.hidden = false;\n  updateClueButton();\n}\n\nif (hasCues || clues.length > 0) {\n  if (hasCues) {\n    cueBtn = document.createElement(\"button\");\n    cueBtn.type = \"button\";\n    cueBtn.id = \"cv-cue-btn\";\n    cueBtn.className = \"cv-tool-btn\";\n    cueBtn.setAttribute(\"aria-pressed\", \"false\");\n    cueBtn.innerHTML = `<span>Highlight cues</span><kbd class=\"cv-kbd\" aria-hidden=\"true\">H</kbd>`;\n    cueBtn.addEventListener(\"click\", () => setCues(!cuesOn));\n    toolsEl.appendChild(cueBtn);\n  }\n  if (clues.length > 0) {\n    clueBtn = document.createElement(\"button\");\n    clueBtn.type = \"button\";\n    clueBtn.id = \"cv-clue-btn\";\n    clueBtn.className = \"cv-tool-btn only-answer\";\n    updateClueButton();\n    clueBtn.addEventListener(\"click\", () => revealNextClue());\n    toolsEl.appendChild(clueBtn);\n  }\n  toolsEl.hidden = etude.mode === \"result\" && !hasCues;\n}\n\n// 5. Focused Question\nquestionEl.innerHTML = etude.mdInline(view.question ?? \"\");\n\n// 6. Dual Response Modality\nconst CHOICE_LABELS = \"ABCDEFGHI\";\nlet selectedChoiceId = null;\nlet choiceButtons = [];\nlet typedInput = null;\n\nfunction normalizeChosenIds(val) {\n  if (Array.isArray(val)) return new Set(val.map((x) => String(x ?? \"\").trim()).filter(Boolean));\n  if (typeof val === \"string\" && val.trim()) return new Set([val.trim()]);\n  return new Set();\n}\n\nif (view.mode === \"choice\") {\n  const choices = Array.isArray(view.choices) ? view.choices : [];\n  const list = document.createElement(\"div\");\n  list.className = \"cv-options\";\n  list.dataset.morph = \"unit\";\n  list.setAttribute(\"role\", \"group\");\n  list.setAttribute(\"aria-label\", \"Answer choices\");\n\n  list.innerHTML = choices\n    .map(\n      (c, i) => `\n    <button type=\"button\" class=\"e-option cv-option\" data-id=\"${etude.escape(c.id)}\" aria-pressed=\"false\">\n      <span class=\"e-key\">${CHOICE_LABELS[i] ?? String(i + 1)}</span>\n      <span class=\"cv-option-body\">\n        <span class=\"cv-option-text\">${etude.mdInline(c.text)}</span>\n        <span class=\"e-why only-result\" hidden></span>\n      </span>\n    </button>`,\n    )\n    .join(\"\");\n\n  responseEl.appendChild(list);\n  choiceButtons = [...list.querySelectorAll(\".cv-option\")];\n\n  const initial = normalizeChosenIds(etude.answer);\n  if (initial.size) {\n    selectedChoiceId = [...initial][0];\n  }\n\n  const paintSelection = () => {\n    for (const btn of choiceButtons) {\n      const active = btn.dataset.id === selectedChoiceId;\n      btn.setAttribute(\"aria-pressed\", String(active));\n      btn.classList.toggle(\"is-selected\", active);\n    }\n    etude.setReady(!!selectedChoiceId);\n  };\n\n  const selectChoice = (id) => {\n    if (etude.mode !== \"answer\") return;\n    selectedChoiceId = id;\n    paintSelection();\n  };\n\n  for (const btn of choiceButtons) {\n    btn.addEventListener(\"click\", () => {\n      if (etude.mode !== \"answer\") return;\n      const id = btn.dataset.id;\n      if (selectedChoiceId === id) {\n        etude.submit(id);\n      } else {\n        selectChoice(id);\n      }\n    });\n  }\n\n  paintSelection();\n  etude.getAnswer(() => selectedChoiceId ?? \"\");\n} else {\n  const wrap = document.createElement(\"div\");\n  wrap.className = \"cv-input-wrap only-answer\";\n  wrap.innerHTML = `<input type=\"text\" id=\"cv-answer\" class=\"e-input cv-input\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" placeholder=\"Type diagnosis, drug, or mechanism\" aria-label=\"Your answer\" />`;\n  const resultBox = document.createElement(\"div\");\n  resultBox.className = \"cv-typed-result only-result\";\n  resultBox.id = \"cv-typed-result\";\n  resultBox.dataset.morph = \"unit\";\n  responseEl.append(wrap, resultBox);\n\n  typedInput = wrap.querySelector(\"#cv-answer\");\n  if (typeof etude.answer === \"string\") {\n    typedInput.value = etude.answer;\n  }\n  typedInput.addEventListener(\"keydown\", (e) => {\n    if (e.key === \"Enter\" && !e.isComposing && e.keyCode !== 229) {\n      e.preventDefault();\n      etude.submit();\n    }\n  });\n  etude.setReady(true);\n  etude.getAnswer(() => typedInput.value);\n}\n\n// 7. Post-Grade Result & Hairline Collapsible Drawers\nconst DRAWER_SPEC = [\n  { field: \"mechanism\", title: \"Mechanism\", key: \"M\", defaultOpen: true },\n  { field: \"treatment\", title: \"First-Line Management\", key: \"F\", defaultOpen: false },\n  { field: \"differential\", title: \"Key Differentials\", key: \"D\", defaultOpen: false },\n  { field: \"pearl\", title: \"High-Yield Pearl\", key: \"P\", defaultOpen: false },\n];\n\nlet drawerEls = [];\nlet expandBtn = null;\n\nfunction syncExpandButton() {\n  if (!expandBtn || !drawerEls.length) return;\n  const allOpen = drawerEls.every((el) => el.open);\n  expandBtn.innerHTML = `<span>${allOpen ? \"Collapse all\" : \"Expand all\"}</span><kbd class=\"cv-kbd\" aria-hidden=\"true\">E</kbd>`;\n}\n\nfunction toggleExpandAll() {\n  if (!drawerEls.length) return;\n  const allOpen = drawerEls.every((el) => el.open);\n  for (const el of drawerEls) el.open = !allOpen;\n  syncExpandButton();\n}\n\nfunction renderDrawers(key) {\n  const items = DRAWER_SPEC.map((spec) => ({\n    ...spec,\n    content: typeof key?.[spec.field] === \"string\" ? key[spec.field].trim() : \"\",\n  })).filter((d) => d.content);\n\n  if (!items.length) {\n    drawersEl.hidden = true;\n    return;\n  }\n\n  const hasDefaultOpen = items.some((d) => d.defaultOpen);\n  const drawersHtml = items\n    .map((d, idx) => {\n      const openAttr = d.defaultOpen || (!hasDefaultOpen && idx === 0) ? \" open\" : \"\";\n      return `\n      <details class=\"cv-drawer\" data-drawer=\"${d.field}\" data-key=\"${d.key.toLowerCase()}\"${openAttr}>\n        <summary class=\"cv-drawer-head\">\n          <span class=\"cv-drawer-left\">\n            <svg class=\"cv-chevron\" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\">\n              <path d=\"M4.25 2.5L7.75 6L4.25 9.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n            </svg>\n            <span class=\"cv-drawer-title\">${etude.escape(d.title)}</span>\n          </span>\n          <kbd class=\"cv-kbd\" aria-hidden=\"true\">${d.key}</kbd>\n        </summary>\n        <div class=\"cv-drawer-body prose\">${etude.md(d.content)}</div>\n      </details>`;\n    })\n    .join(\"\");\n\n  drawersEl.innerHTML = `\n    <div class=\"cv-drawers-bar\">\n      <span class=\"cv-drawers-heading\">Clinical breakdown</span>\n      <button type=\"button\" id=\"cv-expand-all\" class=\"cv-expand-all\"></button>\n    </div>\n    ${drawersHtml}\n  `;\n  drawersEl.hidden = false;\n\n  drawerEls = [...drawersEl.querySelectorAll(\".cv-drawer\")];\n  expandBtn = drawersEl.querySelector(\"#cv-expand-all\");\n  expandBtn.addEventListener(\"click\", () => toggleExpandAll());\n  for (const d of drawerEls) {\n    d.addEventListener(\"toggle\", () => syncExpandButton());\n  }\n  syncExpandButton();\n}\n\netude.onResult((result) => {\n  const key = result?.key ?? {};\n  const grade = result?.grade ?? {};\n  const isPreview = document.body.dataset.preview === \"1\" || !!result?.preview;\n\n  setVignetteOpen(false);\n\n  if (!hasCues) {\n    toolsEl.hidden = true;\n  }\n\n  if (view.mode === \"choice\") {\n    const chosen = normalizeChosenIds(result?.answer ?? selectedChoiceId);\n    const right = new Set(Array.isArray(key.correct) ? key.correct.map(String) : []);\n    const whyMap = key.why && typeof key.why === \"object\" ? key.why : {};\n\n    for (const btn of choiceButtons) {\n      const id = btn.dataset.id;\n      const keyEl = btn.querySelector(\".e-key\");\n      const whyEl = btn.querySelector(\".e-why\");\n      btn.disabled = true;\n      btn.classList.remove(\"is-selected\");\n      btn.setAttribute(\"aria-pressed\", String(chosen.has(id)));\n\n      if (right.has(id) && (chosen.has(id) || isPreview)) {\n        btn.classList.add(\"is-correct\");\n        keyEl.textContent = \"✓\";\n        keyEl.classList.add(\"is-mark-ok\");\n      } else if (right.has(id)) {\n        btn.classList.add(\"is-missed\");\n        keyEl.textContent = \"✓\";\n        keyEl.classList.add(\"is-mark-ok\");\n      } else if (chosen.has(id)) {\n        btn.classList.add(\"is-wrong\");\n        keyEl.textContent = \"×\";\n        keyEl.classList.add(\"is-mark-no\");\n      } else {\n        btn.classList.add(\"cv-option-dim\");\n      }\n\n      const why = typeof whyMap[id] === \"string\" ? whyMap[id].trim() : \"\";\n      if (why) {\n        whyEl.innerHTML = etude.mdInline(why);\n        whyEl.hidden = false;\n      }\n    }\n  } else {\n    if (typedInput) typedInput.disabled = true;\n    const resultBox = etude.$(\"#cv-typed-result\");\n    if (resultBox) {\n      const ok = (grade?.score ?? 0) >= 1;\n      const given = String(result?.answer ?? typedInput?.value ?? \"\").trim();\n      const canonical = String(key.answer ?? \"\").trim();\n      const aliases = Array.isArray(key.accepted)\n        ? key.accepted.map((a) => String(a ?? \"\").trim()).filter((a) => a && a.toLowerCase() !== canonical.toLowerCase())\n        : [];\n\n      const parts = [];\n      if (!isPreview) {\n        const valHtml = given\n          ? `<span class=\"cv-typed-given ${ok ? \"is-ok\" : \"is-no\"}\">${etude.escape(given)}</span>`\n          : `<span class=\"cv-typed-given is-blank\">Left blank</span>`;\n        parts.push(`<div class=\"cv-typed-row cv-typed-yours\"><span class=\"cv-typed-label\">Your answer</span>${valHtml}</div>`);\n      }\n      parts.push(\n        `<div class=\"cv-typed-row cv-typed-canonical\"><span class=\"cv-typed-label\">Answer</span><span class=\"cv-typed-answer\">${etude.mdInline(canonical)}</span></div>`,\n      );\n      if (aliases.length) {\n        parts.push(\n          `<div class=\"cv-typed-aliases\">Also accepted: ${aliases.map((a) => `<span class=\"cv-typed-alias\">${etude.escape(a)}</span>`).join(\", \")}</div>`,\n        );\n      }\n      resultBox.innerHTML = parts.join(\"\");\n    }\n  }\n\n  renderDrawers(key);\n});\n\n// 8. Keyboard Matrix (zero collisions with Etude /study shortcuts)\nwindow.addEventListener(\"keydown\", (e) => {\n  if (e.isComposing || e.keyCode === 229 || e.ctrlKey || e.metaKey || e.altKey) return;\n  const target = e.target;\n  const typing =\n    target instanceof HTMLElement &&\n    (target.matches(\"input, textarea, select, [contenteditable]\") || target.isContentEditable);\n  if (typing) return;\n\n  const k = e.key.toLowerCase();\n\n  if (k === \"h\" && hasCues) {\n    e.preventDefault();\n    if (etude.mode === \"result\" && !vignetteOpen) {\n      setVignetteOpen(true);\n    }\n    setCues(!cuesOn);\n    return;\n  }\n\n  if (etude.mode === \"answer\") {\n    const onInteractive = target instanceof HTMLElement && target.matches(\"button, summary, a\");\n    const allowCForClue = view.mode !== \"choice\" || choiceButtons.length < 3;\n    if ((e.key === \" \" && !onInteractive) || k === \"n\" || (k === \"c\" && allowCForClue)) {\n      if (clues.length > 0 && revealedClues < clues.length) {\n        e.preventDefault();\n        revealNextClue();\n        return;\n      }\n    }\n\n    if (view.mode === \"choice\") {\n      const nIdx = \"123456789\".indexOf(k);\n      const aIdx = \"abcdefghi\".indexOf(k);\n      const idx = nIdx >= 0 ? nIdx : aIdx;\n      if (idx >= 0 && idx < choiceButtons.length) {\n        e.preventDefault();\n        selectedChoiceId = choiceButtons[idx].dataset.id;\n        for (const btn of choiceButtons) {\n          const active = btn.dataset.id === selectedChoiceId;\n          btn.setAttribute(\"aria-pressed\", String(active));\n          btn.classList.toggle(\"is-selected\", active);\n        }\n        etude.setReady(true);\n        return;\n      }\n      const onToolBtn = target instanceof HTMLElement && !!target.closest(\".cv-tool-btn\");\n      const onOtherOption =\n        target instanceof HTMLElement &&\n        target.matches(\".cv-option\") &&\n        target.dataset.id !== selectedChoiceId;\n      if (e.key === \"Enter\" && selectedChoiceId && !onToolBtn && !onOtherOption) {\n        e.preventDefault();\n        etude.submit(selectedChoiceId);\n        return;\n      }\n    }\n  } else if (etude.mode === \"result\") {\n    if (k === \"v\") {\n      e.preventDefault();\n      setVignetteOpen(!vignetteOpen);\n      return;\n    }\n    if (k === \"e\" && drawerEls.length) {\n      e.preventDefault();\n      toggleExpandAll();\n      return;\n    }\n    if ((k === \"m\" || k === \"f\" || k === \"d\" || k === \"p\") && drawerEls.length) {\n      const targetDrawer = drawerEls.find((d) => d.dataset.key === k);\n      if (targetDrawer) {\n        e.preventDefault();\n        targetDrawer.open = !targetDrawer.open;\n      }\n    }\n  }\n});\n\nroot.dataset.ready = \"1\";\n"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "clinical-vignette.cardiology-nstemi-beta-blocker",
+        "type": "clinical-vignette",
+        "deck": "Clinical Vignette — Examples",
+        "tags": [
+          "medicine",
+          "cardiology",
+          "usmle"
+        ],
+        "source": "2025 ACC/AHA Acute Coronary Syndromes Guideline; Harrison's Principles of Internal Medicine, 21st ed.",
+        "fields": {
+          "specialty": "Cardiology",
+          "patient": "64M with acute substernal chest pain and ST depressions",
+          "vitals": [
+            {
+              "label": "BP",
+              "value": "152/90 mmHg",
+              "flag": "high"
+            },
+            {
+              "label": "HR",
+              "value": "104 bpm",
+              "flag": "high"
+            },
+            {
+              "label": "RR",
+              "value": "18 /min",
+              "flag": "normal"
+            },
+            {
+              "label": "SpO₂",
+              "value": "97%",
+              "flag": "normal"
+            },
+            {
+              "label": "Temp",
+              "value": "36.8°C",
+              "flag": "normal"
+            }
+          ],
+          "stem": "A 64-year-old man with hypertension and hyperlipidemia presents to the emergency department 2 hours after developing ==pressure-like substernal chest pain== radiating to his left shoulder while climbing stairs. Physical examination shows clear lung fields bilaterally, no jugular venous distention, and a regular tachycardia without murmurs. A 12-lead ECG reveals ==horizontal ST-segment depressions in leads V4–V6==, and high-sensitivity ==cardiac troponin I is elevated==. Along with aspirin, anticoagulation, and high-intensity statin therapy, oral metoprolol is initiated.",
+          "question": "By what primary mechanism does early oral metoprolol reduce myocardial ischemia in this patient?",
+          "clues": [
+            "Metoprolol is a cardioselective $\\beta_1$-adrenergic antagonist acting predominantly on cardiac nodal and myocardial tissue.",
+            "Myocardial $\\text{O}_2$ consumption rises steeply with heart rate, contractility, and systolic wall stress.",
+            "Slowing heart rate also lengthens diastole, the phase during which left ventricular coronary perfusion occurs."
+          ],
+          "choices": [
+            {
+              "text": "Decreased heart rate and myocardial contractility, lowering myocardial $\\text{O}_2$ demand",
+              "correct": true,
+              "why": "Cardioselective $\\beta_1$ blockade exerts negative chronotropic and inotropic effects, reducing myocardial $\\text{O}_2$ demand while prolonging diastolic coronary filling time."
+            },
+            {
+              "text": "Direct vascular smooth muscle relaxation via nitric oxide release and $\\text{cGMP}$ accumulation",
+              "why": "That is the mechanism of nitroglycerin and other organic nitrates, which reduce preload through venodilation rather than blocking cardiac $\\beta_1$ receptors."
+            },
+            {
+              "text": "Irreversible inhibition of platelet $\\text{P2Y}_{12}$ ADP receptors to halt thrombus propagation",
+              "why": "That describes thienopyridine antiplatelet agents such as clopidogrel or prasugrel, not $\\beta$-blockers."
+            },
+            {
+              "text": "Inhibition of distal convoluted tubule $\\text{Na}^+/\\text{Cl}^-$ reabsorption to lower left ventricular preload",
+              "why": "That is the mechanism of thiazide diuretics, which are not used to acutely relieve ischemic demand in NSTEMI."
+            }
+          ],
+          "answer": "Decreased heart rate and myocardial contractility, lowering myocardial $\\text{O}_2$ demand",
+          "mechanism": "Metoprolol selectively blocks cardiac $\\beta_1$-adrenergic receptors coupled to $G_s$ proteins, lowering intracellular $\\text{cAMP}$ and protein kinase A activity in the SA node, AV node, and ventricular myocardium. This decreases **heart rate** (negative chronotropy), **contractility** (negative inotropy), and **blood pressure**, directly cutting myocardial $\\text{O}_2$ demand while extending diastole for subendocardial perfusion.",
+          "treatment": "In NSTEMI without contraindications, initiate an oral cardioselective $\\beta_1$-blocker (e.g. metoprolol) within 24 hours alongside **dual antiplatelet therapy**, **parenteral anticoagulation**, **high-intensity statin**, and early invasive risk stratification. Hold $\\beta$-blockers in acute decompensated heart failure, cardiogenic shock, bradycardia, or high-grade AV block.",
+          "differential": "- **STEMI:** Transmural ischemia with persistent ST elevation requiring immediate reperfusion.\n- **Unstable angina:** Ischemic rest pain with normal serial cardiac troponins.\n- **Aortic dissection:** Sudden tearing pain radiating to the back with pulse or blood pressure differential.",
+          "pearl": "Avoid acute $\\beta$-blockers when signs of **low cardiac output** or **decompensated heart failure** are present — removing sympathetic drive can precipitate cardiogenic shock."
+        }
+      },
+      {
+        "id": "clinical-vignette.pharmacology-warfarin-vkorc1",
+        "type": "clinical-vignette",
+        "deck": "Clinical Vignette — Examples",
+        "tags": [
+          "medicine",
+          "pharmacology",
+          "usmle"
+        ],
+        "source": "Katzung Basic & Clinical Pharmacology, 16th ed.",
+        "fields": {
+          "specialty": "Pharmacology",
+          "patient": "71F with atrial fibrillation and INR 3.1 on oral anticoagulation",
+          "vitals": [
+            {
+              "label": "BP",
+              "value": "128/76 mmHg",
+              "flag": "normal"
+            },
+            {
+              "label": "HR",
+              "value": "82 bpm",
+              "flag": "normal"
+            },
+            {
+              "label": "RR",
+              "value": "16 /min",
+              "flag": "normal"
+            },
+            {
+              "label": "SpO₂",
+              "value": "98%",
+              "flag": "normal"
+            },
+            {
+              "label": "Temp",
+              "value": "36.7°C",
+              "flag": "normal"
+            }
+          ],
+          "stem": "A 71-year-old woman with persistent atrial fibrillation returns to the anticoagulation clinic 10 days after starting an oral vitamin K antagonist. She reports mild bruising on her forearms without mucosal or gastrointestinal bleeding. Laboratory studies show a normal platelet count, a normal activated partial thromboplastin time (aPTT), and a ==prolonged prothrombin time with an INR of 3.1==. Her medication impairs ==hepatic $\\gamma$-carboxylation of glutamate residues== on ==factors II, VII, IX, and X== as well as proteins C and S.",
+          "question": "Which hepatic enzyme is directly inhibited by warfarin?",
+          "clues": [
+            "During $\\gamma$-carboxylation of clotting factors, reduced vitamin K hydroquinone is oxidized to vitamin K epoxide.",
+            "Warfarin blocks the recycling enzyme that converts inactive vitamin K epoxide back to its active reduced form.",
+            "Polymorphisms in the gene encoding subunit 1 of this microsomal complex strongly influence maintenance warfarin dosing."
+          ],
+          "answer": "Vitamin K epoxide reductase",
+          "accepted": [
+            "VKORC1",
+            "VKOR",
+            "vitamin K epoxide reductase complex subunit 1",
+            "epoxide reductase"
+          ],
+          "mechanism": "Warfarin inhibits **vitamin K epoxide reductase** (VKORC1), preventing reduction of vitamin K epoxide back to vitamin K hydroquinone ($\\text{KH}_2$). Without $\\text{KH}_2$ as a cofactor for $\\gamma$-glutamyl carboxylase, the liver cannot carboxylate glutamate residues on **factors II, VII, IX, X** and **proteins C and S**, preventing $\\text{Ca}^{2+}$-dependent binding to platelet phospholipid membranes.",
+          "treatment": "Target an INR of **2.0–3.0** for nonvalvular atrial fibrillation. For mild supratherapeutic INR without bleeding, hold a dose or reduce maintenance dosing. For **life-threatening bleeding**, administer **4-factor prothrombin complex concentrate (4F-PCC)** plus **intravenous vitamin K** for rapid and sustained reversal.",
+          "differential": "- **Unfractionated heparin:** Activates antithrombin III to inhibit factors IIa and Xa; monitored primarily by aPTT.\n- **Direct oral anticoagulants (apixaban, rivaroxaban, dabigatran):** Directly inhibit factor Xa or thrombin without vitamin K cycling.\n- **Liver cirrhosis:** Impairs synthesis of nearly all clotting factors, prolonging both PT and aPTT.",
+          "pearl": "Because **protein C** has a shorter half-life than factor II, warfarin causes a transient **hypercoagulable window** at initiation — bridge with heparin in acute thrombosis or protein C deficiency to prevent warfarin-induced skin necrosis."
+        }
+      },
+      {
+        "id": "clinical-vignette.id-strep-pneumoniae-optochin",
+        "type": "clinical-vignette",
+        "deck": "Clinical Vignette — Examples",
+        "tags": [
+          "medicine",
+          "infectious-disease",
+          "microbiology",
+          "usmle"
+        ],
+        "source": "Murray Medical Microbiology, 9th ed.",
+        "fields": {
+          "specialty": "Infectious Disease",
+          "patient": "68M with lobar pneumonia, high fever, and rusty sputum",
+          "vitals": [
+            {
+              "label": "Temp",
+              "value": "39.2°C",
+              "flag": "high"
+            },
+            {
+              "label": "HR",
+              "value": "108 bpm",
+              "flag": "high"
+            },
+            {
+              "label": "RR",
+              "value": "28 /min",
+              "flag": "high"
+            },
+            {
+              "label": "BP",
+              "value": "114/70 mmHg",
+              "flag": "normal"
+            },
+            {
+              "label": "SpO₂",
+              "value": "91%",
+              "flag": "low"
+            }
+          ],
+          "stem": "A 68-year-old man with COPD presents with 2 days of abrupt shaking chills, right-sided pleuritic chest pain, and ==cough productive of rusty-colored sputum==. Auscultation reveals bronchial breath sounds, dullness to percussion, and egophony over the right lower lung field. Chest radiography confirms right lower lobe consolidation. Sputum Gram stain shows ==lancet-shaped Gram-positive diplococci==, and blood agar grows ==$\\alpha$-hemolytic, catalase-negative colonies==.",
+          "question": "Which laboratory test distinguishes this organism from viridans group streptococci?",
+          "clues": [
+            "Both *Streptococcus pneumoniae* and viridans streptococci are catalase-negative and produce greenish $\\alpha$-hemolysis on blood agar.",
+            "Think of the classic mnemonic: *Streptococcus pneumoniae* is sensitive to ethylhydrocupreine and lyses in bile salts.",
+            "Viridans streptococci are resistant to this reagent and do not dissolve in sodium deoxycholate."
+          ],
+          "choices": [
+            {
+              "text": "Optochin sensitivity and bile solubility",
+              "correct": true,
+              "why": "*Streptococcus pneumoniae* is optochin-sensitive and bile-soluble (bile salts activate its autolysin LytA), whereas viridans streptococci are optochin-resistant and bile-insoluble."
+            },
+            {
+              "text": "Bacitracin sensitivity and PYR positivity",
+              "why": "Bacitracin sensitivity and PYR positivity identify *Streptococcus pyogenes* (Group A), which is $\\beta$-hemolytic rather than $\\alpha$-hemolytic."
+            },
+            {
+              "text": "Positive catalase test with coagulase activity",
+              "why": "Catalase and coagulase positivity identify *Staphylococcus aureus* (Gram-positive cocci in grape-like clusters), not catalase-negative diplococci."
+            },
+            {
+              "text": "Growth in $6.5\\%$ $\\text{NaCl}$ broth and bile-esculin hydrolysis",
+              "why": "Salt tolerance and bile-esculin positivity identify *Enterococcus* species, which are typically $\\gamma$-hemolytic and optochin-resistant."
+            }
+          ],
+          "answer": "Optochin sensitivity and bile solubility",
+          "mechanism": "*Streptococcus pneumoniae* relies on its **polysaccharide capsule** as its chief virulence factor to resist opsonophagocytosis; unencapsulated strains are avirulent. In the microbiology lab, **optochin** inhibits its membrane $\\text{F}_0\\text{F}_1$-ATPase, and **bile salts** activate its cell-wall autolysin (LytA), causing rapid colony lysis.",
+          "treatment": "For hospitalized non-ICU community-acquired pneumonia, treat empirically with a **$\\beta$-lactam plus a macrolide** (e.g. ceftriaxone + azithromycin) or a **respiratory fluoroquinolone**. Prevent future invasive disease with pneumococcal conjugate vaccination (PCV20/PCV21) in older adults and asplenic patients.",
+          "differential": "- **Viridans streptococci:** $\\alpha$-hemolytic oral flora causing subacute endocarditis; optochin-resistant and bile-insoluble.\n- ***Klebsiella pneumoniae*:** Encapsulated Gram-negative rod causing currant-jelly sputum and upper-lobe cavitation in alcohol use disorder.\n- ***Legionella pneumophila*:** Atypical pneumonia with hyponatremia, diarrhea, and poor Gram stain visualization.",
+          "pearl": "Remember **OVRPS** — **O**ptochin: **V**iridans is **R**esistant, **P**neumoniae is **S**ensitive. Asplenic patients face fulminant sepsis from encapsulated *S. pneumoniae*."
+        }
+      },
+      {
+        "id": "clinical-vignette.endocrinology-dka-anion-gap",
+        "type": "clinical-vignette",
+        "deck": "Clinical Vignette — Examples",
+        "tags": [
+          "medicine",
+          "endocrinology",
+          "usmle"
+        ],
+        "source": "ADA Standards of Care in Diabetes — Hyperglycemic Crises, 2024",
+        "fields": {
+          "specialty": "Endocrinology",
+          "patient": "22F with type 1 diabetes, vomiting, and Kussmaul respirations",
+          "vitals": [
+            {
+              "label": "BP",
+              "value": "94/58 mmHg",
+              "flag": "low"
+            },
+            {
+              "label": "HR",
+              "value": "118 bpm",
+              "flag": "high"
+            },
+            {
+              "label": "RR",
+              "value": "30 /min",
+              "flag": "high"
+            },
+            {
+              "label": "Temp",
+              "value": "37.3°C",
+              "flag": "normal"
+            },
+            {
+              "label": "SpO₂",
+              "value": "99%",
+              "flag": "normal"
+            }
+          ],
+          "stem": "A 22-year-old woman with type 1 diabetes mellitus is brought to the emergency department after 2 days of nausea, diffuse abdominal pain, and vomiting following a viral illness during which she skipped basal insulin doses. Examination shows dry mucous membranes, a ==fruity odor on her breath==, and ==deep, rapid Kussmaul respirations==. Laboratory results show serum glucose $486\\text{ mg/dL}$, $\\text{Na}^+ = 132\\text{ mEq/L}$, $\\text{Cl}^- = 94\\text{ mEq/L}$, ==$\\text{HCO}_3^- = 10\\text{ mEq/L}$==, $\\text{K}^+ = 5.3\\text{ mEq/L}$, arterial pH $7.18$, and markedly elevated serum $\\beta$-hydroxybutyrate.",
+          "question": "What is the most likely diagnosis?",
+          "clues": [
+            "Compute the serum anion gap: $\\text{AG} = [\\text{Na}^+] - ([\\text{Cl}^-] + [\\text{HCO}_3^-]) = 132 - (94 + 10) = 28\\text{ mEq/L}$.",
+            "Absolute insulin deficiency coupled with elevated glucagon drives unrestrained lipolysis and hepatic ketogenesis.",
+            "Accumulating acetoacetate and $\\beta$-hydroxybutyrate produce a high anion gap metabolic acidosis with respiratory compensation."
+          ],
+          "answer": "Diabetic ketoacidosis",
+          "accepted": [
+            "DKA",
+            "diabetic ketoacidosis (DKA)"
+          ],
+          "mechanism": "Absolute insulin deficiency and counter-regulatory hormone excess (glucagon, catecholamines, cortisol) activate hormone-sensitive lipase, flooding hepatic mitochondria with free fatty acids converted into **acetoacetate** and **$\\beta$-hydroxybutyrate**. These ketoacids consume bicarbonate and produce a high anion gap metabolic acidosis:\n\n$$\\text{AG} = [\\text{Na}^+] - ([\\text{Cl}^-] + [\\text{HCO}_3^-]) = 132 - (94 + 10) = 28\\text{ mEq/L}$$\n\nRespiratory compensation drives deep Kussmaul breathing to blow off $\\text{CO}_2$ (Winter's expected $P\\text{CO}_2 = 1.5 \\times 10 + 8 \\pm 2 = 23 \\pm 2\\text{ mmHg}$).",
+          "treatment": "Begin immediately with **isotonic IV fluids ($0.9\\%$ $\\text{NaCl}$)**, **continuous IV regular insulin**, and **careful potassium repletion** once serum $\\text{K}^+ < 5.2\\text{ mEq/L}$ and urine output is confirmed (hold insulin if $\\text{K}^+ < 3.3\\text{ mEq/L}$). Add dextrose when glucose reaches $\\le 200\\text{–}250\\text{ mg/dL}$ and continue IV insulin until the **anion gap closes**.",
+          "differential": "- **Hyperosmolar hyperglycemic state (HHS):** Severe hyperglycemia ($> 600\\text{ mg/dL}$) and hyperosmolality in type 2 diabetes without significant ketoacidosis.\n- **Alcoholic ketoacidosis:** High anion gap ketoacidosis with normal or low serum glucose.\n- **Toxic alcohol ingestion (methanol/ethylene glycol):** High anion gap acidosis with an elevated osmolar gap and negative serum ketones.",
+          "pearl": "Even when initial serum $\\text{K}^+$ appears normal or elevated due to acidemia and insulin lack, **total body potassium is severely depleted** from osmotic diuresis — insulin rapidly drives $\\text{K}^+$ intracellularly."
+        }
+      },
+      {
+        "id": "clinical-vignette.neurology-myasthenia-gravis-achr",
+        "type": "clinical-vignette",
+        "deck": "Clinical Vignette — Examples",
+        "tags": [
+          "medicine",
+          "neurology",
+          "usmle"
+        ],
+        "source": "Adams and Victor's Principles of Neurology, 12th ed.",
+        "fields": {
+          "specialty": "Neurology",
+          "patient": "34F with fluctuating evening diplopia, ptosis, and proximal weakness",
+          "vitals": [
+            {
+              "label": "BP",
+              "value": "116/72 mmHg",
+              "flag": "normal"
+            },
+            {
+              "label": "HR",
+              "value": "76 bpm",
+              "flag": "normal"
+            },
+            {
+              "label": "RR",
+              "value": "16 /min",
+              "flag": "normal"
+            },
+            {
+              "label": "SpO₂",
+              "value": "99%",
+              "flag": "normal"
+            },
+            {
+              "label": "Temp",
+              "value": "36.8°C",
+              "flag": "normal"
+            }
+          ],
+          "stem": "A 34-year-old woman presents with a 3-month history of ==fluctuating horizontal diplopia and drooping eyelids== that are minimal on waking and worsen reliably each evening. She also notes fatigue when chewing tough food and climbing stairs. Neurological examination shows asymmetric bilateral ptosis that worsens with 45 seconds of sustained upward gaze, ==normal pupillary light reflexes==, intact sensation, and preserved deep tendon reflexes. Applying a ==cold ice pack over the closed right eyelid for 2 minutes produces transient resolution of ptosis==.",
+          "question": "What is the primary molecular target of the pathogenic IgG autoantibodies in this disorder?",
+          "clues": [
+            "Fatigable ocular and bulbar weakness with preserved pupils and reflexes localizes to the postsynaptic neuromuscular junction.",
+            "Cold inhibits acetylcholinesterase, prolonging acetylcholine dwell time at the motor end plate and explaining the positive ice-pack test.",
+            "In roughly 85% of generalized cases, autoantibodies bind the postsynaptic ligand-gated ion channel on skeletal muscle."
+          ],
+          "answer": "Acetylcholine receptor",
+          "accepted": [
+            "nicotinic acetylcholine receptor",
+            "AChR",
+            "nAChR",
+            "postsynaptic acetylcholine receptor",
+            "nicotinic AChR",
+            "acetylcholine receptors"
+          ],
+          "mechanism": "In myasthenia gravis, IgG autoantibodies against the **postsynaptic nicotinic acetylcholine receptor (nAChR)** at the neuromuscular junction cause receptor cross-linking, accelerated internalization, direct ligand blockade, and complement-mediated destruction of motor end-plate folds. Repetitive nerve stimulation depletes presynaptic ACh vesicles against a reduced safety factor, producing a **decremental compound muscle action potential**.",
+          "treatment": "First-line symptomatic therapy is **pyridostigmine** (an acetylcholinesterase inhibitor). Moderate-to-severe disease requires immunosuppression (corticosteroids, azathioprine, mycophenolate) and **chest CT to evaluate for thymoma** (thymectomy improves generalized AChR-positive disease). Treat **myasthenic crisis** with airway monitoring (forced vital capacity / negative inspiratory force) plus **IVIG or plasmapheresis**.",
+          "differential": "- **Lambert-Eaton myasthenic syndrome (LEMS):** Presynaptic voltage-gated $\\text{Ca}^{2+}$ channel antibodies; proximal weakness *improves* with repetitive use, reflexes are diminished, and autonomic symptoms occur.\n- **Botulism:** Descending paralysis with *fixed dilated pupils* and impaired presynaptic ACh release.\n- **Oculomotor (CN III) palsy:** Unilateral ptosis with down-and-out gaze and often pupillary involvement if compressive.",
+          "pearl": "Avoid **aminoglycosides, fluoroquinolones, macrolides, $\\beta$-blockers, and magnesium** in myasthenia gravis — they impair neuromuscular transmission and can trigger respiratory crisis."
+        }
+      },
+      {
+        "id": "clinical-vignette.nephrology-loop-diuretic-nkcc2",
+        "type": "clinical-vignette",
+        "deck": "Clinical Vignette — Examples",
+        "tags": [
+          "medicine",
+          "nephrology",
+          "pharmacology",
+          "usmle"
+        ],
+        "source": "Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th ed.",
+        "fields": {
+          "specialty": "Nephrology",
+          "patient": "72F with decompensated HFrEF developing hypokalemic alkalosis after IV diuresis",
+          "vitals": [
+            {
+              "label": "BP",
+              "value": "108/66 mmHg",
+              "flag": "normal"
+            },
+            {
+              "label": "HR",
+              "value": "94 bpm",
+              "flag": "normal"
+            },
+            {
+              "label": "RR",
+              "value": "22 /min",
+              "flag": "high"
+            },
+            {
+              "label": "SpO₂",
+              "value": "94%",
+              "flag": "low"
+            },
+            {
+              "label": "Temp",
+              "value": "36.6°C",
+              "flag": "normal"
+            }
+          ],
+          "stem": "A 72-year-old woman with heart failure with reduced ejection fraction ($\\text{LVEF} = 30\\%$) is admitted with worsening orthopnea, bibasilar crackles, elevated jugular venous pressure, and ==$3+$ bilateral pitting ankle edema==. She receives ==intravenous furosemide== and produces $2.8\\text{ L}$ of urine over 24 hours with marked symptomatic relief. Follow-up chemistries show ==$\\text{K}^+ = 3.0\\text{ mEq/L}$, $\\text{HCO}_3^- = 31\\text{ mEq/L}$==, and serum $\\text{Ca}^{2+} = 8.3\\text{ mg/dL}$.",
+          "question": "Which nephron segment and ion transporter are directly inhibited by furosemide?",
+          "clues": [
+            "Furosemide is a sulfonamide loop diuretic that abolishes the medullary corticomedullary osmotic gradient.",
+            "Blocking luminal ion uptake in this segment eliminates the lumen-positive transepithelial voltage needed for paracellular $\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$ reabsorption.",
+            "Its electroneutral apical cotransporter moves one $\\text{Na}^+$, one $\\text{K}^+$, and two $\\text{Cl}^-$ ions."
+          ],
+          "choices": [
+            {
+              "text": "Thick ascending limb of Henle — $\\text{Na}^+/\\text{K}^+/2\\text{Cl}^-$ (NKCC2) cotransporter",
+              "correct": true,
+              "why": "Furosemide inhibits the luminal NKCC2 cotransporter in the thick ascending limb, abolishing lumen-positive paracellular $\\text{Ca}^{2+}$/$\\text{Mg}^{2+}$ reabsorption and driving distal $\\text{K}^+$ and $\\text{H}^+$ wasting."
+            },
+            {
+              "text": "Early distal convoluted tubule — $\\text{Na}^+/\\text{Cl}^-$ (NCC) cotransporter",
+              "why": "That is the target of thiazide diuretics (e.g. hydrochlorothiazide, chlorthalidone), which *increase* $\\text{Ca}^{2+}$ reabsorption rather than causing calciuria."
+            },
+            {
+              "text": "Proximal convoluted tubule — luminal carbonic anhydrase",
+              "why": "That is the target of acetazolamide, which causes $\\text{HCO}_3^-$ wasting and a normal anion gap metabolic *acidosis*, not metabolic alkalosis."
+            },
+            {
+              "text": "Cortical collecting duct — epithelial $\\text{Na}^+$ channel (ENaC)",
+              "why": "That is the target of amiloride and triamterene, potassium-sparing diuretics that cause *hyperkalemia* rather than hypokalemia."
+            }
+          ],
+          "answer": "Thick ascending limb of Henle — $\\text{Na}^+/\\text{K}^+/2\\text{Cl}^-$ (NKCC2) cotransporter",
+          "mechanism": "Furosemide is secreted into the proximal tubule via organic anion transporters and blocks the apical **$\\text{Na}^+/\\text{K}^+/2\\text{Cl}^-$ (NKCC2) cotransporter** in the **thick ascending limb of the loop of Henle**. Inhibiting NKCC2 collapses the lumen-positive electrical potential (causing urinary $\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$ loss), impairs medullary concentrating ability, and increases distal $\\text{Na}^+$ delivery plus aldosterone activation — producing **hypokalemic contraction metabolic alkalosis**.",
+          "treatment": "Continue titrated loop diuresis to achieve euvolemia in acute decompensated heart failure while monitoring daily weights, renal function, and electrolytes. Replete **potassium** and **magnesium**, and optimize guideline-directed medical therapy (ARNI/ACEi, $\\beta$-blocker, MRA, SGLT2 inhibitor) once stabilized.",
+          "differential": "- **Bartter syndrome:** Inherited loss-of-function of thick ascending limb NKCC2/ROMK/ClC-Kb mimicking chronic loop diuretic use (normotensive, hypercalciuria).\n- **Gitelman syndrome:** Inherited loss-of-function of distal NCC mimicking thiazide use (hypocalciuria, severe hypomagnesemia).\n- **NSAID-blunted diuresis:** NSAIDs inhibit renal prostaglandin synthesis, blunting loop diuretic efficacy.",
+          "pearl": "**Loops Lose Calcium; Thiazides Retain Calcium.** High-dose IV loop diuretics also carry a dose-dependent risk of **ototoxicity** via NKCC1 inhibition in the stria vascularis of the inner ear."
+        }
+      },
+      {
+        "id": "clinical-vignette.pulmonology-pe-wells-ddimer",
+        "type": "clinical-vignette",
+        "deck": "Clinical Vignette — Examples",
+        "tags": [
+          "medicine",
+          "pulmonology",
+          "usmle"
+        ],
+        "source": "ESC Guidelines on Acute Pulmonary Embolism; Wells et al., Thromb Haemost 2000",
+        "fields": {
+          "specialty": "Pulmonology",
+          "patient": "54M 8 days post-knee arthroplasty with acute pleuritic chest pain and hypoxemia",
+          "vitals": [
+            {
+              "label": "HR",
+              "value": "112 bpm",
+              "flag": "high"
+            },
+            {
+              "label": "RR",
+              "value": "26 /min",
+              "flag": "high"
+            },
+            {
+              "label": "SpO₂",
+              "value": "90%",
+              "flag": "low"
+            },
+            {
+              "label": "BP",
+              "value": "118/74 mmHg",
+              "flag": "normal"
+            },
+            {
+              "label": "Temp",
+              "value": "37.4°C",
+              "flag": "normal"
+            }
+          ],
+          "stem": "A 54-year-old man presents 8 days after ==right total knee arthroplasty== with sudden-onset right-sided pleuritic chest pain and dyspnea. On examination, his lungs are clear to auscultation, but his ==right calf is swollen $4\\text{ cm}$ wider than the left== with tenderness along the deep venous system. ECG shows sinus tachycardia without ischemic changes. Serum creatinine is $0.9\\text{ mg/dL}$ ($\\text{eGFR} = 88\\text{ mL/min}/1.73\\text{ m}^2$), and he is ==hemodynamically stable==.",
+          "question": "Given this patient's high pretest probability (Wells score $> 4$), what is the most appropriate next diagnostic step?",
+          "clues": [
+            "Tally the Wells score: DVT signs ($+3$), PE most likely ($+3$), $\\text{HR} > 100$ ($+1.5$), recent surgery ($+1.5$) $= 9.0$ (PE likely).",
+            "D-dimer has high sensitivity but low specificity — it is only used to *rule out* PE when pretest probability is low or unlikely ($\\le 4$), and it is routinely elevated postoperatively.",
+            "The patient is hemodynamically stable with normal renal function and no contrast allergy."
+          ],
+          "choices": [
+            {
+              "text": "CT pulmonary angiography directly without waiting for a D-dimer",
+              "correct": true,
+              "why": "With Wells score $> 4$ (PE likely), a negative D-dimer cannot safely exclude PE and a postoperative D-dimer is almost always elevated; proceed directly to CT pulmonary angiography."
+            },
+            {
+              "text": "Serum D-dimer assay first to rule out thromboembolism before imaging",
+              "why": "D-dimer is reserved for low/unlikely pretest probability (Wells $\\le 4$); ordering it here delays definitive diagnosis and adds no rule-out value."
+            },
+            {
+              "text": "Ventilation-perfusion ($\\text{V/Q}$) scan as the initial test in a patient with normal renal function",
+              "why": "A $\\text{V/Q}$ scan is reserved for patients with severe contrast allergy, advanced renal insufficiency, or selected pregnancy scenarios — not routine stable patients with normal eGFR."
+            },
+            {
+              "text": "Transthoracic echocardiogram to establish the diagnosis before ordering chest imaging",
+              "why": "Bedside echo assesses RV strain in hemodynamically unstable (massive) PE when the patient cannot be transported to CT, but it cannot definitively exclude or confirm PE in a stable patient."
+            }
+          ],
+          "answer": "CT pulmonary angiography directly without waiting for a D-dimer",
+          "mechanism": "Thrombi originating in the deep veins of the lower extremity embolize to the pulmonary arterial tree, creating **alveolar dead space** (ventilated but unperfused units), acute **$\\text{V/Q}$ mismatch** with hypoxemia, and an abrupt rise in pulmonary vascular resistance. Under Bayesian diagnostic testing, when pretest probability is high (Wells $> 4$), even a sensitive screening test like D-dimer leaves an unacceptably high post-test probability of PE.",
+          "treatment": "In **high clinical suspicion** without contraindications to anticoagulation, start **empiric anticoagulation** (LMWH, UFH, or DOAC) promptly while obtaining **CT pulmonary angiography** — do not wait if imaging is delayed. Reserve systemic thrombolysis for **massive (high-risk) PE** with persistent hypotension or shock.",
+          "differential": "- **Acute coronary syndrome:** Chest pressure with ischemic ECG changes and elevated troponin; less commonly linked to acute unilateral calf swelling.\n- **Pneumothorax:** Sudden pleuritic pain and dyspnea with *absent breath sounds* and hyperresonance on the affected hemithorax.\n- **Fat embolism syndrome:** Typically occurs 24–72 hours after long-bone fracture with hypoxemia, neurologic changes, and petechial rash.",
+          "pearl": "Apply the two-tier Wells rule: **Wells $\\le 4$ (PE unlikely) $\\rightarrow$ D-dimer**; **Wells $> 4$ (PE likely) $\\rightarrow$ straight to CT pulmonary angiography** (and empiric anticoagulation if bleeding risk is low)."
+        }
+      },
+      {
+        "id": "clinical-vignette.hematology-b12-methylmalonic-acid",
+        "type": "clinical-vignette",
+        "deck": "Clinical Vignette — Examples",
+        "tags": [
+          "medicine",
+          "hematology",
+          "usmle"
+        ],
+        "source": "Hoffbrand's Essential Haematology, 8th ed.",
+        "fields": {
+          "specialty": "Hematology",
+          "patient": "66M vegan with macrocytic anemia and impaired lower-extremity vibration sense",
+          "vitals": [
+            {
+              "label": "BP",
+              "value": "122/74 mmHg",
+              "flag": "normal"
+            },
+            {
+              "label": "HR",
+              "value": "88 bpm",
+              "flag": "normal"
+            },
+            {
+              "label": "RR",
+              "value": "16 /min",
+              "flag": "normal"
+            },
+            {
+              "label": "SpO₂",
+              "value": "98%",
+              "flag": "normal"
+            },
+            {
+              "label": "Temp",
+              "value": "36.7°C",
+              "flag": "normal"
+            }
+          ],
+          "stem": "A 66-year-old man who has followed a ==strict vegan diet without supplementation for 5 years== presents with 6 months of progressive fatigue, a smooth tender tongue, and tingling in both feet. Neurological examination reveals ==symmetric loss of vibration and proprioception at both ankles== with a positive Romberg sign. Laboratory testing shows hemoglobin $8.9\\text{ g/dL}$, ==$\\text{MCV} = 114\\text{ fL}$==, mild indirect hyperbilirubinemia, and a peripheral blood smear showing macro-ovalocytes and hypersegmented neutrophils.",
+          "question": "Which elevated serum metabolite distinguishes vitamin $\\text{B}_{12}$ deficiency from folate deficiency?",
+          "clues": [
+            "Both vitamin $\\text{B}_{12}$ and folate deficiency impair DNA synthesis, producing megaloblastic anemia and elevated serum homocysteine.",
+            "Only vitamin $\\text{B}_{12}$ serves as a cofactor for mitochondrial methylmalonyl-CoA mutase.",
+            "Accumulation of this odd-chain fatty acid intermediate disrupts myelin synthesis in the dorsal columns and lateral corticospinal tracts."
+          ],
+          "answer": "Methylmalonic acid",
+          "accepted": [
+            "MMA",
+            "methylmalonate"
+          ],
+          "mechanism": "Vitamin $\\text{B}_{12}$ (cobalamin) is required for two enzymatic reactions: (1) **methionine synthase** (shared with folate, converting homocysteine to methionine) and (2) **methylmalonyl-CoA mutase** (unique to $\\text{B}_{12}$, converting L-methylmalonyl-CoA to succinyl-CoA). Consequently, both deficiencies raise **homocysteine**, whereas only vitamin $\\text{B}_{12}$ deficiency elevates **methylmalonic acid (MMA)** and causes **subacute combined degeneration** of the dorsal columns and lateral corticospinal tracts.",
+          "treatment": "Administer **vitamin $\\text{B}_{12}$ replacement** (intramuscular cyanocobalamin initially when neurologic deficits are present, or high-dose oral $\\text{B}_{12}$ in dietary deficiency) and counsel on ongoing supplementation. Never treat an uninvestigated megaloblastic anemia with **folate alone**, which can correct the hematologic indices while allowing irreversible neurologic injury to progress.",
+          "differential": "- **Folate deficiency:** Megaloblastic anemia with elevated homocysteine, *normal* MMA, and *no* subacute combined degeneration.\n- **Copper deficiency:** Can mimic $\\text{B}_{12}$ myeloneuropathy with anemia and neutropenia (often after bariatric surgery or excess zinc intake).\n- **Tabes dorsalis (neurosyphilis):** Dorsal column loss with positive Romberg and Argyll Robertson pupils, without megaloblastic anemia.",
+          "pearl": "**Folate deficiency:** $\\uparrow$ Homocysteine, **normal MMA**. **Vitamin $\\text{B}_{12}$ deficiency:** $\\uparrow$ Homocysteine, **$\\uparrow$ MMA** + dorsal column / lateral corticospinal tract neuropathy."
+        }
+      }
+    ]
+  }
+}

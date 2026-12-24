@@ -1,0 +1,591 @@
+{
+  "etudeMarket": 1,
+  "kind": "type",
+  "id": "verb-conjugation",
+  "name": "Verb Conjugation",
+  "description": "Drill verb conjugations across languages with a language-aware accent strip, forgiving diacritic and infinitive retries, character-level diffing, and a full 6-person paradigm matrix.\n\nEach card shows the infinitive, English gloss, target pronoun, and optional context sentence with an inline blank. A centered, language-aware accent bar inserts diacritics for Spanish, French, German, Portuguese, or Italian at the caret (falling back to a universal 16-key set for other languages) and hides automatically when Etude's mobile docked input takes over. Typing the un-conjugated infinitive or missing an accent mark or ß/ss spelling triggers a soft retry hint without revealing the answer.\n\nAfter grading, wrong answers display a character-level diff above the intact canonical form, followed by the stem-change pattern, a 6-person booktabs paradigm table highlighting the tested row, and a concise grammar note. Author cards with infinitive, meaning, language, tense, person, and private answer, plus optional sentence, gender, accepted alternates, stemChange, paradigm rows, and explanation markdown.",
+  "author": "Joao Henrique Costa Araujo",
+  "tags": [
+    "languages",
+    "verbs",
+    "conjugation",
+    "grammar",
+    "spanish",
+    "french",
+    "german"
+  ],
+  "version": "1",
+  "updated": "2026-12-23",
+  "content": {
+    "etude": "pack/1",
+    "name": "Verb Conjugation",
+    "decks": [
+      {
+        "name": "Verb Conjugation — Examples",
+        "description": "Eight core irregular, stem-changing, and agreement conjugations across Spanish, French, and German."
+      }
+    ],
+    "types": [
+      {
+        "id": "verb-conjugation",
+        "name": "Verb Conjugation",
+        "description": "Drill verb conjugations across languages with an inline accent strip, forgiving diacritic/infinitive retries, character-level diffing, and a full 6-person paradigm matrix.",
+        "titleField": "infinitive",
+        "fields": [
+          {
+            "name": "infinitive",
+            "kind": "text",
+            "required": true,
+            "label": "Infinitive",
+            "description": "Dictionary form of the verb (e.g. tener, aller, sprechen)."
+          },
+          {
+            "name": "meaning",
+            "kind": "text",
+            "required": true,
+            "label": "Meaning",
+            "description": "Concise English gloss of the infinitive (e.g. to have, to go)."
+          },
+          {
+            "name": "language",
+            "kind": "text",
+            "required": true,
+            "label": "Language",
+            "description": "Target language (e.g. Spanish, French, German)."
+          },
+          {
+            "name": "tense",
+            "kind": "text",
+            "required": true,
+            "label": "Tense & mood",
+            "description": "Target tense or mood (e.g. Preterite, Present Subjunctive, Passé Composé, Präteritum)."
+          },
+          {
+            "name": "person",
+            "kind": "text",
+            "required": true,
+            "label": "Person / pronoun",
+            "description": "Target grammatical subject (e.g. nosotros, elle, du)."
+          },
+          {
+            "name": "sentence",
+            "kind": "text",
+            "label": "Context sentence",
+            "description": "Optional example sentence with ___ marking the verb blank."
+          },
+          {
+            "name": "gender",
+            "kind": "text",
+            "label": "Gender / agreement",
+            "description": "Optional gender or agreement cue (e.g. feminine · elle, masculine · der). Hidden when empty."
+          },
+          {
+            "name": "answer",
+            "kind": "text",
+            "required": true,
+            "private": true,
+            "label": "Answer",
+            "description": "Canonical conjugated verb form (diacritics required)."
+          },
+          {
+            "name": "accepted",
+            "kind": "list",
+            "private": true,
+            "label": "Also accepted",
+            "description": "Optional alternate accepted forms."
+          },
+          {
+            "name": "stemChange",
+            "kind": "text",
+            "private": true,
+            "label": "Stem change / rule",
+            "description": "Concise morphological pattern (e.g. irregular stem: tuv-, o → ue)."
+          },
+          {
+            "name": "paradigm",
+            "kind": "json",
+            "private": true,
+            "label": "6-person paradigm",
+            "description": "Array of 6 rows: [{\"person\":\"yo\",\"form\":\"tuve\",\"irregular\":true}, ...]."
+          },
+          {
+            "name": "explanation",
+            "kind": "markdown",
+            "private": true,
+            "label": "Explanation",
+            "description": "Concise 1–2 sentence grammar note revealed after grading."
+          }
+        ],
+        "grader": {
+          "kind": "script",
+          "code": "const MAX_DIFF_LEN = 120;\n\nfunction cleanInput(s) {\n  return String(s ?? \"\")\n    .normalize(\"NFC\")\n    .replace(/[\\u2018\\u2019\\u02bc]/g, \"'\")\n    .trim()\n    .replace(/\\s+/g, \" \")\n    .replace(/[.!?;:,]+$/u, \"\")\n    .trim();\n}\n\nfunction normStrict(s) {\n  return cleanInput(s).toLowerCase();\n}\n\nfunction stripDiacritics(s) {\n  return normStrict(s)\n    .normalize(\"NFD\")\n    .replace(/[\\u0300-\\u036f]/g, \"\");\n}\n\nfunction normBare(s) {\n  return stripDiacritics(s).replace(/ß/g, \"ss\");\n}\n\nfunction computeDiff(givenRaw, expectedRaw) {\n  const a = [...cleanInput(givenRaw)];\n  const b = [...cleanInput(expectedRaw)];\n  const m = a.length;\n  const n = b.length;\n  if (m > MAX_DIFF_LEN || n > MAX_DIFF_LEN) return [];\n\n  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));\n  for (let i = 0; i <= m; i++) dp[i][0] = i;\n  for (let j = 0; j <= n; j++) dp[0][j] = j;\n\n  for (let i = 1; i <= m; i++) {\n    const ai = a[i - 1].toLowerCase();\n    for (let j = 1; j <= n; j++) {\n      if (ai === b[j - 1].toLowerCase()) {\n        dp[i][j] = dp[i - 1][j - 1];\n      } else {\n        dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n\n  // Backtrace builds in reverse: prefer eq, then ins, then del so final reversed\n  // order places struck-through del characters before expected ins characters.\n  const rev = [];\n  let i = m;\n  let j = n;\n  while (i > 0 || j > 0) {\n    if (i > 0 && j > 0 && a[i - 1].toLowerCase() === b[j - 1].toLowerCase() && dp[i][j] === dp[i - 1][j - 1]) {\n      rev.push({ op: \"eq\", ch: b[j - 1] });\n      i--;\n      j--;\n    } else if (j > 0 && dp[i][j] === dp[i][j - 1] + 1) {\n      rev.push({ op: \"ins\", ch: b[j - 1] });\n      j--;\n    } else {\n      rev.push({ op: \"del\", ch: a[i - 1] });\n      i--;\n    }\n  }\n\n  return rev.reverse();\n}\n\nconst given = String(answer ?? \"\");\nconst givenTrimmed = given.trim();\nconst givenStrict = normStrict(given);\nconst expected = String(key?.answer ?? \"\").trim();\nconst accepted = Array.isArray(key?.accepted) ? key.accepted : [];\nconst targets = [expected, ...accepted].map((s) => String(s ?? \"\").trim()).filter(Boolean);\n\n// 1. Empty submission -> score 0 (reveal), never retry.\nif (givenStrict === \"\") {\n  return {\n    score: 0,\n    details: {\n      empty: true,\n      given: \"\",\n      expected,\n      diff: [],\n    },\n  };\n}\n\n// 2. Exact normalized match (diacritic-strict, apostrophe/case/whitespace/trailing-punct tolerant).\nconst exactMatch = targets.find((t) => normStrict(t) === givenStrict);\nif (exactMatch !== undefined) {\n  return {\n    score: 1,\n    details: {\n      empty: false,\n      given: givenTrimmed,\n      expected,\n      matched: exactMatch,\n    },\n  };\n}\n\n// 3. Infinitive slip soft-fail retry (guarded when target itself equals infinitive).\nconst inf = String(view?.infinitive ?? \"\").trim();\nif (inf !== \"\" && !targets.some((t) => normBare(t) === normBare(inf))) {\n  if (givenStrict === normStrict(inf) || normBare(given) === normBare(inf)) {\n    const person = String(view?.person ?? \"\").trim() || \"the target person\";\n    return {\n      retry: `That's the infinitive — conjugate it for ${person}.`,\n    };\n  }\n}\n\n// 4. Diacritic or ß/ss soft-fail retry.\nconst bareMatch = targets.find((t) => normBare(t) === normBare(given));\nif (bareMatch !== undefined) {\n  const givenNoAcc = stripDiacritics(given);\n  const targetNoAcc = stripDiacritics(bareMatch);\n  if (givenNoAcc !== targetNoAcc && givenNoAcc.replace(/ß/g, \"ss\") === targetNoAcc.replace(/ß/g, \"ss\")) {\n    return {\n      retry: \"Almost — check ß vs. ss spelling.\",\n    };\n  }\n  return {\n    retry: \"Check the accent mark — same letters, different stress or diacritic.\",\n  };\n}\n\n// 5. Wrong conjugation -> score 0 with deterministic character-level edit diff.\nreturn {\n  score: 0,\n  details: {\n    empty: false,\n    given: givenTrimmed,\n    expected,\n    diff: computeDiff(givenTrimmed, expected),\n  },\n};\n"
+        },
+        "prepare": "const str = (v) => String(v ?? \"\").trim();\n\nconst view = {\n  infinitive: str(fields.infinitive),\n  meaning: str(fields.meaning),\n  language: str(fields.language),\n  tense: str(fields.tense),\n  person: str(fields.person),\n  sentence: str(fields.sentence),\n  gender: str(fields.gender),\n};\n\nconst accepted = Array.isArray(fields.accepted)\n  ? fields.accepted.map(str).filter(Boolean)\n  : typeof fields.accepted === \"string\" && fields.accepted.trim()\n    ? [fields.accepted.trim()]\n    : [];\n\nconst rawParadigm = Array.isArray(fields.paradigm) ? fields.paradigm : [];\nconst paradigm = rawParadigm\n  .filter((row) => row && typeof row === \"object\")\n  .map((row) => ({\n    person: str(row.person),\n    form: str(row.form),\n    irregular: Boolean(row.irregular),\n  }))\n  .filter((row) => row.person || row.form);\n\nconst key = {\n  answer: str(fields.answer),\n  accepted,\n  stemChange: str(fields.stemChange),\n  paradigm,\n  explanation: typeof fields.explanation === \"string\" ? fields.explanation : \"\",\n};\n\nconst conceal = [key.answer, ...key.accepted].filter(Boolean);\n\nreturn { view, key, retry: { conceal } };\n",
+        "demo": "return String(key?.answer ?? \"\");\n",
+        "template": {
+          "html": "<div class=\"vc-shell\">\n  <div class=\"vc-meta\" data-morph=\"unit\">\n    <span class=\"vc-lang-tense\">{{language}}<span class=\"vc-sep\" aria-hidden=\"true\">·</span>{{tense}}</span>\n    {{#gender}}<span class=\"vc-gender\">{{gender}}</span>{{/gender}}\n  </div>\n\n  <div class=\"vc-head\" data-morph=\"unit\">\n    <div class=\"vc-infinitive\">{{infinitive}}</div>\n    <div class=\"vc-meaning\">{{meaning}}</div>\n  </div>\n\n  <div class=\"vc-target\" data-morph=\"atom\">\n    <span class=\"vc-sr\">Conjugate for </span><span class=\"vc-person\">{{person}}</span>\n  </div>\n\n  {{#sentence}}<p class=\"vc-sentence\" id=\"sentence\" data-morph=\"unit\"></p>{{/sentence}}\n\n  <div class=\"vc-field only-answer\">\n    <input\n      class=\"e-input\"\n      id=\"answer\"\n      type=\"text\"\n      autocomplete=\"off\"\n      autocapitalize=\"off\"\n      autocorrect=\"off\"\n      spellcheck=\"false\"\n      enterkeyhint=\"done\"\n      placeholder=\"Type conjugation…\"\n      aria-label=\"Conjugated verb for {{person}}\"\n      autofocus\n    >\n  </div>\n\n  <div class=\"accent-bar only-answer\" id=\"accent-bar\" role=\"group\" aria-label=\"Insert accented character\"></div>\n\n  <template data-on=\"result\">\n    <div class=\"vc-result\" data-morph=\"unit\">\n      <div class=\"vc-status\" id=\"vc-status\" hidden></div>\n      <div class=\"vc-diff-wrap\" id=\"vc-diff-wrap\" hidden>\n        <div class=\"vc-diff\" id=\"vc-diff\"></div>\n      </div>\n      <div class=\"vc-big\" id=\"vc-big\"></div>\n      <div class=\"vc-also\" id=\"vc-also\" hidden></div>\n      <div class=\"vc-stem\" id=\"vc-stem\" hidden></div>\n      <div class=\"vc-paradigm-wrap\" id=\"vc-paradigm-wrap\" hidden>\n        <table class=\"vc-paradigm\" aria-label=\"Six-person conjugation paradigm\">\n          <thead class=\"vc-sr\">\n            <tr>\n              <th scope=\"col\">Person</th>\n              <th scope=\"col\">Form</th>\n            </tr>\n          </thead>\n          <tbody id=\"vc-paradigm-body\"></tbody>\n        </table>\n      </div>\n      {{#explanation}}<div class=\"prose vc-expl\">{{md:explanation}}</div>{{/explanation}}\n    </div>\n  </template>\n</div>\n",
+          "css": "/* Verb Conjugation — Etude Unified Design System (pure token-derived neutral craft) */\n\n#card {\n  --vc-serif: \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif;\n  --vc-surface-subtle: color-mix(in oklab, var(--foreground) 5%, transparent);\n  --vc-surface-chip: color-mix(in oklab, var(--foreground) 8%, transparent);\n  --vc-hairline: var(--border);\n  --vc-hairline-strong: color-mix(in oklab, var(--foreground) 22%, transparent);\n  --vc-ok-bg: color-mix(in oklab, var(--success) 13%, transparent);\n  --vc-ok-line: color-mix(in oklab, var(--success) 70%, transparent);\n  --vc-err-bg: color-mix(in oklab, var(--danger) 13%, transparent);\n  --vc-err-line: color-mix(in oklab, var(--danger) 70%, transparent);\n  --vc-r-control: 8px;\n\n  gap: 0;\n  hyphens: none;\n  overflow-x: hidden;\n}\n\n.vc-shell {\n  width: 100%;\n  max-width: 34rem;\n  margin-inline: auto;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  padding: 2px 0;\n}\n\n/* Visually hidden screen-reader utility */\n.vc-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n/* Metadata row: Language · Tense + optional gender agreement pill */\n.vc-meta {\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  margin-bottom: 14px;\n}\n\n.vc-lang-tense {\n  font: 500 0.875rem/1.3 var(--font-sans);\n  letter-spacing: 0.01em;\n  color: var(--muted-foreground);\n}\n\n.vc-sep {\n  margin-inline: 0.4em;\n  opacity: 0.55;\n}\n\n.vc-gender {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 8px;\n  border: 1px solid var(--vc-hairline);\n  border-radius: 6px;\n  background: var(--vc-surface-subtle);\n  font: 500 0.75rem/1.35 var(--font-sans);\n  letter-spacing: 0.01em;\n  color: var(--foreground);\n}\n\n/* Focal infinitive + English gloss */\n.vc-head {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n\n.vc-infinitive {\n  font-family: var(--vc-serif);\n  font-size: 2.625rem;\n  font-weight: 400;\n  line-height: 1.12;\n  letter-spacing: -0.015em;\n  color: var(--foreground);\n  overflow-wrap: anywhere;\n}\n\n.vc-meaning {\n  margin-top: 4px;\n  font: 400 1rem/1.4 var(--font-sans);\n  color: var(--muted-foreground);\n}\n\n/* Target pronoun chip */\n.vc-target {\n  margin-top: 18px;\n}\n\n.vc-person {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 5px 14px;\n  border: 1px solid var(--vc-hairline-strong);\n  border-radius: var(--vc-r-control);\n  background: var(--vc-surface-chip);\n  font: 600 1.0625rem/1.25 var(--font-sans);\n  letter-spacing: -0.005em;\n  color: var(--foreground);\n}\n\n/* Context sentence with inline blank */\n.vc-sentence {\n  margin: 18px 0 0;\n  max-width: 44ch;\n  font: 400 1.0625rem/1.6 var(--font-sans);\n  color: color-mix(in oklab, var(--foreground) 84%, transparent);\n}\n\n.vc-blank {\n  display: inline-block;\n  min-width: 4.25rem;\n  height: 1.1em;\n  vertical-align: -0.15em;\n  margin-inline: 0.2em;\n  border-bottom: 1.5px solid color-mix(in oklab, var(--foreground) 45%, transparent);\n}\n\n.vc-blank.is-filled {\n  min-width: 0;\n  height: auto;\n  vertical-align: baseline;\n  margin-inline: 0.08em;\n  padding-inline: 0.15em;\n  font-weight: 600;\n  color: var(--foreground);\n  border-bottom: 1.5px solid var(--vc-ok-line);\n}\n\n[data-preview=\"1\"] .vc-blank.is-filled {\n  border-bottom-color: var(--vc-hairline-strong);\n}\n\n/* Standalone input box (phone-dock compatible) */\n.vc-field {\n  width: min(100%, 23rem);\n  margin-top: 22px;\n}\n\n#answer.e-input {\n  width: 100%;\n  height: 48px;\n  padding: 0 14px;\n  background: var(--vc-surface-subtle);\n  color: var(--foreground);\n  border: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent);\n  border-radius: var(--vc-r-control);\n  font: 400 1.25rem/1.3 var(--font-sans);\n  text-align: center;\n  outline: none;\n  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;\n}\n\n#answer.e-input:focus {\n  border-color: var(--foreground);\n  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 24%, transparent);\n}\n\n#answer.e-input::placeholder {\n  color: var(--muted-foreground);\n  opacity: 0.78;\n}\n\n/* Language-aware centered accent helper strip */\n.accent-bar {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: 6px;\n  width: min(100%, 23rem);\n  margin-top: 10px;\n}\n\n.accent-bar[data-count=\"12\"] {\n  max-width: 19rem;\n}\n\n.accent-key {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 40px;\n  min-height: 38px;\n  padding: 0 8px;\n  background: transparent;\n  color: var(--foreground);\n  border: 1px solid var(--vc-hairline);\n  border-radius: var(--vc-r-control);\n  font: 500 0.9375rem/1 var(--font-sans);\n  cursor: pointer;\n  user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out;\n}\n\n.accent-key:hover {\n  background: var(--accent);\n  border-color: var(--vc-hairline-strong);\n}\n\n.accent-key:active {\n  transform: scale(0.96);\n}\n\n.accent-key:focus-visible {\n  outline: none;\n  border-color: var(--ring);\n  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 30%, transparent);\n}\n\n/* Phone dock takeover hides accent strip cleanly */\nhtml[data-etude-dock] .accent-bar {\n  display: none !important;\n}\n\n/* Compacted prompt hierarchy in result mode */\n[data-mode=\"result\"] .vc-meta {\n  margin-bottom: 3px;\n}\n\n[data-mode=\"result\"] .vc-lang-tense {\n  font-size: 0.8125rem;\n}\n\n[data-mode=\"result\"] .vc-head {\n  flex-direction: row;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: center;\n  gap: 0 8px;\n}\n\n[data-mode=\"result\"] .vc-infinitive {\n  font-size: 1.25rem;\n  line-height: 1.2;\n  letter-spacing: -0.01em;\n}\n\n[data-mode=\"result\"] .vc-meaning {\n  margin-top: 0;\n  font-size: 0.84rem;\n}\n\n[data-mode=\"result\"] .vc-target {\n  margin-top: 5px;\n}\n\n[data-mode=\"result\"] .vc-person {\n  padding: 2px 9px;\n  font-size: 0.875rem;\n}\n\n[data-mode=\"result\"] .vc-sentence {\n  margin-top: 6px;\n  font-size: 0.925rem;\n  line-height: 1.4;\n}\n\n/* Result section */\n.vc-result {\n  width: 100%;\n  margin-top: 8px;\n  padding-top: 8px;\n  border-top: 1px solid var(--vc-hairline);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n\n/* Revealed-only muted status (host already displays Correct / Not quite) */\n.vc-status {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  font: 500 0.75rem/1.3 var(--font-sans);\n  letter-spacing: 0.02em;\n  color: var(--muted-foreground);\n  margin-bottom: 4px;\n}\n\n.vc-status[hidden],\n.vc-status:empty {\n  display: none;\n}\n\n/* Character-level edit diff */\n.vc-diff-wrap {\n  margin-bottom: 2px;\n  max-width: 100%;\n}\n\n.vc-diff-wrap[hidden] {\n  display: none;\n}\n\n.vc-diff {\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: center;\n  gap: 0;\n  row-gap: 4px;\n  font: 500 1.25rem/1.35 var(--font-sans);\n  letter-spacing: 0.01em;\n}\n\n.vc-d-eq {\n  color: var(--foreground);\n  white-space: pre;\n}\n\n.vc-d-del {\n  color: var(--danger);\n  background: var(--vc-err-bg);\n  text-decoration: line-through;\n  text-decoration-thickness: 1.25px;\n  text-decoration-color: color-mix(in oklab, var(--danger) 70%, transparent);\n  border-radius: 3px;\n  padding: 0 2px;\n  margin-inline: 0;\n}\n\n.vc-d-ins {\n  color: var(--success);\n  background: var(--vc-ok-bg);\n  border-bottom: 1.5px solid var(--vc-ok-line);\n  border-radius: 3px;\n  padding: 0 2px;\n  margin-inline: 0;\n}\n\n.vc-d-del + .vc-d-ins,\n.vc-d-ins + .vc-d-del {\n  margin-left: 2px;\n}\n\n.vc-d-space {\n  display: inline-block;\n  min-width: 0.45em;\n}\n\n/* Unbroken canonical answer */\n.vc-big {\n  font-family: var(--vc-serif);\n  font-size: 1.875rem;\n  font-weight: 400;\n  line-height: 1.12;\n  letter-spacing: -0.015em;\n  margin: 2px 0;\n  color: var(--foreground);\n  overflow-wrap: anywhere;\n}\n\n/* Alternate accepted forms */\n.vc-also {\n  margin-top: 3px;\n  font: 400 0.84rem/1.35 var(--font-sans);\n  color: var(--muted-foreground);\n}\n\n.vc-also[hidden] {\n  display: none;\n}\n\n.vc-also span {\n  color: var(--foreground);\n  font-weight: 500;\n}\n\n/* Borderless inline typographic pattern cue */\n.vc-stem {\n  display: block;\n  text-align: center;\n  margin-top: 4px;\n  padding: 0;\n  border: none;\n  background: transparent;\n  font: 500 0.8125rem/1.35 var(--font-sans);\n  max-width: 100%;\n}\n\n.vc-stem[hidden] {\n  display: none;\n}\n\n.vc-stem-label {\n  color: var(--muted-foreground);\n  font-weight: 500;\n}\n\n.vc-stem-val {\n  color: var(--foreground);\n  font-weight: 500;\n}\n\n/* Booktabs 6-person paradigm matrix */\n.vc-paradigm-wrap {\n  width: min(100%, 24rem);\n  margin: 8px auto 0;\n}\n\n.vc-paradigm-wrap[hidden] {\n  display: none;\n}\n\n.vc-paradigm {\n  width: 100%;\n  border-collapse: collapse;\n  table-layout: fixed;\n  text-align: left;\n  font-family: var(--font-sans);\n  border-top: 1px solid var(--vc-hairline-strong);\n  border-bottom: 1px solid var(--vc-hairline-strong);\n}\n\n.vc-paradigm tbody tr {\n  border-bottom: 1px solid color-mix(in oklab, var(--vc-hairline) 70%, transparent);\n}\n\n.vc-paradigm tbody tr:last-child {\n  border-bottom: 0;\n}\n\n.vc-paradigm tbody td {\n  padding: 3.5px 10px;\n  font-size: 0.875rem;\n  line-height: 1.25;\n  vertical-align: baseline;\n  overflow-wrap: break-word;\n}\n\n.vc-p-person {\n  width: 42%;\n  color: var(--muted-foreground);\n  font-weight: 400;\n}\n\n.vc-p-form {\n  width: 58%;\n  color: var(--foreground);\n  font-weight: 500;\n}\n\n.vc-p-form-inner {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.vc-p-word {\n  min-width: 0;\n}\n\n.vc-p-dot {\n  display: inline-block;\n  width: 6px;\n  height: 6px;\n  border-radius: 9999px;\n  background: var(--foreground);\n  margin-right: 6px;\n  vertical-align: 0.12em;\n  flex: none;\n}\n\n.vc-p-row.is-active {\n  background: var(--vc-surface-chip);\n}\n\n.vc-p-row.is-active .vc-p-person {\n  color: var(--foreground);\n  font-weight: 600;\n}\n\n.vc-p-row.is-active .vc-p-form {\n  color: var(--foreground);\n  font-weight: 700;\n}\n\n.vc-irreg {\n  flex: none;\n  font: 500 0.75rem/1 var(--font-sans);\n  letter-spacing: 0.01em;\n  color: color-mix(in oklab, var(--foreground) 65%, transparent);\n  white-space: nowrap;\n}\n\n/* Explanation prose */\n.vc-expl {\n  width: min(100%, 30rem);\n  margin: 8px auto 0;\n  padding-top: 7px;\n  border-top: 1px solid var(--vc-hairline);\n  text-align: left;\n  font: 400 0.85rem/1.44 var(--font-sans);\n  color: var(--muted-foreground);\n}\n\n.vc-expl p {\n  margin: 0;\n}\n\n.vc-expl strong {\n  color: var(--foreground);\n  font-weight: 600;\n}\n\n/* Preview mode: strictly neutral, no status or diff marks */\n[data-preview=\"1\"] .vc-status,\n[data-preview=\"1\"] .vc-diff-wrap {\n  display: none !important;\n}\n\n/* Responsive Phone & Coarse Pointer */\n@media (max-width: 560px), (pointer: coarse) {\n  #card {\n    --vc-r-control: 10px;\n  }\n\n  .accent-key {\n    min-width: 42px;\n    min-height: 42px;\n    font-size: 1rem;\n  }\n}\n\n@media (max-width: 560px) {\n  .vc-lang-tense {\n    font-size: 0.8125rem;\n  }\n\n  .vc-infinitive {\n    font-size: 2rem;\n  }\n\n  [data-mode=\"result\"] .vc-infinitive {\n    font-size: 1.15rem;\n  }\n\n  [data-mode=\"result\"] .vc-meaning {\n    font-size: 0.8rem;\n  }\n\n  [data-mode=\"result\"] .vc-sentence {\n    margin-top: 5px;\n    font-size: 0.875rem;\n    line-height: 1.35;\n  }\n\n  .vc-meaning {\n    font-size: 0.9375rem;\n  }\n\n  .vc-person {\n    font-size: 1rem;\n  }\n\n  .vc-sentence {\n    font-size: 0.975rem;\n  }\n\n  #answer.e-input {\n    font-size: 1.125rem;\n  }\n\n  .accent-bar[data-count=\"7\"] {\n    max-width: 12.5rem;\n  }\n\n  .accent-bar[data-count=\"12\"] {\n    max-width: 12.5rem;\n  }\n\n  .vc-result {\n    margin-top: 8px;\n    padding-top: 8px;\n  }\n\n  .vc-diff {\n    font-size: 1.125rem;\n  }\n\n  .vc-big {\n    font-size: 1.75rem;\n  }\n\n  .vc-stem {\n    margin-top: 5px;\n    font-size: 0.78rem;\n  }\n\n  .vc-paradigm-wrap {\n    margin-top: 8px;\n  }\n\n  .vc-paradigm tbody td {\n    font-size: 0.825rem;\n    line-height: 1.25;\n    padding: 3.5px 8px;\n  }\n\n  .vc-expl {\n    margin-top: 8px;\n    padding-top: 8px;\n    font-size: 0.84rem;\n    line-height: 1.45;\n  }\n}\n\n@media (max-width: 440px) {\n  .vc-field,\n  .accent-bar {\n    width: 100%;\n  }\n\n  .accent-bar {\n    gap: 6px;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *,\n  *::before,\n  *::after {\n    transition: none !important;\n    animation: none !important;\n    transform: none !important;\n  }\n}\n",
+          "js": "// Verb Conjugation client runtime script\n\nconst norm = (s) =>\n  String(s ?? \"\")\n    .normalize(\"NFC\")\n    .trim()\n    .replace(/\\s+/g, \" \")\n    .toLowerCase();\n\nconst ACCENT_SETS = {\n  spanish: [\"á\", \"é\", \"í\", \"ó\", \"ú\", \"ü\", \"ñ\"],\n  french: [\"é\", \"è\", \"ê\", \"ë\", \"à\", \"â\", \"ç\", \"ô\", \"ù\", \"û\", \"î\", \"œ\"],\n  german: [\"ä\", \"ö\", \"ü\", \"ß\"],\n  portuguese: [\"á\", \"à\", \"â\", \"ã\", \"é\", \"ê\", \"í\", \"ó\", \"ô\", \"õ\", \"ú\", \"ç\"],\n  italian: [\"à\", \"è\", \"é\", \"ì\", \"ò\", \"ù\"],\n};\n\nconst DEFAULT_ACCENTS = [\"á\", \"é\", \"í\", \"ó\", \"ú\", \"ü\", \"ñ\", \"ç\", \"è\", \"ê\", \"ë\", \"à\", \"ô\", \"ß\", \"ä\", \"ö\"];\n\nconst sentenceEl = etude.$(\"#sentence\");\nconst rawSentence = String(etude.view?.sentence ?? \"\").trim();\n\nfunction renderSentence(filledAnswer) {\n  if (!sentenceEl || !rawSentence) return;\n  const parts = rawSentence.split(/_{3,}/);\n  if (parts.length === 1) {\n    sentenceEl.textContent = rawSentence;\n    return;\n  }\n  const blankHtml =\n    filledAnswer == null\n      ? '<span class=\"vc-blank\" aria-label=\"blank\"></span>'\n      : `<span class=\"vc-blank is-filled\">${etude.escape(filledAnswer)}</span>`;\n  sentenceEl.innerHTML = parts.map((p) => etude.escape(p)).join(blankHtml);\n}\n\nrenderSentence(null);\n\nconst input = etude.$(\"#answer\");\nif (input) {\n  if (etude.answer != null) input.value = String(etude.answer);\n  etude.getAnswer(() => input.value);\n  etude.setReady(true);\n\n  input.addEventListener(\"keydown\", (e) => {\n    if (e.key === \"Enter\" && !e.isComposing && e.keyCode !== 229) {\n      e.preventDefault();\n      etude.submit();\n    }\n  });\n}\n\n// Language-aware, caret-preserving accent key strip\nconst accentBar = etude.$(\"#accent-bar\");\nif (accentBar) {\n  const langKey = norm(etude.view?.language);\n  const chars = ACCENT_SETS[langKey] ?? DEFAULT_ACCENTS;\n  accentBar.setAttribute(\"data-count\", String(chars.length));\n  accentBar.innerHTML = chars\n    .map(\n      (ch) =>\n        `<button type=\"button\" class=\"accent-key\" data-char=\"${etude.escape(ch)}\" aria-label=\"Insert ${etude.escape(ch)}\">${etude.escape(ch)}</button>`,\n    )\n    .join(\"\");\n\n  const accentButtons = accentBar.querySelectorAll(\".accent-key\");\n  for (const btn of accentButtons) {\n    btn.addEventListener(\"mousedown\", (e) => {\n      // Keep caret focus inside #answer when clicking an accent key.\n      e.preventDefault();\n    });\n    btn.addEventListener(\"click\", (e) => {\n      if (!input || input.disabled) return;\n      const ch = btn.getAttribute(\"data-char\") || btn.textContent || \"\";\n      if (!ch) return;\n      const inserted = e.shiftKey && ch !== \"ß\" ? ch.toUpperCase() : ch;\n      const start = input.selectionStart ?? input.value.length;\n      const end = input.selectionEnd ?? input.value.length;\n      input.value = input.value.slice(0, start) + inserted + input.value.slice(end);\n      const pos = start + inserted.length;\n      input.focus();\n      try {\n        input.setSelectionRange(pos, pos);\n      } catch {\n        // Ignore selection range errors on non-text environments.\n      }\n      input.dispatchEvent(new Event(\"input\", { bubbles: true }));\n    });\n  }\n}\n\nfunction findActiveParadigmRow(rows, targetPerson, canonicalAnswer) {\n  const tp = norm(targetPerson);\n  const ta = norm(canonicalAnswer);\n  if (tp) {\n    const exact = rows.findIndex((r) => norm(r?.person) === tp);\n    if (exact >= 0) return exact;\n    const slash = rows.findIndex((r) =>\n      String(r?.person ?? \"\")\n        .split(\"/\")\n        .map(norm)\n        .includes(tp),\n    );\n    if (slash >= 0) return slash;\n  }\n  if (ta) {\n    const formMatch = rows.findIndex((r) => {\n      const rf = norm(r?.form);\n      if (rf === ta) return true;\n      return String(r?.form ?? \"\")\n        .split(\"/\")\n        .map(norm)\n        .includes(ta);\n    });\n    if (formMatch >= 0) return formMatch;\n  }\n  return -1;\n}\n\netude.onResult(({ grade, key, answer }) => {\n  if (input) input.disabled = true;\n\n  const isPreview = document.body.dataset.preview === \"1\" || etude.mode === \"preview\";\n  const canonical = String(key?.answer ?? \"\").trim();\n  const ok = (grade?.score ?? 0) >= 1;\n  const given = String(answer ?? grade?.details?.given ?? input?.value ?? \"\").trim();\n  const isEmpty = !given || Boolean(grade?.details?.empty);\n\n  if (canonical) renderSentence(canonical);\n\n  // Host chrome already displays Correct / Not quite; only mark blank reveals here.\n  const statusEl = etude.$(\"#vc-status\");\n  if (statusEl) {\n    if (!isPreview && !ok && isEmpty) {\n      statusEl.textContent = \"Revealed\";\n      statusEl.hidden = false;\n    } else {\n      statusEl.hidden = true;\n      statusEl.textContent = \"\";\n    }\n  }\n\n  const diffWrap = etude.$(\"#vc-diff-wrap\");\n  const diffEl = etude.$(\"#vc-diff\");\n  const diff = Array.isArray(grade?.details?.diff) ? grade.details.diff : [];\n  if (diffWrap && diffEl) {\n    if (!isPreview && !ok && !isEmpty && diff.length > 0) {\n      // Merge consecutive characters of the same op into clean readable runs,\n      // keeping space-only edits distinctly visible.\n      const runs = [];\n      for (const step of diff) {\n        const op = step?.op === \"del\" ? \"del\" : step?.op === \"ins\" ? \"ins\" : \"eq\";\n        const ch = String(step?.ch ?? \"\");\n        const prev = runs[runs.length - 1];\n        if (prev && prev.op === op && (op === \"eq\" || (ch !== \" \" && prev.text !== \" \"))) {\n          prev.text += ch;\n        } else {\n          runs.push({ op, text: ch });\n        }\n      }\n      diffEl.innerHTML = runs\n        .map(({ op, text }) => {\n          const cls = op === \"del\" ? \"vc-d-del\" : op === \"ins\" ? \"vc-d-ins\" : \"vc-d-eq\";\n          if (op === \"eq\") return `<span class=\"${cls}\">${etude.escape(text)}</span>`;\n          const isSpace = text === \" \";\n          const rendered = isSpace ? \"\\u00a0\" : etude.escape(text);\n          return `<span class=\"${cls}${isSpace ? \" vc-d-space\" : \"\"}\">${rendered}</span>`;\n        })\n        .join(\"\");\n      diffWrap.hidden = false;\n    } else {\n      diffWrap.hidden = true;\n      diffEl.innerHTML = \"\";\n    }\n  }\n\n  const bigEl = etude.$(\"#vc-big\");\n  if (bigEl) bigEl.textContent = canonical;\n\n  const alsoEl = etude.$(\"#vc-also\");\n  if (alsoEl) {\n    const accepted = Array.isArray(key?.accepted)\n      ? key.accepted\n          .map((s) => String(s ?? \"\").trim())\n          .filter((s) => s && norm(s) !== norm(canonical))\n      : [];\n    if (accepted.length > 0) {\n      alsoEl.innerHTML = `Also accepted: <span>${accepted.map((s) => etude.escape(s)).join(\", \")}</span>`;\n      alsoEl.hidden = false;\n    } else {\n      alsoEl.hidden = true;\n      alsoEl.innerHTML = \"\";\n    }\n  }\n\n  const stemEl = etude.$(\"#vc-stem\");\n  if (stemEl) {\n    const stem = String(key?.stemChange ?? \"\").trim();\n    if (stem) {\n      stemEl.innerHTML = `<span class=\"vc-stem-label\">Pattern · </span><span class=\"vc-stem-val\">${etude.escape(stem)}</span>`;\n      stemEl.hidden = false;\n    } else {\n      stemEl.hidden = true;\n      stemEl.innerHTML = \"\";\n    }\n  }\n\n  const paradigmWrap = etude.$(\"#vc-paradigm-wrap\");\n  const paradigmBody = etude.$(\"#vc-paradigm-body\");\n  const paradigm = Array.isArray(key?.paradigm) ? key.paradigm : [];\n  if (paradigmWrap && paradigmBody) {\n    if (paradigm.length > 0) {\n      const activeIdx = findActiveParadigmRow(paradigm, etude.view?.person, canonical);\n      const hasIrreg = paradigm.some((r) => Boolean(r?.irregular));\n      const hasReg = paradigm.some((r) => !r?.irregular);\n      const showIrregTag = hasIrreg && hasReg;\n\n      paradigmBody.innerHTML = paradigm\n        .map((row, i) => {\n          const active = i === activeIdx;\n          const dot = active ? '<span class=\"vc-p-dot\" aria-hidden=\"true\"></span>' : \"\";\n          const irreg =\n            showIrregTag && row?.irregular\n              ? '<span class=\"vc-irreg\" title=\"Irregular stem or ending\">irreg.</span>'\n              : \"\";\n          return (\n            `<tr class=\"vc-p-row${active ? \" is-active\" : \"\"}\"${active ? ' aria-current=\"true\"' : \"\"}>` +\n            `<td class=\"vc-p-person\">${dot}<span>${etude.escape(String(row?.person ?? \"\"))}</span></td>` +\n            `<td class=\"vc-p-form\"><span class=\"vc-p-form-inner\"><span class=\"vc-p-word\">${etude.escape(String(row?.form ?? \"\"))}</span>${irreg}</span></td>` +\n            \"</tr>\"\n          );\n        })\n        .join(\"\");\n      paradigmWrap.hidden = false;\n    } else {\n      paradigmWrap.hidden = true;\n      paradigmBody.innerHTML = \"\";\n    }\n  }\n});\n"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "vc.es.tener.pret",
+        "type": "verb-conjugation",
+        "deck": "Verb Conjugation — Examples",
+        "tags": [
+          "spanish",
+          "preterite",
+          "irregular"
+        ],
+        "source": "Verb Conjugation Showcase",
+        "notes": "",
+        "fields": {
+          "infinitive": "tener",
+          "meaning": "to have",
+          "language": "Spanish",
+          "tense": "Preterite",
+          "person": "nosotros",
+          "sentence": "Ayer ___ que salir temprano por la tormenta.",
+          "gender": "",
+          "answer": "tuvimos",
+          "accepted": [],
+          "stemChange": "irregular u-stem: tuv- (unaccented endings)",
+          "paradigm": [
+            {
+              "person": "yo",
+              "form": "tuve",
+              "irregular": true
+            },
+            {
+              "person": "tú",
+              "form": "tuviste",
+              "irregular": true
+            },
+            {
+              "person": "él / ella / usted",
+              "form": "tuvo",
+              "irregular": true
+            },
+            {
+              "person": "nosotros",
+              "form": "tuvimos",
+              "irregular": true
+            },
+            {
+              "person": "vosotros",
+              "form": "tuvisteis",
+              "irregular": true
+            },
+            {
+              "person": "ellos / ustedes",
+              "form": "tuvieron",
+              "irregular": true
+            }
+          ],
+          "explanation": "*\"Yesterday we had to leave early because of the storm.\"* — **Tener** uses the irregular stem **tuv‑** across all six forms with unaccented endings (**‑e, ‑iste, ‑o, ‑imos, ‑isteis, ‑ieron**)."
+        }
+      },
+      {
+        "id": "vc.es.poder.pres",
+        "type": "verb-conjugation",
+        "deck": "Verb Conjugation — Examples",
+        "tags": [
+          "spanish",
+          "present",
+          "stem-change"
+        ],
+        "source": "Verb Conjugation Showcase",
+        "notes": "",
+        "fields": {
+          "infinitive": "poder",
+          "meaning": "to be able to, can",
+          "language": "Spanish",
+          "tense": "Present Indicative",
+          "person": "yo",
+          "sentence": "Lo siento, hoy no ___ quedarme hasta tarde.",
+          "gender": "",
+          "answer": "puedo",
+          "accepted": [],
+          "stemChange": "o → ue (boot verb)",
+          "paradigm": [
+            {
+              "person": "yo",
+              "form": "puedo",
+              "irregular": true
+            },
+            {
+              "person": "tú",
+              "form": "puedes",
+              "irregular": true
+            },
+            {
+              "person": "él / ella / usted",
+              "form": "puede",
+              "irregular": true
+            },
+            {
+              "person": "nosotros",
+              "form": "podemos",
+              "irregular": false
+            },
+            {
+              "person": "vosotros",
+              "form": "podéis",
+              "irregular": false
+            },
+            {
+              "person": "ellos / ustedes",
+              "form": "pueden",
+              "irregular": true
+            }
+          ],
+          "explanation": "*\"I'm sorry, I can't stay late today.\"* — **Poder** is an **o → ue** boot verb: the stressed vowel shifts in every form except **nosotros** (**podemos**) and **vosotros** (**podéis**)."
+        }
+      },
+      {
+        "id": "vc.es.ser.subj",
+        "type": "verb-conjugation",
+        "deck": "Verb Conjugation — Examples",
+        "tags": [
+          "spanish",
+          "subjunctive",
+          "irregular"
+        ],
+        "source": "Verb Conjugation Showcase",
+        "notes": "",
+        "fields": {
+          "infinitive": "ser",
+          "meaning": "to be",
+          "language": "Spanish",
+          "tense": "Present Subjunctive",
+          "person": "tú",
+          "sentence": "Espero que ___ sincero con el equipo.",
+          "gender": "",
+          "answer": "seas",
+          "accepted": [],
+          "stemChange": "irregular subjunctive stem: se-",
+          "paradigm": [
+            {
+              "person": "yo",
+              "form": "sea",
+              "irregular": true
+            },
+            {
+              "person": "tú",
+              "form": "seas",
+              "irregular": true
+            },
+            {
+              "person": "él / ella / usted",
+              "form": "sea",
+              "irregular": true
+            },
+            {
+              "person": "nosotros",
+              "form": "seamos",
+              "irregular": true
+            },
+            {
+              "person": "vosotros",
+              "form": "seáis",
+              "irregular": true
+            },
+            {
+              "person": "ellos / ustedes",
+              "form": "sean",
+              "irregular": true
+            }
+          ],
+          "explanation": "*\"I hope you are honest with the team.\"* — **Ser** uses the irregular present subjunctive stem **se-** across all six forms, triggered here by **espero que**."
+        }
+      },
+      {
+        "id": "vc.fr.aller.pc",
+        "type": "verb-conjugation",
+        "deck": "Verb Conjugation — Examples",
+        "tags": [
+          "french",
+          "passe-compose",
+          "agreement"
+        ],
+        "source": "Verb Conjugation Showcase",
+        "notes": "",
+        "fields": {
+          "infinitive": "aller",
+          "meaning": "to go",
+          "language": "French",
+          "tense": "Passé Composé",
+          "person": "elle",
+          "sentence": "Hier soir, elle ___ au concert avec sa sœur.",
+          "gender": "feminine",
+          "answer": "est allée",
+          "accepted": [],
+          "stemChange": "être auxiliary + feminine agreement (-e)",
+          "paradigm": [
+            {
+              "person": "je",
+              "form": "suis allé(e)",
+              "irregular": false
+            },
+            {
+              "person": "tu",
+              "form": "es allé(e)",
+              "irregular": false
+            },
+            {
+              "person": "il / elle",
+              "form": "est allé / est allée",
+              "irregular": false
+            },
+            {
+              "person": "nous",
+              "form": "sommes allé(e)s",
+              "irregular": false
+            },
+            {
+              "person": "vous",
+              "form": "êtes allé(e)(s)",
+              "irregular": false
+            },
+            {
+              "person": "ils / elles",
+              "form": "sont allés / sont allées",
+              "irregular": false
+            }
+          ],
+          "explanation": "*\"Last night, she went to the concert with her sister.\"* — **Aller** takes **être** in compound tenses, so the past participle agrees with the subject (**elle → est allée**)."
+        }
+      },
+      {
+        "id": "vc.fr.prendre.pres",
+        "type": "verb-conjugation",
+        "deck": "Verb Conjugation — Examples",
+        "tags": [
+          "french",
+          "present",
+          "irregular"
+        ],
+        "source": "Verb Conjugation Showcase",
+        "notes": "",
+        "fields": {
+          "infinitive": "prendre",
+          "meaning": "to take",
+          "language": "French",
+          "tense": "Présent",
+          "person": "ils / elles",
+          "sentence": "Chaque matin, ils ___ le train de sept heures.",
+          "gender": "",
+          "answer": "prennent",
+          "accepted": [],
+          "stemChange": "three-stem pattern: prend- / pren- / prenn-",
+          "paradigm": [
+            {
+              "person": "je",
+              "form": "prends",
+              "irregular": false
+            },
+            {
+              "person": "tu",
+              "form": "prends",
+              "irregular": false
+            },
+            {
+              "person": "il / elle",
+              "form": "prend",
+              "irregular": false
+            },
+            {
+              "person": "nous",
+              "form": "prenons",
+              "irregular": true
+            },
+            {
+              "person": "vous",
+              "form": "prenez",
+              "irregular": true
+            },
+            {
+              "person": "ils / elles",
+              "form": "prennent",
+              "irregular": true
+            }
+          ],
+          "explanation": "*\"Every morning, they catch the seven o'clock train.\"* — In the plural, **prendre** drops the **d** (**prenons, prenez**) and doubles the **n** before silent **‑ent** (**prennent**)."
+        }
+      },
+      {
+        "id": "vc.fr.savoir.fut",
+        "type": "verb-conjugation",
+        "deck": "Verb Conjugation — Examples",
+        "tags": [
+          "french",
+          "futur-simple",
+          "irregular"
+        ],
+        "source": "Verb Conjugation Showcase",
+        "notes": "",
+        "fields": {
+          "infinitive": "savoir",
+          "meaning": "to know (a fact)",
+          "language": "French",
+          "tense": "Futur Simple",
+          "person": "nous",
+          "sentence": "Demain, nous ___ enfin la réponse du jury.",
+          "gender": "",
+          "answer": "saurons",
+          "accepted": [],
+          "stemChange": "irregular future stem: saur-",
+          "paradigm": [
+            {
+              "person": "je",
+              "form": "saurai",
+              "irregular": true
+            },
+            {
+              "person": "tu",
+              "form": "sauras",
+              "irregular": true
+            },
+            {
+              "person": "il / elle",
+              "form": "saura",
+              "irregular": true
+            },
+            {
+              "person": "nous",
+              "form": "saurons",
+              "irregular": true
+            },
+            {
+              "person": "vous",
+              "form": "saurez",
+              "irregular": true
+            },
+            {
+              "person": "ils / elles",
+              "form": "sauront",
+              "irregular": true
+            }
+          ],
+          "explanation": "*\"Tomorrow, we will finally know the jury's answer.\"* — **Savoir** builds the simple future on the irregular stem **saur‑** plus standard endings (**‑ai, ‑as, ‑a, ‑ons, ‑ez, ‑ont**)."
+        }
+      },
+      {
+        "id": "vc.de.sprechen.pres",
+        "type": "verb-conjugation",
+        "deck": "Verb Conjugation — Examples",
+        "tags": [
+          "german",
+          "present",
+          "stem-change"
+        ],
+        "source": "Verb Conjugation Showcase",
+        "notes": "",
+        "fields": {
+          "infinitive": "sprechen",
+          "meaning": "to speak",
+          "language": "German",
+          "tense": "Präsens",
+          "person": "du",
+          "sentence": "Wie viele Sprachen ___ du eigentlich fließend?",
+          "gender": "",
+          "answer": "sprichst",
+          "accepted": [],
+          "stemChange": "e → i (2nd & 3rd person singular)",
+          "paradigm": [
+            {
+              "person": "ich",
+              "form": "spreche",
+              "irregular": false
+            },
+            {
+              "person": "du",
+              "form": "sprichst",
+              "irregular": true
+            },
+            {
+              "person": "er / sie / es",
+              "form": "spricht",
+              "irregular": true
+            },
+            {
+              "person": "wir",
+              "form": "sprechen",
+              "irregular": false
+            },
+            {
+              "person": "ihr",
+              "form": "sprecht",
+              "irregular": false
+            },
+            {
+              "person": "sie / Sie",
+              "form": "sprechen",
+              "irregular": false
+            }
+          ],
+          "explanation": "*\"How many languages do you actually speak fluently?\"* — Strong **e**-stem verbs like **sprechen** raise **e → i** only in 2nd and 3rd person singular (**du sprichst**, **er spricht**)."
+        }
+      },
+      {
+        "id": "vc.de.sein.prat",
+        "type": "verb-conjugation",
+        "deck": "Verb Conjugation — Examples",
+        "tags": [
+          "german",
+          "prateritum",
+          "irregular"
+        ],
+        "source": "Verb Conjugation Showcase",
+        "notes": "",
+        "fields": {
+          "infinitive": "sein",
+          "meaning": "to be",
+          "language": "German",
+          "tense": "Präteritum",
+          "person": "wir",
+          "sentence": "Letzten Sommer ___ wir zwei Wochen in den Alpen.",
+          "gender": "",
+          "answer": "waren",
+          "accepted": [],
+          "stemChange": "suppletive stem: war- (no ending in ich / er)",
+          "paradigm": [
+            {
+              "person": "ich",
+              "form": "war",
+              "irregular": true
+            },
+            {
+              "person": "du",
+              "form": "warst",
+              "irregular": true
+            },
+            {
+              "person": "er / sie / es",
+              "form": "war",
+              "irregular": true
+            },
+            {
+              "person": "wir",
+              "form": "waren",
+              "irregular": true
+            },
+            {
+              "person": "ihr",
+              "form": "wart",
+              "irregular": true
+            },
+            {
+              "person": "sie / Sie",
+              "form": "waren",
+              "irregular": true
+            }
+          ],
+          "explanation": "*\"Last summer we were in the Alps for two weeks.\"* — **Sein** uses the suppletive stem **war‑** in the Präteritum, with no ending in **ich/er** (**war**) and **‑en** in **wir** (**waren**)."
+        }
+      }
+    ]
+  }
+}
