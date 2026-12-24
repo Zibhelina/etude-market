@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T01:03:32.131Z",
+ "generated": "2026-12-24T01:11:10.238Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -277,19 +277,20 @@
    "id": "botanical-atlas",
    "kind": "deck",
    "name": "Botanical Atlas",
-   "description": "Name what grows on your street with interactive botanical field plates styled like a 19th-century Japanese and European herbarium folio.\n\nAcross 88 cards (74 interactive botanical plate cards plus 14 focused concept checks), you tap anatomical structures directly on 17 hand-crafted vector engraving plates (91 inspectable structures), trace pollination and water-transport sequences, and identify iconic flora through field keys and typed Latin or English recall.\n\nEvery wrong tap tells you the exact structure you touched and its botanical role, and after grading every structure on the plate unlocks for free Herbarium Inspection.\n\nFive progressive chapters guide you from flower anatomy to real-world street-tree recognition:\n\n1 Flowers & Pollination: ovary to fruit, stamens and pollen, winter Camellia, pistil and carpel anatomy, sepals, petals, nectaries, wind vs insect pollination, and pollination pathways.\n\n2 Leaves, Veins & Bark — Street Tree ID: Ginkgo dichotomous fan veins, Japanese Maple palmate lobes, Oak pinnate lobes, parallel monocot venation, pine needle fascicles, leaf margins, birch lenticels, and opposite vs alternate MADCapHorse branching.\n\n3 Roots, Stems & How Plants Drink: root hairs and mineral uptake, xylem vs phloem transport, transpiration pull, stomata and guard cells, vascular cambium growth rings, and leaf mesophyll.\n\n4 Seeds, Fruits & Dispersal: botanical vs culinary fruits, maple samaras, drupes, pomes, oak acorns, legumes, dehiscent capsules, dandelion pappus parachutes, true berries vs aggregate fruits, and gymnosperm cones.\n\n5 Plant Families & Urban Flora: Rosaceae, Fagaceae, Asteraceae, Fabaceae nitrogen fixation, Lamiaceae square stems, ferns and sori, mosses, and twelve iconic street trees and garden plants.\n\nIncludes the reusable Botanical plate card type and ships with the Botanical Atlas painted washi deck skin.",
+   "description": "Name what grows on your street with 17 interactive 3D botanical models, sculpted flower by flower and lit like a greenhouse studio.\n\nTurn each specimen through 360°, zoom in, and tap the structure itself. Across 88 cards (74 on 3D models, 14 concept checks) and 91 inspectable structures, you dissect a flower, trace pollination and water transport step by step, and identify iconic plants by choice or by typed Latin or English name.\n\nA wrong tap names the structure you touched and what it does. After grading, labels follow the model as it turns, and every structure opens for free Herbarium Inspection.\n\nFive chapters lead from flower anatomy to recognizing real street trees:\n\n1 Flowers & Pollination: ovary to fruit, stamens and pollen, the winter Camellia, pistil, sepals, petals, nectaries, wind and insect pollination.\n\n2 Leaves, Veins & Bark (Street Tree ID): Ginkgo fans, Japanese Maple and Oak lobes, parallel veins, pine fascicles, leaf margins, birch lenticels, opposite and alternate branching.\n\n3 Roots, Stems & How Plants Drink: root hairs, xylem and phloem, transpiration pull, stomata, cambium and growth rings, leaf mesophyll.\n\n4 Seeds, Fruits & Dispersal: samaras, drupes, pomes, acorns, legumes, capsules, dandelion parachutes, true berries and conifer cones.\n\n5 Plant Families & Urban Flora: Rosaceae, Fagaceae, Asteraceae, Fabaceae, Lamiaceae, ferns, mosses, and twelve street trees and garden plants.\n\nIncludes the reusable Botanical plate 3D card type and ships with the Botanical Atlas painted washi deck skin.",
    "author": "Zibhelina",
    "tags": [
     "botany",
     "plants",
     "nature",
     "biology",
-    "interactive"
+    "interactive",
+    "3d"
    ],
-   "version": "1.0",
+   "version": "2.0",
    "updated": "2026-12-23",
    "path": "entries/decks/botanical-atlas.json",
-   "bytes": 780116,
+   "bytes": 10766511,
    "cover": "covers/decks/botanical-atlas.webp",
    "summary": {
     "decks": [
@@ -323,25 +324,25 @@
    "id": "botanical-plate",
    "kind": "type",
    "name": "Botanical plate",
-   "description": "An interactive 19th-century botanical field-folio card type featuring hand-crafted, anatomically accurate vector engraving plates that adapt seamlessly to light parchment and dark herbarium themes.\n\nSupports three learning modes out of the box: tap-part (locate anatomical structures with instant wrong-tap botanical identity and function feedback), match-feature (structured field-key choices or typed Latin/English recall with typo forgiveness and soft-fail retry hints), and inspect-sequence (multi-step physiological and dissection traces).\n\nAfter grading, every plate unlocks Post-answer Herbarium Inspection so learners can tap any structure to read its botanical name, Latin term, and function. Ships with 17 complete botanical plates and six live example cards.",
+   "description": "Studio-lit 3D botanical models as a card type: turn a sculpted specimen through 360°, zoom in, and tap the structure itself, on light and dark themes, with a mouse, a finger or the keyboard.\n\nThree modes: tap-part (find a structure; a wrong tap names what you touched and what it does), match-feature (choices, or typed Latin or English recall with typo forgiveness and retry hints), and inspect-sequence (tap the steps of a process in order).\n\nAfter grading, labels follow the model as it turns and every structure opens for Herbarium Inspection with its name, Latin term and function. Ships with 17 models and six live example cards.",
    "author": "Zibhelina",
    "tags": [
     "botany",
     "plants",
     "biology",
     "interactive",
-    "svg"
+    "3d"
    ],
-   "version": "1.0",
+   "version": "2.0",
    "updated": "2026-12-23",
    "path": "entries/types/botanical-plate.json",
-   "bytes": 696247,
+   "bytes": 10682828,
    "summary": {
     "types": [
      {
       "id": "botanical-plate",
       "name": "Botanical plate",
-      "description": "Interactive 19th-century botanical field folio card type with hand-crafted, anatomically accurate vector engraving plates that adapt to light parchment and dark herbarium themes. Supports three modes: tap-part (tap anatomical structures with wrong-tap botanical identity & role feedback), match-feature (structured field-key choices or typed Latin/English recall with typo forgiveness and soft-fail retry hints), and inspect-sequence (multi-step physiological & dissection traces), plus post-answer Herbarium Inspection of every structure on the plate.",
+      "description": "Studio-lit 3D botanical models you turn through 360° and tap, on light and dark themes. Three modes: tap-part (tap a structure; a wrong tap names what you touched and what it does), match-feature (choices, or typed Latin or English recall with typo forgiveness and retry hints), and inspect-sequence (tap the steps of a process in order). After grading, every structure on the model can be inspected.",
       "grader": "script",
       "fields": [
        "mode",
@@ -363,8 +364,8 @@
        "explanation"
       ],
       "assets": {
-       "files": 1,
-       "bytes": 397844
+       "files": 18,
+       "bytes": 7452687
       }
      }
     ],
