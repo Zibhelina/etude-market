@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T00:19:00.940Z",
+ "generated": "2026-12-24T00:42:14.922Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -18,10 +18,10 @@
     "openings",
     "3d"
    ],
-   "version": "2.0",
+   "version": "2.1",
    "updated": "2026-12-24",
    "path": "entries/decks/chess.json",
-   "bytes": 1721839,
+   "bytes": 1722204,
    "cover": "covers/decks/chess.webp",
    "media": [
     "media/decks/chess/01-mate-in-one-phone.webp",
@@ -76,6 +76,141 @@
      "White to move. Checkmate in one.",
      "Black to move. Checkmate in one.",
      "Black to move. Checkmate in two."
+    ]
+   }
+  },
+  {
+   "id": "piano-grand-3d",
+   "kind": "type",
+   "name": "Grand Piano 3D",
+   "description": "Play chords and jazz voicings on a studio-lit 3D grand piano with tactile bevelled keys, emerald underglow and acoustic WebAudio synthesis.\n\nSupports mouse and touch multi-tap chord building, computer keyboard rows (Z/Q), bridged WebMIDI keyboards, light and dark themes, flexible pitch-class or bass-aware voicing grading with soft-fail retries, and post-answer chord-tone playback.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "piano",
+    "music",
+    "jazz",
+    "chords",
+    "3d"
+   ],
+   "version": "2.1",
+   "updated": "2026-12-24",
+   "path": "entries/types/piano-grand-3d.json",
+   "bytes": 753417,
+   "summary": {
+    "types": [
+     {
+      "id": "piano-grand-3d",
+      "name": "Grand Piano 3D",
+      "description": "Play chords and jazz voicings on a tactile 3D grand piano with studio lighting and WebAudio sound.",
+      "grader": "script",
+      "fields": [
+       "prompt",
+       "symbol",
+       "subtitle",
+       "voicingMode",
+       "notes",
+       "spelled",
+       "after",
+       "explanation"
+      ]
+     }
+    ],
+    "items": 1,
+    "samples": [
+     "Play an E♭ major 9 chord."
+    ]
+   }
+  },
+  {
+   "id": "piano",
+   "kind": "deck",
+   "name": "Piano: Jazz Voicings, Chords & Scales",
+   "description": "Play lush jazz voicings on a studio-lit 3D grand piano, then master chords, scales, ear training, progressions and the circle of fifths key by key.\n\nNew in V2.0: 45 interactive 3D Grand Piano cards in Piano::5 Jazz Voicings (3D Grand), starting with E♭maj9 and building progressively through 9th and 13th color voicings, Bud Powell shells, Bill Evans rootless Type A and Type B voicings, ii–V–I voice-leading resolutions, altered dominants and tritone substitutions.\n\nEvery 3D Grand Piano card pairs bevelled ivory and ebony keys with WebAudio grand piano synthesis, computer keyboard and WebMIDI input, pitch-class and bass-aware grading, non-leaking soft-fail hints, and post-answer chord-tone visualization.\n\nAll 356 classic cards from V1 (Triads, Seventh chords, Scales, Circle of fifths, Name the chord, Ear training, Chords in a key, Progressions and Key signatures) keep their exact IDs and deck paths so existing learners preserve 100% of their FSRS review history.\n\nV1 foundation by Stefano Zucchini (github.com/Stefz29), expanded with 3D Grand Piano and Jazz Voicings V2.0 by Joao Henrique Costa Araujo, shared under AGPL-3.0.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "piano",
+    "jazz",
+    "music",
+    "chords",
+    "scales",
+    "music-theory",
+    "3d"
+   ],
+   "version": "2.1",
+   "updated": "2026-12-24",
+   "path": "entries/decks/piano.json",
+   "bytes": 1156355,
+   "cover": "covers/decks/piano.webp",
+   "summary": {
+    "decks": [
+     "Piano",
+     "Piano::1 Triads",
+     "Piano::2 Seventh chords",
+     "Piano::3 Scales",
+     "Piano::4 Circle of fifths",
+     "Piano::4 Circle of fifths::Memory run",
+     "Piano::5 Jazz Voicings (3D Grand)",
+     "Piano::5 Name the chord",
+     "Piano::6 Ear training",
+     "Piano::7 Chords in a key",
+     "Piano::8 Progressions",
+     "Piano::9 Key signatures"
+    ],
+    "items": 401,
+    "cardTypes": {
+     "piano-grand-3d": 45,
+     "piano-chord": 108,
+     "piano-scale": 96,
+     "circle-of-fifths": 10,
+     "piano-name-chord": 36,
+     "piano-ear-chord": 5,
+     "piano-key-chord": 48,
+     "piano-progression": 48,
+     "piano-key-signature": 5
+    },
+    "types": [
+     {
+      "id": "piano-grand-3d",
+      "name": "Grand Piano 3D"
+     },
+     {
+      "id": "circle-of-fifths",
+      "name": "Circle of fifths"
+     },
+     {
+      "id": "piano-chord",
+      "name": "Piano chord"
+     },
+     {
+      "id": "piano-ear-chord",
+      "name": "Piano: hear the chord"
+     },
+     {
+      "id": "piano-key-chord",
+      "name": "Piano: chord of a key"
+     },
+     {
+      "id": "piano-key-signature",
+      "name": "Piano: key signatures"
+     },
+     {
+      "id": "piano-name-chord",
+      "name": "Piano: name the chord"
+     },
+     {
+      "id": "piano-progression",
+      "name": "Piano: chord progression"
+     },
+     {
+      "id": "piano-scale",
+      "name": "Piano scale"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Play an E♭ major 9 chord.",
+     "Play a C major 9 chord.",
+     "Play an F major 9 chord."
     ]
    }
   },
@@ -377,48 +512,6 @@
      "Algeria",
      "Angola",
      "Benin"
-    ]
-   }
-  },
-  {
-   "id": "piano-grand-3d",
-   "kind": "type",
-   "name": "Grand Piano 3D",
-   "description": "Play chords and jazz voicings on a studio-lit 3D grand piano with tactile bevelled keys, emerald underglow and acoustic WebAudio synthesis.\n\nSupports mouse and touch multi-tap chord building, computer keyboard rows (Z/Q), bridged WebMIDI keyboards, light and dark themes, flexible pitch-class or bass-aware voicing grading with soft-fail retries, and post-answer chord-tone playback.",
-   "author": "Joao Henrique Costa Araujo",
-   "tags": [
-    "piano",
-    "music",
-    "jazz",
-    "chords",
-    "3d"
-   ],
-   "version": "2.0",
-   "updated": "2026-12-23",
-   "path": "entries/types/piano-grand-3d.json",
-   "bytes": 753218,
-   "summary": {
-    "types": [
-     {
-      "id": "piano-grand-3d",
-      "name": "Grand Piano 3D",
-      "description": "Play chords and jazz voicings on a tactile 3D grand piano with studio lighting and WebAudio sound.",
-      "grader": "script",
-      "fields": [
-       "prompt",
-       "symbol",
-       "subtitle",
-       "voicingMode",
-       "notes",
-       "spelled",
-       "after",
-       "explanation"
-      ]
-     }
-    ],
-    "items": 1,
-    "samples": [
-     "Play an E♭ major 9 chord."
     ]
    }
   },
@@ -793,99 +886,6 @@
      "Connect the three stars of Orion's Belt.",
      "Which three bright stars in a row mark Orion's belt?",
      "Which constellation is drawn in gold?"
-    ]
-   }
-  },
-  {
-   "id": "piano",
-   "kind": "deck",
-   "name": "Piano: Jazz Voicings, Chords & Scales",
-   "description": "Play lush jazz voicings on a studio-lit 3D grand piano, then master chords, scales, ear training, progressions and the circle of fifths key by key.\n\nNew in V2.0: 45 interactive 3D Grand Piano cards in Piano::5 Jazz Voicings (3D Grand), starting with E♭maj9 and building progressively through 9th and 13th color voicings, Bud Powell shells, Bill Evans rootless Type A and Type B voicings, ii–V–I voice-leading resolutions, altered dominants and tritone substitutions.\n\nEvery 3D Grand Piano card pairs bevelled ivory and ebony keys with WebAudio grand piano synthesis, computer keyboard and WebMIDI input, pitch-class and bass-aware grading, non-leaking soft-fail hints, and post-answer chord-tone visualization.\n\nAll 356 classic cards from V1 (Triads, Seventh chords, Scales, Circle of fifths, Name the chord, Ear training, Chords in a key, Progressions and Key signatures) keep their exact IDs and deck paths so existing learners preserve 100% of their FSRS review history.\n\nV1 foundation by Stefano Zucchini (github.com/Stefz29), expanded with 3D Grand Piano and Jazz Voicings V2.0 by Joao Henrique Costa Araujo, shared under AGPL-3.0.",
-   "author": "Joao Henrique Costa Araujo",
-   "tags": [
-    "piano",
-    "jazz",
-    "music",
-    "chords",
-    "scales",
-    "music-theory",
-    "3d"
-   ],
-   "version": "2.0",
-   "updated": "2026-12-23",
-   "path": "entries/decks/piano.json",
-   "bytes": 1156156,
-   "cover": "covers/decks/piano.webp",
-   "summary": {
-    "decks": [
-     "Piano",
-     "Piano::1 Triads",
-     "Piano::2 Seventh chords",
-     "Piano::3 Scales",
-     "Piano::4 Circle of fifths",
-     "Piano::4 Circle of fifths::Memory run",
-     "Piano::5 Jazz Voicings (3D Grand)",
-     "Piano::5 Name the chord",
-     "Piano::6 Ear training",
-     "Piano::7 Chords in a key",
-     "Piano::8 Progressions",
-     "Piano::9 Key signatures"
-    ],
-    "items": 401,
-    "cardTypes": {
-     "piano-grand-3d": 45,
-     "piano-chord": 108,
-     "piano-scale": 96,
-     "circle-of-fifths": 10,
-     "piano-name-chord": 36,
-     "piano-ear-chord": 5,
-     "piano-key-chord": 48,
-     "piano-progression": 48,
-     "piano-key-signature": 5
-    },
-    "types": [
-     {
-      "id": "piano-grand-3d",
-      "name": "Grand Piano 3D"
-     },
-     {
-      "id": "circle-of-fifths",
-      "name": "Circle of fifths"
-     },
-     {
-      "id": "piano-chord",
-      "name": "Piano chord"
-     },
-     {
-      "id": "piano-ear-chord",
-      "name": "Piano: hear the chord"
-     },
-     {
-      "id": "piano-key-chord",
-      "name": "Piano: chord of a key"
-     },
-     {
-      "id": "piano-key-signature",
-      "name": "Piano: key signatures"
-     },
-     {
-      "id": "piano-name-chord",
-      "name": "Piano: name the chord"
-     },
-     {
-      "id": "piano-progression",
-      "name": "Piano: chord progression"
-     },
-     {
-      "id": "piano-scale",
-      "name": "Piano scale"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Play an E♭ major 9 chord.",
-     "Play a C major 9 chord.",
-     "Play an F major 9 chord."
     ]
    }
   },
