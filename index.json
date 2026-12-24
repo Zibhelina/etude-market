@@ -1,8 +1,159 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T04:13:57.337Z",
+ "generated": "2026-12-24T20:10:01.359Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
+  {
+   "id": "ecg-mastery",
+   "kind": "deck",
+   "name": "12-Lead ECG & Cardiac Rhythm Mastery",
+   "description": "Learn to read a 12-lead ECG by measuring it, not by memorizing pictures.\n\nDrag calipers across rhythm strips on real millimeter paper. Turn a 3D heart to find where conduction fails or which artery is blocked. Swing the QRS vector until it fits the limb leads. On a full 12-lead tracing, magnify the J point, tap the leads that matter and name the finding.\n\nThe deck has 66 interactive items in nine skills: intervals and calibration, axis, AV block, fast rhythms from above and below the ventricles, infarct localization, bundle branch blocks and hypertrophy, and the patterns of electrolytes, drugs and pericarditis. Look-alikes come up throughout, such as posterior infarction, Wellens syndrome and an infarct inside a left bundle branch block.\n\nEvery item ends with a short explanation of why the finding looks the way it does. Two timed runs put six patients each on a live monitor, and you can replay them whenever you like.\n\nTracings are generated from published measurements, not taken from patients. Works offline with mouse, touch and keyboard, in light and dark themes.\n\nFor education only. It doesn't replace clinical judgment or local protocols.",
+   "author": "Zibhelina",
+   "tags": [
+    "ecg",
+    "ekg",
+    "cardiology",
+    "medicine",
+    "nursing",
+    "paramedic",
+    "acls",
+    "usmle",
+    "arrhythmia",
+    "3d",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/ecg-mastery.json",
+   "bytes": 992052,
+   "cover": "covers/decks/ecg-mastery.webp",
+   "media": [
+    "media/decks/ecg-mastery/01-heart-conduction.webp",
+    "media/decks/ecg-mastery/02-calipers.webp",
+    "media/decks/ecg-mastery/03-twelve-lead.webp",
+    "media/decks/ecg-mastery/04-gauntlet.webp"
+   ],
+   "summary": {
+    "decks": [
+     "12-Lead ECG",
+     "12-Lead ECG::01 Heart Rate, Intervals & Paper Calibration",
+     "12-Lead ECG::02 Mean Electrical Axis & Hexaxial System",
+     "12-Lead ECG::03 Sinus Rhythms & AV Conduction Blocks",
+     "12-Lead ECG::04 Supraventricular Tachyarrhythmias",
+     "12-Lead ECG::05 Ventricular Arrhythmias & Escape Rhythms",
+     "12-Lead ECG::06 Acute Coronary Syndromes & STEMI Localization",
+     "12-Lead ECG::07 Bundle Branch Blocks & Chamber Hypertrophy",
+     "12-Lead ECG::08 Electrolytes, Drug Toxicity & Pericarditis",
+     "12-Lead ECG::09 Code Blue Rhythm Triage Gauntlet"
+    ],
+    "items": 66,
+    "cardTypes": {
+     "ecg-heart-3d": 12,
+     "ecg-caliper-strip": 30,
+     "ecg-12lead-desk": 22,
+     "ecg-triage-drill": 2
+    },
+    "types": [
+     {
+      "id": "ecg-heart-3d",
+      "name": "3D Conduction Heart"
+     },
+     {
+      "id": "ecg-caliper-strip",
+      "name": "ECG Caliper Strip"
+     },
+     {
+      "id": "ecg-12lead-desk",
+      "name": "12-Lead Desk"
+     },
+     {
+      "id": "ecg-triage-drill",
+      "name": "Rhythm Triage Gauntlet"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Tap the structure that holds the impulse back before the ventricles fire.",
+     "Bracket one R–R interval, then pick the heart rate.",
+     "Measure the PR interval, then judge AV conduction."
+    ]
+   }
+  },
+  {
+   "id": "calculus-mastery",
+   "kind": "deck",
+   "name": "Calculus I–III: Visual & Symbolic Mastery",
+   "description": "Learn calculus by handling it: fold a box to its largest volume, aim a gradient uphill on a 3D surface, and drag a tangent until its slope is right.\n\nThe deck has 68 interactive cards in nine subdecks, and each subdeck covers one skill: limits, derivatives, implicit differentiation, optimization and related rates, definite integrals, integration by parts, Taylor series, partial derivatives and gradients, and a timed gauntlet.\n\nThree kinds of card carry the course. On 3D surfaces and solids you slice, tilt and locate. On precise 2D graphs you drag probes, bounds and polynomial degrees. On the symbolic workbench you build a derivation one line at a time, assemble a substitution, or find the flaw in a worked answer.\n\nEvery answer comes with a short explanation of why it works and the common trap to avoid. Two timed runs of six problems build speed, and you can replay them whenever you like.\n\nWorks offline with mouse, touch and keyboard, in light and dark themes.",
+   "author": "Zibhelina",
+   "tags": [
+    "calculus",
+    "math",
+    "limits",
+    "derivatives",
+    "integrals",
+    "taylor-series",
+    "multivariable",
+    "gradients",
+    "3d",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/calculus-mastery.json",
+   "bytes": 962189,
+   "cover": "covers/decks/calculus-mastery.webp",
+   "media": [
+    "media/decks/calculus-mastery/01-surface-dark.webp",
+    "media/decks/calculus-mastery/02-solid-light.webp",
+    "media/decks/calculus-mastery/03-curve-dark.webp",
+    "media/decks/calculus-mastery/04-workbench-light.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Calculus",
+     "Calculus::01 Evaluating Limits & Continuity",
+     "Calculus::02 Derivatives & Chain Rule",
+     "Calculus::03 Implicit & Logarithmic Differentiation",
+     "Calculus::04 Optimization & Related Rates",
+     "Calculus::05 Definite Integrals & u-Substitution",
+     "Calculus::06 Integration by Parts & Improper Integrals",
+     "Calculus::07 Taylor Series & Convergence",
+     "Calculus::08 Partial Derivatives & Gradients",
+     "Calculus::09 Calculus Fluency Gauntlet"
+    ],
+    "items": 68,
+    "cardTypes": {
+     "calc-curve-lab": 24,
+     "calc-work-bench": 24,
+     "calc-surface-3d": 18,
+     "calc-gauntlet": 2
+    },
+    "types": [
+     {
+      "id": "calc-surface-3d",
+      "name": "Calculus 3D Studio"
+     },
+     {
+      "id": "calc-curve-lab",
+      "name": "Calculus Curve Lab"
+     },
+     {
+      "id": "calc-work-bench",
+      "name": "Calculus Workbench"
+     },
+     {
+      "id": "calc-gauntlet",
+      "name": "Calculus Gauntlet"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "What is lim _x→ 2 f(x)?",
+     "Which statement describes f as x→ 3?",
+     "Dial the largest δ that keeps f(x) inside the ε-band."
+    ]
+   }
+  },
   {
    "id": "chess",
    "kind": "deck",
@@ -80,6 +231,79 @@
    }
   },
   {
+   "id": "cs-algorithms-system-design",
+   "kind": "deck",
+   "name": "CS Algorithms & System Design",
+   "description": "Learn algorithms and system design by working on them: tap the overloaded server in a 3D cluster, find the faulty line, drag code into order, or settle a graph the way Dijkstra would.\n\nThe deck has 78 interactive cards in 9 skills, from Big-O and recurrences through hashing, trees, graphs and dynamic programming to operating systems, storage engines and distributed consensus. Every card explains why the answer holds and where people usually slip.\n\nThere are four kinds of card. A 3D stage shows clusters, Raft quorums, hash rings and storage trees. A canvas has growth curves, graph walks and dynamic programming tables. A code workbench covers bug hunts, traces, ordering and system diagrams. Timed sprints deal six fresh rounds from a pool of 60 questions.\n\nIf you already study version 1, updating keeps your review history. All 72 original cards are still here, rebuilt for the new stages, with 6 new ones.",
+   "author": "Zibhelina",
+   "tags": [
+    "computer-science",
+    "algorithms",
+    "data-structures",
+    "system-design",
+    "interviews",
+    "networking",
+    "databases",
+    "distributed-systems"
+   ],
+   "version": "2.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/cs-algorithms-system-design.json",
+   "bytes": 1062161,
+   "cover": "covers/decks/cs-algorithms-system-design.webp",
+   "media": [
+    "media/decks/cs-algorithms-system-design/01-topology-3d.webp",
+    "media/decks/cs-algorithms-system-design/02-graph-canvas.webp",
+    "media/decks/cs-algorithms-system-design/03-trace-bench.webp",
+    "media/decks/cs-algorithms-system-design/04-sprint-drill.webp"
+   ],
+   "summary": {
+    "decks": [
+     "CS & System Design",
+     "CS & System Design::01 Big-O & Recurrence Mastery",
+     "CS & System Design::02 Sliding Window, Hashing & Two Pointers",
+     "CS & System Design::03 Trees, Heaps & Tries",
+     "CS & System Design::04 Graph Traversal & Shortest Paths",
+     "CS & System Design::05 Dynamic Programming State Design",
+     "CS & System Design::06 Concurrency, Locks & OS Primitives",
+     "CS & System Design::07 Storage Engines, Indexing & Caching",
+     "CS & System Design::08 Distributed Consensus & Architecture",
+     "CS & System Design::09 Complexity & Bug-Hunt Sprint"
+    ],
+    "items": 78,
+    "cardTypes": {
+     "cs-graph-canvas": 22,
+     "cs-trace-bench": 33,
+     "cs-topology-3d": 19,
+     "cs-sprint-drill": 4
+    },
+    "types": [
+     {
+      "id": "cs-topology-3d",
+      "name": "CS Topology 3D"
+     },
+     {
+      "id": "cs-graph-canvas",
+      "name": "CS Graph Canvas"
+     },
+     {
+      "id": "cs-trace-bench",
+      "name": "Code Trace Workbench"
+     },
+     {
+      "id": "cs-sprint-drill",
+      "name": "Complexity & Bug Sprint"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "What does one append cost, amortized over n appends?",
+     "Which curve does the merge sort recurrence follow?",
+     "How does the number of Hanoi moves grow with n disks?"
+    ]
+   }
+  },
+  {
    "id": "piano-grand-3d",
    "kind": "type",
    "name": "Grand Piano 3D",
@@ -118,6 +342,300 @@
     "items": 1,
     "samples": [
      "Play an E♭ major 9 chord."
+    ]
+   }
+  },
+  {
+   "id": "linear-algebra-visual",
+   "kind": "deck",
+   "name": "Linear Algebra: Spaces, Matrices & Eigenvalues",
+   "description": "Learn linear algebra by moving it: drag basis vectors to build a matrix, sweep for eigenvectors, and row-reduce with exact fractions.\n\nThe deck has 66 interactive cards in nine subdecks, and each subdeck covers one skill: span and independence, matrix transformations, determinants, row reduction and rank, eigenvalues, projections and Gram-Schmidt, quadratic forms, the singular value decomposition, and a timed gauntlet.\n\nThree kinds of card carry the course. In 3D you orbit planes, sheared boxes, quadratic surfaces and ellipsoids. On the 2D plane you drag vectors and watch the grid follow. On the matrix workbench you apply row operations, read off ranks and eigenvalues, and probe a matrix until you can classify it.\n\nEvery answer comes with a short explanation of why it works and the common mistake to avoid. Two timed runs of six questions build speed, and you can replay them whenever you like.\n\nWorks offline with mouse, touch and keyboard, in light and dark themes.",
+   "author": "Zibhelina",
+   "tags": [
+    "linear-algebra",
+    "math",
+    "matrices",
+    "vectors",
+    "eigenvalues",
+    "svd",
+    "determinants",
+    "3d",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/linear-algebra-visual.json",
+   "bytes": 1019382,
+   "cover": "covers/decks/linear-algebra-visual.webp",
+   "media": [
+    "media/decks/linear-algebra-visual/01-space-3d.webp",
+    "media/decks/linear-algebra-visual/02-plane-2d.webp",
+    "media/decks/linear-algebra-visual/03-row-bench.webp",
+    "media/decks/linear-algebra-visual/04-gauntlet.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Linear Algebra",
+     "Linear Algebra::01 Vector Span & Linear Independence",
+     "Linear Algebra::02 Matrix Transformations & Composition",
+     "Linear Algebra::03 Determinants, Area & Volume",
+     "Linear Algebra::04 Row Reduction, Rank & Null Space",
+     "Linear Algebra::05 Eigenvalues & Eigenvectors",
+     "Linear Algebra::06 Orthogonality, Projections & Gram-Schmidt",
+     "Linear Algebra::07 Symmetric Matrices & Quadratic Forms",
+     "Linear Algebra::08 Singular Value Decomposition (SVD)",
+     "Linear Algebra::09 Linear Algebra Fluency Gauntlet"
+    ],
+    "items": 66,
+    "cardTypes": {
+     "la-plane-2d": 24,
+     "la-space-3d": 20,
+     "la-row-bench": 20,
+     "la-gauntlet": 2
+    },
+    "types": [
+     {
+      "id": "la-space-3d",
+      "name": "Linear Algebra 3D Space"
+     },
+     {
+      "id": "la-plane-2d",
+      "name": "Linear Algebra 2D Plane"
+     },
+     {
+      "id": "la-row-bench",
+      "name": "Matrix Workbench"
+     },
+     {
+      "id": "la-gauntlet",
+      "name": "Linear Algebra Gauntlet"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Mix v₁ and v₂ to land exactly on b.",
+     "Move v₂ so that span\\v₁,v₂\\ is only a line.",
+     "Find the coordinates of x in the skewed basis B=\\b₁,b₂\\."
+    ]
+   }
+  },
+  {
+   "id": "ml-systems",
+   "kind": "deck",
+   "name": "Machine Learning",
+   "description": "Learn how machine learning and deep learning systems work by operating them. Dial a learning rate until descent on a 3D loss surface starts to diverge. Walk gradients back through a computation graph by hand. Tap the cells of a causal mask, pad a convolution to the shape you need and slide a threshold to the best F1.\n\nThe deck has 66 interactive cards in nine skills: loss functions and gradient descent, backpropagation, regularization, trees and SVMs, convolutional networks, attention and Transformers, optimization and normalization, evaluation and LLM inference, and a timed gauntlet.\n\nYou work with real numbers throughout. You will count Conv2D and SwiGLU parameters, compute LayerNorm and RMSNorm by hand, find the size of a KV cache in MiB and read training logs to explain a NaN loss. Every numeric answer is recomputed from its formula when the deck is built and checked.\n\nEvery card ends with a short explanation of why the answer holds and the mistake people usually make. Two timed runs give you six questions each, and you can replay them whenever you like.\n\nWorks offline with mouse, touch and keyboard, in light and dark themes.",
+   "author": "Zibhelina",
+   "tags": [
+    "machine-learning",
+    "deep-learning",
+    "backpropagation",
+    "transformers",
+    "optimization",
+    "llm",
+    "neural-networks",
+    "computer-science",
+    "3d",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/ml-systems.json",
+   "bytes": 1072908,
+   "cover": "covers/decks/ml-systems.webp",
+   "media": [
+    "media/decks/ml-systems/01-loss-surface-dark.webp",
+    "media/decks/ml-systems/02-attention-mask-light.webp",
+    "media/decks/ml-systems/03-backprop-dark.webp",
+    "media/decks/ml-systems/04-gauntlet-light.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Machine Learning",
+     "Machine Learning::01 Loss Functions & Gradient Descent",
+     "Machine Learning::02 Backpropagation & Computation Graphs",
+     "Machine Learning::03 Regularization & Bias-Variance Tradeoff",
+     "Machine Learning::04 Decision Trees, Ensembles & SVMs",
+     "Machine Learning::05 Convolutional Networks & Receptive Fields",
+     "Machine Learning::06 Attention & Transformer Architecture",
+     "Machine Learning::07 Optimization, Normalization & Training Dynamics",
+     "Machine Learning::08 Evaluation Metrics, Calibration & LLM Inference",
+     "Machine Learning::09 ML Systems Fluency Gauntlet"
+    ],
+    "items": 66,
+    "cardTypes": {
+     "ml-attention-lab": 19,
+     "ml-graph-bench": 32,
+     "ml-landscape-3d": 13,
+     "ml-gauntlet": 2
+    },
+    "types": [
+     {
+      "id": "ml-landscape-3d",
+      "name": "ML 3D Geometry & Loss Stage"
+     },
+     {
+      "id": "ml-attention-lab",
+      "name": "ML Attention, CNN & Curve Lab"
+     },
+     {
+      "id": "ml-graph-bench",
+      "name": "ML Backprop, Arithmetic & Diagnostics Bench"
+     },
+     {
+      "id": "ml-gauntlet",
+      "name": "ML Systems Fluency Gauntlet"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Which constant prediction y minimizes MAE on this data?",
+     "Compute (∂ L)/(∂ z) and (∂ L)/(∂ w) for this sigmoid classifier.",
+     "Compute p₀ and the first two logit gradients."
+    ]
+   }
+  },
+  {
+   "id": "periodic-table",
+   "kind": "deck",
+   "name": "Periodic Table & Atomic Chemistry",
+   "description": "Learn all 118 elements, then the chemistry that explains them: orbitals, molecular shapes, periodic trends, bonding, acids and galvanic cells.\n\nThe elements come first. Each one is asked eight ways, from its symbol and its place on the table to its electron configuration, in two subdecks: main-group elements, then transition metals, lanthanides and actinides.\n\nSix more subdecks hold 62 interactive cards. Fill orbital boxes with electrons, turn real 3D orbitals and find their nodes, build molecules from electron domains, rank atoms and ions, drag along a titration curve, and wire up a galvanic cell. Every answer comes with a short explanation of why it works and the mistake to avoid. Two timed runs of six questions finish the deck, and you can replay them whenever you like.\n\nUpdating from an earlier version keeps every element card and its review history. The cards move into the two new element subdecks.\n\nWorks with mouse, touch and keyboard, in light and dark themes, without a connection. Element data from PubChem.",
+   "author": "Zibhelina",
+   "tags": [
+    "chemistry",
+    "periodic-table",
+    "science",
+    "general-chemistry",
+    "3d",
+    "interactive"
+   ],
+   "version": "3.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/periodic-table.json",
+   "bytes": 1562260,
+   "cover": "covers/decks/periodic-table.webp",
+   "media": [
+    "media/decks/periodic-table/01-galvanic-cell-light.webp",
+    "media/decks/periodic-table/02-molecule-builder-dark.webp",
+    "media/decks/periodic-table/03-titration-light.webp",
+    "media/decks/periodic-table/04-periodic-table-dark.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Periodic Table",
+     "Periodic Table::01 Main-Group Elements & Symbols",
+     "Periodic Table::02 Transition, Lanthanide & Actinide Elements",
+     "Periodic Table::03 Atomic Structure & Electron Configurations",
+     "Periodic Table::04 3D Orbitals & VSEPR Molecular Geometry",
+     "Periodic Table::05 Periodic Trends (Radius, IE & Electronegativity)",
+     "Periodic Table::06 Bonding, Polarity & Hybridization",
+     "Periodic Table::07 Stoichiometry, Acids, Bases & Titration",
+     "Periodic Table::08 Thermodynamics, Equilibrium & Galvanic Cells",
+     "Periodic Table::09 Chemistry Fluency Gauntlet"
+    ],
+    "items": 1008,
+    "cardTypes": {
+     "chem-table-lab": 954,
+     "chem-lab-bench": 32,
+     "chem-orbital-3d": 20,
+     "chem-gauntlet": 2
+    },
+    "types": [
+     {
+      "id": "chem-orbital-3d",
+      "name": "3D Orbital & Molecule Studio"
+     },
+     {
+      "id": "chem-table-lab",
+      "name": "Periodic Table Lab"
+     },
+     {
+      "id": "chem-lab-bench",
+      "name": "Chemistry Lab Bench"
+     },
+     {
+      "id": "chem-gauntlet",
+      "name": "Chemistry Gauntlet"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Hydrogen — Symbol",
+     "Helium — Symbol",
+     "Lithium — Symbol"
+    ]
+   }
+  },
+  {
+   "id": "physics-mechanics-em",
+   "kind": "deck",
+   "name": "Physics: Classical Mechanics & Electromagnetism",
+   "description": "Learn mechanics and electromagnetism by working the apparatus yourself. Tilt a brass ramp until the block slips, snap forces onto a free-body diagram, slide a mass along a beam until it balances, and turn a 3D bench to see where a magnetic force points.\n\nThe deck has 66 interactive cards. Eight parts teach one skill each: projectile motion, Newton's laws, energy, momentum and torque, waves, electric fields, circuits, and magnetism with induction. The ninth holds two timed runs of six quick questions you can replay whenever you like.\n\nFour kinds of card do the work: 3D benches, moving 2D simulations, schematics with probes and switches, and the timed runs. A probe on the quantity you're asked for reads \"?\" until you press Check. Then the circuit runs, the carts rebound, and you can see why the answer holds.\n\nEvery card explains the idea and the mistake people usually make. The physics is calculated in SI units with g = 9.8 m/s², and equations are typeset throughout.\n\nWorks offline with mouse, touch and keyboard, in light and dark themes.",
+   "author": "Zibhelina",
+   "tags": [
+    "physics",
+    "mechanics",
+    "electromagnetism",
+    "kinematics",
+    "circuits",
+    "waves",
+    "ap-physics",
+    "3d",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/physics-mechanics-em.json",
+   "bytes": 1028880,
+   "cover": "covers/decks/physics-mechanics-em.webp",
+   "media": [
+    "media/decks/physics-mechanics-em/01-lorentz-3d.webp",
+    "media/decks/physics-mechanics-em/02-fbd-lab.webp",
+    "media/decks/physics-mechanics-em/03-kirchhoff-circuit.webp",
+    "media/decks/physics-mechanics-em/04-gauntlet.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Physics",
+     "Physics::01 Kinematics & Projectile Motion",
+     "Physics::02 Free-Body Diagrams & Newton's Laws",
+     "Physics::03 Work, Energy & Conservation",
+     "Physics::04 Momentum, Collisions & Torque",
+     "Physics::05 Oscillations, Waves & Resonance",
+     "Physics::06 Electric Fields, Gauss's Law & Potential",
+     "Physics::07 DC/RC Circuits & Kirchhoff's Laws",
+     "Physics::08 Magnetism, Lorentz Force & Faraday Induction",
+     "Physics::09 Physics Intuition Gauntlet"
+    ],
+    "items": 66,
+    "cardTypes": {
+     "phys-field-lab": 26,
+     "phys-bench-3d": 18,
+     "phys-circuit-lab": 20,
+     "phys-gauntlet": 2
+    },
+    "types": [
+     {
+      "id": "phys-bench-3d",
+      "name": "Physics 3D Bench"
+     },
+     {
+      "id": "phys-field-lab",
+      "name": "Physics Field Lab"
+     },
+     {
+      "id": "phys-circuit-lab",
+      "name": "Circuit & Conservation Lab"
+     },
+     {
+      "id": "phys-gauntlet",
+      "name": "Physics Intuition Gauntlet"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Find the displacement from the velocity–time graph.",
+     "Scrub the timeline to the particle's turning point.",
+     "Double the speed under constant braking: how far to stop?"
     ]
    }
   },
@@ -211,6 +729,81 @@
      "Play an E♭ major 9 chord.",
      "Play a C major 9 chord.",
      "Play an F major 9 chord."
+    ]
+   }
+  },
+  {
+   "id": "probability-stats",
+   "kind": "deck",
+   "name": "Probability, Bayesian Inference & Statistics",
+   "description": "Learn probability and statistics by moving the picture and doing the calculation. Tilt a 3D bell surface and slice it to see a conditional distribution. Grow a Beta posterior one coin flip at a time. Roll down a squared-error bowl to the best-fitting line. Drag a rejection boundary and watch both kinds of error respond.\n\nThe deck has 66 interactive cards in nine subdecks: counting and conditional probability, Bayes' theorem, discrete distributions, continuous distributions, expectation and covariance, the central limit theorem, hypothesis testing, linear regression, and a timed gauntlet. Each subdeck trains one skill, from the picture to the calculation to the mistake most people make.\n\nAnswers can be exact fractions or decimals. If you make a familiar slip, such as reporting one tail of a two-sided test, the card points at it and lets you try again. Every card ends with a short explanation of why the answer holds.\n\nTwo timed runs of six questions build speed for exams and for quant or data interviews. Replay them as often as you like.\n\nIt works with mouse, touch and keyboard, in light and dark themes, and offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "probability",
+    "statistics",
+    "bayesian",
+    "inference",
+    "regression",
+    "math",
+    "data-science",
+    "quant",
+    "3d",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/probability-stats.json",
+   "bytes": 997165,
+   "cover": "covers/decks/probability-stats.webp",
+   "media": [
+    "media/decks/probability-stats/01-joint-density-dark.webp",
+    "media/decks/probability-stats/02-unit-square-light.webp",
+    "media/decks/probability-stats/03-workbench-dark.webp",
+    "media/decks/probability-stats/04-gauntlet-light.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Probability & Statistics",
+     "Probability & Statistics::01 Combinatorics & Conditional Probability",
+     "Probability & Statistics::02 Bayes' Theorem & Posterior Updating",
+     "Probability & Statistics::03 Discrete Distributions (Binomial, Poisson, Geometric)",
+     "Probability & Statistics::04 Continuous Distributions & Transformations",
+     "Probability & Statistics::05 Expectation, Variance & Covariance",
+     "Probability & Statistics::06 Central Limit Theorem & Sampling",
+     "Probability & Statistics::07 Hypothesis Testing, p-Values & Power",
+     "Probability & Statistics::08 Linear Regression & Residual Diagnostics",
+     "Probability & Statistics::09 Quant & Stats Fluency Gauntlet"
+    ],
+    "items": 66,
+    "cardTypes": {
+     "prob-calc-bench": 32,
+     "prob-dist-lab": 23,
+     "prob-surface-3d": 9,
+     "prob-gauntlet": 2
+    },
+    "types": [
+     {
+      "id": "prob-surface-3d",
+      "name": "Probability 3D Studio"
+     },
+     {
+      "id": "prob-dist-lab",
+      "name": "Probability Lab"
+     },
+     {
+      "id": "prob-calc-bench",
+      "name": "Probability Workbench"
+     },
+     {
+      "id": "prob-gauntlet",
+      "name": "Probability Gauntlet"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "How many 3-person committees keep the two rivals apart?",
+     "How many ways can every cluster get at least one GPU?",
+     "Set the dividers so P(A∩ B)=0.30 and P(B)=0.45."
     ]
    }
   },
@@ -844,88 +1437,6 @@
      "Seat both DDR5 SO-DIMMs in this laptop's memory slots.",
      "Install the NVMe drive and the Wi-Fi 6E card in this laptop.",
      "Fit the 5G modem, then reconnect the laptop's internal battery lead."
-    ]
-   }
-  },
-  {
-   "id": "cs-algorithms-system-design",
-   "kind": "deck",
-   "name": "CS Algorithms & System Design",
-   "description": "Practice core algorithms, data structures, concurrency, networking, databases, and distributed systems through 72 interactive engineering cards and 60 timed rapid-fire prompts.\n\nEight ordered chapters progress from Big-O recurrences and amortized analysis through arrays, hashing, sliding windows, trees, heaps, tries, graphs, dynamic programming, greedy proofs, OS concurrency, TCP/HTTP networking, storage engines, caching, and Raft consensus.\n\nEvery card uses a purpose-built interactive stage rather than static text recall: click the buggy line or predict stdout with a state-trace table, pick asymptotic growth directly on a calibrated 6-curve Big-O plane, reorder Parsons algorithm blocks while leaving out a bug distractor, diagnose bottleneck nodes or slot architectural fixes on live vector topologies, and complete multi-blank technical specs with character-level diff feedback.\n\nChapter 08 closes the deck with four playable 10-question Velocity Blitz drills (drawn from 60 curated prompts) featuring keyboard shortcuts, an optional 60-second pace bar, mute-by-default WebAudio cues, and a full accuracy, speed, and streak breakdown.",
-   "author": "Joao Henrique Costa Araujo",
-   "tags": [
-    "computer-science",
-    "algorithms",
-    "data-structures",
-    "system-design",
-    "interviews",
-    "networking",
-    "databases",
-    "distributed-systems"
-   ],
-   "version": "1",
-   "updated": "2026-12-23",
-   "path": "entries/decks/cs-algorithms-system-design.json",
-   "bytes": 373039,
-   "cover": "covers/decks/cs-algorithms-system-design.webp",
-   "media": [
-    "media/decks/cs-algorithms-system-design/01-code-trace-desktop.webp",
-    "media/decks/cs-algorithms-system-design/02-arch-lab-desktop.webp",
-    "media/decks/cs-algorithms-system-design/03-speed-blitz-desktop.webp",
-    "media/decks/cs-algorithms-system-design/04-phone-study.webp"
-   ],
-   "summary": {
-    "decks": [
-     "CS & System Design",
-     "CS & System Design::01 Big-O, Recurrences & Amortized Analysis",
-     "CS & System Design::02 Arrays, Hashing, Sliding Window & Two Pointers",
-     "CS & System Design::03 Trees, Heaps, Tries & Balanced BSTs",
-     "CS & System Design::04 Graphs: BFS, DFS, Topological Sort & Shortest Paths",
-     "CS & System Design::05 Dynamic Programming & Greedy Choice",
-     "CS & System Design::06 OS, Concurrency & Networking Primitives",
-     "CS & System Design::07 Databases, Indexing, Caching & Distributed Systems",
-     "CS & System Design::08 Complexity & Bug-Hunt Velocity Blitz"
-    ],
-    "items": 72,
-    "cardTypes": {
-     "cs-bigo-curve": 13,
-     "cs-code-trace": 16,
-     "cs-parsons": 12,
-     "cs-spec-cloze": 14,
-     "cs-arch-lab": 13,
-     "cs-speed-blitz": 4
-    },
-    "types": [
-     {
-      "id": "cs-code-trace",
-      "name": "Code trace"
-     },
-     {
-      "id": "cs-bigo-curve",
-      "name": "Big-O complexity curve"
-     },
-     {
-      "id": "cs-parsons",
-      "name": "Parsons algorithm reorderer"
-     },
-     {
-      "id": "cs-arch-lab",
-      "name": "System architecture lab"
-     },
-     {
-      "id": "cs-spec-cloze",
-      "name": "Technical spec cloze"
-     },
-     {
-      "id": "cs-speed-blitz",
-      "name": "CS velocity blitz"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Dynamic array doubling: A dynamic array starts at capacity 1 and doubles its capacity when",
-     "Merge Sort recurrence: Solve T(n) = 2T(n/2) + Θ(n) with T(1) = Θ(1) and select its tight a",
-     "Tower of Hanoi recurrence: Moving n disks satisfies T(n) = 2T(n - 1) + 1 with T(1) = 1. Se"
     ]
    }
   },
@@ -3614,66 +4125,6 @@
      "C",
      "O",
      "S"
-    ]
-   }
-  },
-  {
-   "id": "periodic-table",
-   "kind": "deck",
-   "name": "Periodic table",
-   "description": "All 118 elements, each asked eight ways, one subdeck per way: type the symbol, type the name, tap its cell on a blank table, name a lit-up cell, give its atomic number, period and group, its atomic mass, its family and block, and write its electron configuration. Every answer ends on the element's tile and its place in the coloured table, so the table builds itself in your head as you go. Uses the Element card type, which comes along. Data from PubChem.",
-   "author": "Joao Henrique Costa Araujo",
-   "tags": [
-    "chemistry",
-    "periodic-table",
-    "science"
-   ],
-   "version": "2",
-   "updated": "2026-11-20",
-   "path": "entries/decks/periodic-table.json",
-   "bytes": 804863,
-   "cover": "covers/decks/periodic-table.webp",
-   "media": [
-    "media/decks/periodic-table/01-find-gold-phone.webp",
-    "media/decks/periodic-table/01-find-gold.webp",
-    "media/decks/periodic-table/02-name-the-cell-phone.webp",
-    "media/decks/periodic-table/02-name-the-cell.webp",
-    "media/decks/periodic-table/03-symbol-missed-phone.webp",
-    "media/decks/periodic-table/03-symbol-missed.webp",
-    "media/decks/periodic-table/04-family-phone.webp",
-    "media/decks/periodic-table/04-family.webp",
-    "media/decks/periodic-table/05-numbers-phone.webp",
-    "media/decks/periodic-table/05-numbers.webp",
-    "media/decks/periodic-table/06-electron-configuration-phone.webp",
-    "media/decks/periodic-table/06-electron-configuration.webp"
-   ],
-   "summary": {
-    "decks": [
-     "Periodic table",
-     "Periodic table::1 Symbols",
-     "Periodic table::2 Names",
-     "Periodic table::3 Find it on the table",
-     "Periodic table::4 Name the cell",
-     "Periodic table::5 Numbers",
-     "Periodic table::6 Atomic mass",
-     "Periodic table::7 Family and block",
-     "Periodic table::8 Electron configuration"
-    ],
-    "items": 944,
-    "cardTypes": {
-     "element": 944
-    },
-    "types": [
-     {
-      "id": "element",
-      "name": "Element"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "symbol",
-     "Na comes from the Latin natrium.",
-     "K comes from the Latin kalium."
     ]
    }
   },
