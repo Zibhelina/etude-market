@@ -1,32 +1,320 @@
 {
  "etude": "market/1",
- "generated": "2026-12-13T18:35:26.486Z",
+ "generated": "2026-12-24T00:19:00.940Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
+  {
+   "id": "chess",
+   "kind": "deck",
+   "name": "Chess",
+   "description": "A tactile 3D chess course on a sculpted walnut and travertine board, with 1-click 2D toggle and 435 cards from naming squares to classic sacrifices and rook endgames.\n\nPick pieces up and drag them with hover physics, or tap to move. Legal square dots, check halos, castling, en passant, and a full Q/R/B/N pawn promotion picker are built in. Wrong moves gently bounce back with constructive feedback before you lose the position, and after solving you can step through the full SAN line move by move.\n\n0 Featured Studio Tactics: 25 handcrafted tactical masterpieces — beginning with \"Trapped by his own army\" — spanning Philidor's Legacy, Opera Mate, Anastasia's Mate, Boden's Mate, Arabian Mate, Legal's Mate, Greek Gift, Damiano's Mate, knight underpromotion, en passant mate, and castling mate.\n\n1 The board: 4 coordinate drills that pick a new square every time, to find or to name, from White's and Black's perspective.\n\n2 Rules: 16 multiple-choice questions on castling, en passant, promotion, draws, and algebraic notation.\n\n3 Mate in one: 60 puzzles, easiest first.\n\n4 Mate in two: 50 two-move forcing checkmates.\n\n5 Tactics: 175 puzzles — 25 each of fork, pin, skewer, discovered attack, loose pieces, back-rank mate, and removing the defender.\n\n6 Endgames: 45 cards — 5 tablebase-checked king-and-pawn essentials plus 20 pawn and 20 rook endgame puzzles.\n\n7 Openings: 20 lines played from move one across 12 main openings and 8 classic traps.\n\n8 Mixed: 40 unthemed puzzles where spotting the motif is up to you.\n\nThe 365 core puzzles come from the Lichess puzzle database (database.lichess.org, CC0), filtered to popularity >= 90 and >= 2,000 plays. Every line is verified programmatically with python-chess. Includes the upgraded Chess puzzle (chess-line) 3D/2D card type.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "chess",
+    "games",
+    "puzzles",
+    "tactics",
+    "endgames",
+    "openings",
+    "3d"
+   ],
+   "version": "2.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/chess.json",
+   "bytes": 1721839,
+   "cover": "covers/decks/chess.webp",
+   "media": [
+    "media/decks/chess/01-mate-in-one-phone.webp",
+    "media/decks/chess/01-mate-in-one.webp",
+    "media/decks/chess/02-mate-in-two-phone.webp",
+    "media/decks/chess/02-mate-in-two.webp",
+    "media/decks/chess/03-missed-fork-phone.webp",
+    "media/decks/chess/03-missed-fork.webp",
+    "media/decks/chess/04-openings-phone.webp",
+    "media/decks/chess/04-openings.webp",
+    "media/decks/chess/05-rules-phone.webp",
+    "media/decks/chess/05-rules.webp",
+    "media/decks/chess/06-endgames-phone.webp",
+    "media/decks/chess/06-endgames.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Chess",
+     "Chess::0 Featured Studio Tactics",
+     "Chess::1 The board",
+     "Chess::2 Rules",
+     "Chess::3 Mate in one",
+     "Chess::4 Mate in two",
+     "Chess::5 Tactics",
+     "Chess::5 Tactics::1 Fork",
+     "Chess::5 Tactics::2 Pin",
+     "Chess::5 Tactics::3 Skewer",
+     "Chess::5 Tactics::4 Discovered attack",
+     "Chess::5 Tactics::5 Loose pieces",
+     "Chess::5 Tactics::6 Back-rank mate",
+     "Chess::5 Tactics::7 Remove the defender",
+     "Chess::6 Endgames",
+     "Chess::6 Endgames::1 Essentials",
+     "Chess::6 Endgames::2 Pawn endgames",
+     "Chess::6 Endgames::3 Rook endgames",
+     "Chess::7 Openings",
+     "Chess::8 Mixed"
+    ],
+    "items": 435,
+    "cardTypes": {
+     "chess-line": 419,
+     "mcq": 16
+    },
+    "types": [
+     {
+      "id": "chess-line",
+      "name": "Chess puzzle"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "White to move. Checkmate in one.",
+     "Black to move. Checkmate in one.",
+     "Black to move. Checkmate in two."
+    ]
+   }
+  },
+  {
+   "id": "art-loupe",
+   "kind": "type",
+   "name": "Art Loupe",
+   "description": "A museum-grade interactive painting study card type with a smooth 2.5× magnifying brushstroke loupe (mouse hover and mobile touch drag) and a live canvas eyedropper reading real hex and HSL color warmth directly from open-access masterworks.\n\nSupports three interactive modes out of the box: spot-detail (tap brushwork, shadow, or framing details directly on the painting with decoy-aware feedback), palette-read (live eyedropper pixel sampling or brushwork/technique attribute checks), and identify-masterwork (unlabelled gallery attribution with balanced choices or fuzzy-forgiving typed recall and soft-fail retry hints).\n\nMuseum labels stay strictly hidden until grading, then unveil a full Museum Placard, target highlight ring, and Curator Note while keeping the 2.5× loupe unlocked for free close-up study. Ships with six live examples sourced from the Art Institute of Chicago, The Met, and Cleveland Museum of Art — CC0 Open Access.",
+   "author": "Zibhelina",
+   "tags": [
+    "art",
+    "art-history",
+    "museum",
+    "loupe",
+    "interactive",
+    "canvas"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-23",
+   "path": "entries/types/art-loupe.json",
+   "bytes": 515182,
+   "summary": {
+    "types": [
+     {
+      "id": "art-loupe",
+      "name": "Art Loupe",
+      "description": "Museum-grade interactive painting study table featuring open-access CC0 masterworks (Art Institute of Chicago, The Met, Cleveland Museum of Art — CC0 Open Access), a 2.5× magnifying brushstroke loupe (mouse & touch drag), and a live eyedropper pixel sampler reading real hex/HSL warmth directly from the canvas. Supports three modes: spot-detail (tap brushwork, shadow, or framing details directly on the canvas), palette-read (live eyedropper color sampling or visual technique checks), and identify-masterwork (unlabelled gallery attribution via balanced choices or fuzzy-forgiving typed recall), with full Museum Placard & Curator Note reveal.",
+      "grader": "script",
+      "fields": [
+       "mode",
+       "prompt",
+       "painting",
+       "galleryLabel",
+       "loupeDefault",
+       "eyedropper",
+       "choices",
+       "hintText",
+       "targetZones",
+       "decoyZones",
+       "expectedHue",
+       "answer",
+       "acceptedAnswers",
+       "retryHints",
+       "optionNotes",
+       "revealFocus",
+       "curatorNote",
+       "explanation"
+      ],
+      "assets": {
+       "files": 4,
+       "bytes": 257508
+      }
+     }
+    ],
+    "items": 6,
+    "samples": [
+     "What colour did they often use for shadows?",
+     "Tap a cold shadow that a stack throws across the snow.",
+     "Sample the cool shadow lying on the snow in front of the large stack."
+    ]
+   }
+  },
+  {
+   "id": "botanical-atlas",
+   "kind": "deck",
+   "name": "Botanical Atlas",
+   "description": "Name what grows on your street with interactive botanical field plates styled like a 19th-century Japanese and European herbarium folio.\n\nAcross 88 cards (74 interactive botanical plate cards plus 14 focused concept checks), you tap anatomical structures directly on 17 hand-crafted vector engraving plates (91 inspectable structures), trace pollination and water-transport sequences, and identify iconic flora through field keys and typed Latin or English recall.\n\nEvery wrong tap tells you the exact structure you touched and its botanical role, and after grading every structure on the plate unlocks for free Herbarium Inspection.\n\nFive progressive chapters guide you from flower anatomy to real-world street-tree recognition:\n\n1 Flowers & Pollination: ovary to fruit, stamens and pollen, winter Camellia, pistil and carpel anatomy, sepals, petals, nectaries, wind vs insect pollination, and pollination pathways.\n\n2 Leaves, Veins & Bark — Street Tree ID: Ginkgo dichotomous fan veins, Japanese Maple palmate lobes, Oak pinnate lobes, parallel monocot venation, pine needle fascicles, leaf margins, birch lenticels, and opposite vs alternate MADCapHorse branching.\n\n3 Roots, Stems & How Plants Drink: root hairs and mineral uptake, xylem vs phloem transport, transpiration pull, stomata and guard cells, vascular cambium growth rings, and leaf mesophyll.\n\n4 Seeds, Fruits & Dispersal: botanical vs culinary fruits, maple samaras, drupes, pomes, oak acorns, legumes, dehiscent capsules, dandelion pappus parachutes, true berries vs aggregate fruits, and gymnosperm cones.\n\n5 Plant Families & Urban Flora: Rosaceae, Fagaceae, Asteraceae, Fabaceae nitrogen fixation, Lamiaceae square stems, ferns and sori, mosses, and twelve iconic street trees and garden plants.\n\nIncludes the reusable Botanical plate card type and ships with the Botanical Atlas painted washi deck skin.",
+   "author": "Zibhelina",
+   "tags": [
+    "botany",
+    "plants",
+    "nature",
+    "biology",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-23",
+   "path": "entries/decks/botanical-atlas.json",
+   "bytes": 780116,
+   "cover": "covers/decks/botanical-atlas.webp",
+   "summary": {
+    "decks": [
+     "Botanical Atlas",
+     "Botanical Atlas::1 Flowers & Pollination",
+     "Botanical Atlas::2 Leaves, Veins & Bark — Street Tree ID",
+     "Botanical Atlas::3 Roots, Stems & How Plants Drink",
+     "Botanical Atlas::4 Seeds, Fruits & Dispersal",
+     "Botanical Atlas::5 Plant Families & Urban Flora"
+    ],
+    "items": 88,
+    "cardTypes": {
+     "botanical-plate": 74,
+     "mcq": 14
+    },
+    "types": [
+     {
+      "id": "botanical-plate",
+      "name": "Botanical plate"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Which part of a flower becomes the fruit? Tap it on the cross-section.",
+     "Which tree has fan-shaped leaves that turn gold in autumn?",
+     "What do the stamens carry?"
+    ]
+   }
+  },
+  {
+   "id": "botanical-plate",
+   "kind": "type",
+   "name": "Botanical plate",
+   "description": "An interactive 19th-century botanical field-folio card type featuring hand-crafted, anatomically accurate vector engraving plates that adapt seamlessly to light parchment and dark herbarium themes.\n\nSupports three learning modes out of the box: tap-part (locate anatomical structures with instant wrong-tap botanical identity and function feedback), match-feature (structured field-key choices or typed Latin/English recall with typo forgiveness and soft-fail retry hints), and inspect-sequence (multi-step physiological and dissection traces).\n\nAfter grading, every plate unlocks Post-answer Herbarium Inspection so learners can tap any structure to read its botanical name, Latin term, and function. Ships with 17 complete botanical plates and six live example cards.",
+   "author": "Zibhelina",
+   "tags": [
+    "botany",
+    "plants",
+    "biology",
+    "interactive",
+    "svg"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-23",
+   "path": "entries/types/botanical-plate.json",
+   "bytes": 696247,
+   "summary": {
+    "types": [
+     {
+      "id": "botanical-plate",
+      "name": "Botanical plate",
+      "description": "Interactive 19th-century botanical field folio card type with hand-crafted, anatomically accurate vector engraving plates that adapt to light parchment and dark herbarium themes. Supports three modes: tap-part (tap anatomical structures with wrong-tap botanical identity & role feedback), match-feature (structured field-key choices or typed Latin/English recall with typo forgiveness and soft-fail retry hints), and inspect-sequence (multi-step physiological & dissection traces), plus post-answer Herbarium Inspection of every structure on the plate.",
+      "grader": "script",
+      "fields": [
+       "mode",
+       "prompt",
+       "plate",
+       "latinHint",
+       "highlightParts",
+       "choices",
+       "stepLabels",
+       "hintText",
+       "targetPart",
+       "acceptedParts",
+       "targetSequence",
+       "answer",
+       "acceptedAnswers",
+       "retryHints",
+       "revealParts",
+       "specimenLatin",
+       "explanation"
+      ],
+      "assets": {
+       "files": 1,
+       "bytes": 397844
+      }
+     }
+    ],
+    "items": 6,
+    "samples": [
+     "Which part of a flower becomes the fruit? Tap it on the cross-section.",
+     "Which tree has fan-shaped leaves that turn gold in autumn?",
+     "Tap the leaf whose veins fork repeatedly in two and have no central midrib."
+    ]
+   }
+  },
+  {
+   "id": "brush-calligraphy",
+   "kind": "type",
+   "name": "Brush Calligraphy",
+   "description": "Write Japanese kanji with a live 130-hair WebGL2 sumi-ink brush on textured kozo washi paper, complete with wet ink fiber creep, dry-brush streaks, real-time KanjiVG stroke-order validation, ghost guides, and animated master replay.\n\nIncludes 3 live sample kanji (夢 dream, 水 water, 駅 station). Stroke data: KanjiVG (CC BY-SA 3.0) and KANJIDIC2 (CC BY-SA 4.0).",
+   "author": "Zibhelina",
+   "tags": [
+    "japanese",
+    "kanji",
+    "calligraphy",
+    "drawing",
+    "webgl"
+   ],
+   "version": "2.0",
+   "updated": "2026-12-23",
+   "path": "entries/types/brush-calligraphy.json",
+   "bytes": 768780,
+   "summary": {
+    "types": [
+     {
+      "id": "brush-calligraphy",
+      "name": "Brush Calligraphy",
+      "description": "Write a kanji from its meaning and reading, with a brush whose ink behaves like ink on washi. Every stroke is checked for order, direction, place and shape as it is written, and the finished character is graded again from the ink alone. Turning the guide on caps the score at 70%. Works with a pen, a finger or a mouse. Stroke data: KanjiVG, Ulrich Apel, CC BY-SA 3.0.",
+      "grader": "script",
+      "fields": [
+       "prompt",
+       "reading",
+       "kanji",
+       "kun",
+       "on",
+       "chapter",
+       "gradeLevel",
+       "strokes",
+       "radicals",
+       "explanation"
+      ],
+      "assets": {
+       "files": 1,
+       "bytes": 511751
+      }
+     }
+    ],
+    "items": 3,
+    "samples": [
+     "dream",
+     "water",
+     "train station"
+    ]
+   }
+  },
   {
    "id": "countries-of-the-world",
    "kind": "deck",
    "name": "Geography",
-   "description": "438 places on real maps, in two decks. Countries of the World has all 197 countries (193 UN members, Vatican City, Palestine, Kosovo and Taiwan), one subdeck per continent: Africa 54, Asia 48, Europe 46, North America 23, Oceania 14, South America 12. States and Regions has 241 more, one subdeck per country: States of Brazil 27, States of the United States 51, Prefectures of Japan 47, Provinces and Regions of China 33, Federal Subjects of Russia 83. Every place is asked four ways: name the highlighted one, find it on the map, recall its capital, and name it from its capital. City divisions skip the capital questions that would answer themselves, and a capital shared by two places gets no reverse card. Zoom and drag around; small island nations get a dot you can tap. Names in several languages count, and the countries forgive small typos. Unusual capitals and seats of government are explained after you answer. Alaska and Hawaii sit in insets. Russia covers the 83 internationally recognized federal subjects, without the disputed Ukrainian annexations; China covers 31 mainland divisions plus Hong Kong and Macau, with Taiwan among the countries. Study the whole planet or only the corner you care about. Includes the Country on a map and Regional map and capitals card types. Borders and multilingual names from Natural Earth; country names from mledoze/countries; capital sources are credited on each item.",
+   "description": "510 places across three interactive map experiences: a tactile shaded-relief World Atlas Pin-Drop deck, all 197 countries of the world, and 241 states and regions.\n\nWorld Atlas Pin-Drop (72 locations) lets you pan and zoom an antique shaded-relief topographic atlas with gold latitude and longitude graticules and drop a brass-and-jade pin onto the map, graded by exact great-circle distance in kilometres with geodesic feedback arcs across four chapters: Iconic Cities (18, starting with Kyoto), Natural Wonders & Straits (18), Ancient & Cultural Landmarks (18), and World Capitals (18).\n\nCountries of the World (197 countries: all 193 UN members plus Vatican City, Palestine, Kosovo, and Taiwan) splits by continent: Africa 54, Asia 48, Europe 46, North America 23, Oceania 14, and South America 12.\n\nStates and Regions (241 divisions) covers Brazil (27), the United States (51, with Alaska and Hawaii insets), Japan (47), China (33, including Hong Kong and Macau), and Russia (83 internationally recognized federal subjects). Every country and region is practiced four ways: name the highlighted territory, find it on the map, recall its capital, and name it from its capital.\n\nIncludes the World Atlas Pin-Drop, Country on a map, and Regional map and capitals card types. Relief and bathymetry from Mapzen Terrain Tiles (AWS Open Data); borders, coastlines, lakes, and multilingual names from Natural Earth (public domain); country names from mledoze/countries (ODbL).",
    "author": "Joao Henrique Costa Araujo",
    "tags": [
     "geography",
+    "world-atlas",
     "countries",
     "maps",
-    "world",
     "capitals",
+    "landmarks",
     "states",
     "regions",
+    "japan",
     "brazil",
     "united-states",
-    "japan",
-    "china",
-    "russia"
+    "world"
    ],
-   "version": "6",
-   "updated": "2026-12-13",
+   "version": "6.0",
+   "updated": "2026-12-23",
    "path": "entries/decks/countries-of-the-world.json",
-   "bytes": 2906177,
+   "bytes": 8042260,
    "cover": "covers/decks/countries-of-the-world.webp",
    "media": [
     "media/decks/countries-of-the-world/01-name-the-country-phone.webp",
@@ -57,12 +345,18 @@
      "Geography::States and Regions::Prefectures of Japan",
      "Geography::States and Regions::Provinces and Regions of China",
      "Geography::States and Regions::States of Brazil",
-     "Geography::States and Regions::States of the United States"
+     "Geography::States and Regions::States of the United States",
+     "Geography::World Atlas Pin-Drop",
+     "Geography::World Atlas Pin-Drop::Ancient & Cultural Landmarks",
+     "Geography::World Atlas Pin-Drop::Iconic Cities",
+     "Geography::World Atlas Pin-Drop::Natural Wonders & Straits",
+     "Geography::World Atlas Pin-Drop::World Capitals"
     ],
-    "items": 438,
+    "items": 510,
     "cardTypes": {
      "country-map": 197,
-     "region-map": 241
+     "region-map": 241,
+     "world-atlas-pin": 72
     },
     "types": [
      {
@@ -72,6 +366,10 @@
      {
       "id": "region-map",
       "name": "Regional map and capitals"
+     },
+     {
+      "id": "world-atlas-pin",
+      "name": "World Atlas Pin-Drop"
      }
     ],
     "watch": false,
@@ -79,6 +377,573 @@
      "Algeria",
      "Angola",
      "Benin"
+    ]
+   }
+  },
+  {
+   "id": "piano-grand-3d",
+   "kind": "type",
+   "name": "Grand Piano 3D",
+   "description": "Play chords and jazz voicings on a studio-lit 3D grand piano with tactile bevelled keys, emerald underglow and acoustic WebAudio synthesis.\n\nSupports mouse and touch multi-tap chord building, computer keyboard rows (Z/Q), bridged WebMIDI keyboards, light and dark themes, flexible pitch-class or bass-aware voicing grading with soft-fail retries, and post-answer chord-tone playback.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "piano",
+    "music",
+    "jazz",
+    "chords",
+    "3d"
+   ],
+   "version": "2.0",
+   "updated": "2026-12-23",
+   "path": "entries/types/piano-grand-3d.json",
+   "bytes": 753218,
+   "summary": {
+    "types": [
+     {
+      "id": "piano-grand-3d",
+      "name": "Grand Piano 3D",
+      "description": "Play chords and jazz voicings on a tactile 3D grand piano with studio lighting and WebAudio sound.",
+      "grader": "script",
+      "fields": [
+       "prompt",
+       "symbol",
+       "subtitle",
+       "voicingMode",
+       "notes",
+       "spelled",
+       "after",
+       "explanation"
+      ]
+     }
+    ],
+    "items": 1,
+    "samples": [
+     "Play an E♭ major 9 chord."
+    ]
+   }
+  },
+  {
+   "id": "human-anatomy-3d",
+   "kind": "deck",
+   "name": "Human anatomy (3D)",
+   "description": "A studio-lit 3D anatomy atlas and medical-student deck built on 46 real BodyParts3D organs you can turn by hand.\n\n655 cards across 21 subdecks: 0 Featured Heart Tour (guided multi-step 3D tours starting with \"Find the aorta. Then find the left atrium.\"), Bones (skull, spine and thorax, upper limb, pelvis and lower limb), Muscles (head and neck, back and shoulder, arm and forearm, hip and thigh, leg and foot, trunk), Nervous system (cerebral cortex, deep brain and ventricles, brainstem and cerebellum, cranial and peripheral nerves), Heart and vessels, and Organs.\n\nFive interactive 3D modes: guided multi-step sequence tours (tap structures in anatomical order with warm internal glow and inertial coasting rotation), name the glowing structure, pick from four choices, tap to locate, and drag names onto numbered pins. After answering, tap or hover any structure on the 3D model to explore its name.\n\nAlso includes clinical multiple choice, matching (muscle to nerve, foramen to contents), ordering (blood flow, CSF pathway), cloze, typed answers (accepting Latin Terminologia Anatomica, Portuguese synonyms, and one typo), and AI-graded clinical reasoning cards. The source meshes have no lung surface, thyroid, female reproductive organs, peripheral nerves, latissimus dorsi, or muscles of mastication, so those topics are text cards only.\n\n3D models adapted from BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (dbarchive.biosciencedbc.jp/en/bodyparts3d). Includes the Anatomy 3D V2.0 card type with all 46 scenes and the Sakura Anatomical Heart deck skin.",
+   "author": "Zibhelina",
+   "tags": [
+    "anatomy",
+    "medicine",
+    "med school",
+    "3d",
+    "biology",
+    "science"
+   ],
+   "version": "2.0",
+   "updated": "2026-12-23",
+   "path": "entries/decks/human-anatomy-3d.json",
+   "bytes": 16267853,
+   "cover": "covers/decks/human-anatomy-3d.webp",
+   "summary": {
+    "decks": [
+     "Human anatomy",
+     "Human anatomy::0 Featured Heart Tour",
+     "Human anatomy::1 Bones",
+     "Human anatomy::1 Bones::Pelvis and lower limb",
+     "Human anatomy::1 Bones::Skull",
+     "Human anatomy::1 Bones::Spine and thorax",
+     "Human anatomy::1 Bones::Upper limb",
+     "Human anatomy::2 Muscles",
+     "Human anatomy::2 Muscles::Arm and forearm",
+     "Human anatomy::2 Muscles::Back and shoulder",
+     "Human anatomy::2 Muscles::Head and neck",
+     "Human anatomy::2 Muscles::Hip and thigh",
+     "Human anatomy::2 Muscles::Leg and foot",
+     "Human anatomy::2 Muscles::Trunk",
+     "Human anatomy::3 Nervous system",
+     "Human anatomy::3 Nervous system::Brainstem and cerebellum",
+     "Human anatomy::3 Nervous system::Cerebral cortex",
+     "Human anatomy::3 Nervous system::Cranial and peripheral nerves",
+     "Human anatomy::3 Nervous system::Deep brain and ventricles",
+     "Human anatomy::4 Heart and vessels",
+     "Human anatomy::4 Heart and vessels::Arteries and veins",
+     "Human anatomy::4 Heart and vessels::Heart",
+     "Human anatomy::5 Organs",
+     "Human anatomy::5 Organs::Digestive",
+     "Human anatomy::5 Organs::Endocrine",
+     "Human anatomy::5 Organs::Respiratory",
+     "Human anatomy::5 Organs::Urinary and reproductive"
+    ],
+    "items": 655,
+    "cardTypes": {
+     "anatomy-3d": 424,
+     "mcq": 85,
+     "match": 52,
+     "cloze": 33,
+     "order": 24,
+     "typed": 24,
+     "free": 13
+    },
+    "types": [
+     {
+      "id": "anatomy-3d",
+      "name": "Anatomy 3D"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Name the highlighted bone.",
+     "Which bone is highlighted?",
+     "Tap the bone that closes the pelvic ring at the back, formed by five fused vertebrae."
+    ]
+   }
+  },
+  {
+   "id": "impressionist-brushstrokes",
+   "kind": "deck",
+   "name": "Impressionist Brushstrokes",
+   "description": "See how the painters saw by examining 26 open-access CC0 museum masterworks up close on an interactive study table.\n\nAcross 80 cards (24 canvas detail-spotting checks, 10 live eyedropper color-sampling checks, 20 brushwork and light-reading checks, and 26 unlabelled attribution checks), you inspect real impasto and pastel brushwork through a 2.5× magnifying loupe and sample live pixel hex and warmth directly from the canvas.\n\nEvery card hides the museum placard until you commit, then reveals the artist, title, date, medium, CC0 museum credit, and a visual Curator Note showing how to recognize the technique in any gallery.\n\nFive progressive chapters guide your eye from first plein-air principles to Post-Impressionism:\n\n1 Seeing Like an Impressionist: painting outdoors to catch changing light, Monet's Impression, Sunrise, blue and violet shadows instead of black, Degas's dancers, paint tubes, broken color, and impasto.\n\n2 Claude Monet & Light in Series: Stacks of Wheat across summer gold and winter snow, Gare Saint-Lazare steam, Houses of Parliament fog, Rouen Cathedral's shifting-light principle, and horizonless Water Lilies.\n\n3 Modern Paris — Degas, Renoir, Morisot & Cassatt: off-center cropped framing, dry pastel vs oil, dappled riverside sunlight, luminous interiors, and Haussmann boulevards.\n\n4 Landscapes, Atmosphere & Pissarro/Sisley: atmospheric perspective, winter snow shadows, elevated street views, reflections on moving water, and alla prima skies.\n\n5 Beyond Impressionism — Seurat, Cézanne & Van Gogh: optical mixing and pointillism, structural color planes, swirling expressive impasto, and breaking the Academic Salon.\n\nIncludes the reusable Art Loupe card type, 26 CC0 museum works (Art Institute of Chicago, The Met, Cleveland Museum of Art), and the Impressionist Harbor painted deck skin.",
+   "author": "Zibhelina",
+   "tags": [
+    "art",
+    "art-history",
+    "impressionism",
+    "painting",
+    "museum",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-23",
+   "path": "entries/decks/impressionist-brushstrokes.json",
+   "bytes": 2745915,
+   "cover": "covers/decks/impressionist-brushstrokes.webp",
+   "summary": {
+    "decks": [
+     "Impressionist Brushstrokes",
+     "Impressionist Brushstrokes::1 Seeing Like an Impressionist",
+     "Impressionist Brushstrokes::2 Claude Monet & Light in Series",
+     "Impressionist Brushstrokes::3 Modern Paris — Degas, Renoir, Morisot & Cassatt",
+     "Impressionist Brushstrokes::4 Landscapes, Atmosphere & Pissarro/Sisley",
+     "Impressionist Brushstrokes::5 Beyond Impressionism — Seurat, Cézanne & Van Gogh"
+    ],
+    "items": 80,
+    "cardTypes": {
+     "art-loupe": 80
+    },
+    "types": [
+     {
+      "id": "art-loupe",
+      "name": "Art Loupe"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Why did the Impressionists often paint outdoors?",
+     "Who painted Impression, Sunrise?",
+     "What colour did they often use for shadows?"
+    ]
+   }
+  },
+  {
+   "id": "japanese-calligraphy",
+   "kind": "deck",
+   "name": "Japanese Brush Calligraphy",
+   "description": "Practice writing 85 iconic Japanese kanji with a 130-hair WebGL2 sumi-ink brush that creeps along real washi paper fibers.\n\nEvery stroke is verified as you write against KanjiVG stroke order, direction, placement and shape, using real stylus pressure on tablets or expressive speed-tapered brushwork with a mouse, trackpad or finger. Toggle the Ghost Guide whenever you get stuck (honestly capped at 70%), undo individual strokes cleanly, and replay the master calligraphy stroke order in wet sumi ink after every character.\n\nFive progressive chapters move from Kyoto landmarks to classic shodō scrollwork:\n\n0 Featured — Dream & Kyoto (10 kanji): 夢 (dream), 水 (water), 駅, 橋, 京, 都, 紅, 葉, 寺, 庭.\n\n1 Elements & Nature (20 kanji): 山, 川, 木, 林, 森, 火, 土, 日, 月, 星, 雨, 雪, 風, 花, 空, 海, 石, 竹, 雲, 波.\n\n2 People, Heart & Life (18 kanji): 人, 心, 愛, 命, 目, 手, 足, 口, 耳, 声, 友, 家, 道, 光, 生, 力, 気, 望.\n\n3 Time, Motion & Craft (19 kanji): 時, 今, 春, 夏, 秋, 冬, 朝, 夕, 夜, 書, 音, 楽, 学, 思, 知, 歩, 見, 聞, 旅.\n\n4 Poetic & Classic Brushwork (18 kanji): 桜, 静, 美, 和, 永 (Eight Principles of Yong), 遠, 筆, 紙, 詩, 歌, 絵, 鏡, 泉, 鳥, 城, 門, 清, 無.\n\nIncludes the reusable Brush Calligraphy card type. Stroke data: KanjiVG r20260714 (Ulrich Apel, CC BY-SA 3.0). Readings and meanings: KANJIDIC2 (EDRDG, CC BY-SA 4.0).",
+   "author": "Zibhelina",
+   "tags": [
+    "japanese",
+    "kanji",
+    "calligraphy",
+    "writing",
+    "language"
+   ],
+   "version": "2.0",
+   "updated": "2026-12-23",
+   "path": "entries/decks/japanese-calligraphy.json",
+   "bytes": 860077,
+   "cover": "covers/decks/japanese-calligraphy.webp",
+   "summary": {
+    "decks": [
+     "Japanese Brush Calligraphy",
+     "Japanese Brush Calligraphy::0 Featured — Dream & Kyoto",
+     "Japanese Brush Calligraphy::1 Elements & Nature",
+     "Japanese Brush Calligraphy::2 People, Heart & Life",
+     "Japanese Brush Calligraphy::3 Time, Motion & Craft",
+     "Japanese Brush Calligraphy::4 Poetic & Classic Brushwork"
+    ],
+    "items": 85,
+    "cardTypes": {
+     "brush-calligraphy": 85
+    },
+    "types": [
+     {
+      "id": "brush-calligraphy",
+      "name": "Brush Calligraphy"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "dream",
+     "water",
+     "train station"
+    ]
+   }
+  },
+  {
+   "id": "lantern-words",
+   "kind": "type",
+   "name": "Lantern Words",
+   "description": "A quiet night on a Kyoto river rendered with a four-ink Risograph WebGL2 shader: read the English meaning, then tap the glowing paper lantern carrying the matching word.\n\nSupports 3 to 12 target words per round (with up to 16 total words in a dynamic 4x4 calligraphy atlas supporting 1 to 6 characters), gentle wrong-catch whisper hints, an optional kana and romaji reading assist toggle, mute-by-default pentatonic bell chimes, full desktop and mobile portrait layouts, keyboard shortcuts and deterministic first-try accuracy grading.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "japanese",
+    "vocabulary",
+    "game",
+    "language",
+    "webgl"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-23",
+   "path": "entries/types/lantern-words.json",
+   "bytes": 42241,
+   "summary": {
+    "types": [
+     {
+      "id": "lantern-words",
+      "name": "Lantern Words",
+      "description": "A quiet night on a Japanese river. Read the English word, then catch the paper lantern that carries it before it drifts on.",
+      "grader": "script",
+      "fields": [
+       "title",
+       "subtitle",
+       "words",
+       "count"
+      ]
+     }
+    ],
+    "items": 1,
+    "samples": [
+     "Lantern Words: First Trip Essentials"
+    ]
+   }
+  },
+  {
+   "id": "lantern-words-japanese",
+   "kind": "deck",
+   "name": "Lantern Words: Travel Japanese",
+   "description": "Learn essential Travel Japanese for Kyoto and your first trip to Japan through the playable Lantern Words night-river mini-game and focused FSRS flashcards.\n\nPlay six bespoke Lantern Words stages rendered with a four-ink Risograph WebGL2 night-river shader: warm paper lanterns rise above shimmering water carrying Japanese kanji and kana words, with gentle wrong-catch whisper hints, an optional kana and romaji reading assist toggle, mute-by-default pentatonic bell chimes, full keyboard support and end-of-round word summaries.\n\nBuild lasting recall across five structured chapters pairing interactive river stages with 80 atomic recognition, multiple-choice and typed-answer flashcards:\n\n1 First Trip Essentials — twelve core sign, map and everyday words (水, 駅, 橋, 地図, 出口, 電車) plus first-day sentences.\n\n2 Trains & Getting Around — ticket gates (改札), transfers (乗り換え), Shinkansen, airports, platform counters and compass exits (北, 南, 東, 西).\n\n3 Food, Cafes & Ordering — matcha, tea, water, asking for the bill (お会計), reservations, chopsticks etiquette and dining phrases.\n\n4 Kyoto Temples & Seasons — autumn maple leaves (紅葉 momiji), cherry blossoms (桜), Buddhist temples vs. Shinto shrines, torii gates, gardens, rivers and paper lanterns (提灯).\n\n5 Politeness & Everyday Phrases — versatile expressions (ありがとう, すみません, お願いします, 大丈夫, わかりました) plus an eight-word Grand Kyoto River capstone stage.\n\nShips with the Kyoto Autumn deck skin and the reusable Lantern Words card type so you can create your own night-river vocabulary stages for any language.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "japanese",
+    "kyoto",
+    "travel",
+    "kanji",
+    "vocabulary",
+    "game",
+    "language"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-23",
+   "path": "entries/decks/lantern-words-japanese.json",
+   "bytes": 124987,
+   "cover": "covers/decks/lantern-words-japanese.webp",
+   "summary": {
+    "decks": [
+     "Travel Japanese",
+     "Travel Japanese::1 First Trip Essentials",
+     "Travel Japanese::2 Trains & Getting Around",
+     "Travel Japanese::3 Food, Cafes & Ordering",
+     "Travel Japanese::4 Kyoto Temples & Seasons",
+     "Travel Japanese::5 Politeness & Everyday Phrases"
+    ],
+    "items": 86,
+    "cardTypes": {
+     "lantern-words": 6,
+     "mcq": 22,
+     "basic": 39,
+     "typed": 19
+    },
+    "types": [
+     {
+      "id": "lantern-words",
+      "name": "Lantern Words"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Lantern Words: First Trip Essentials",
+     "Which word means “station”?",
+     "What does 水 mean?"
+    ]
+   }
+  },
+  {
+   "id": "midnight-jade",
+   "kind": "theme",
+   "name": "Midnight Jade",
+   "description": "Deep spruce-jade surfaces, warm parchment text, and calm celadon accents designed for long study sessions.\n\nBalances low-glare dark surfaces with crisp, muted status colors so flashcards, notebooks, and charts stay legible day or night.",
+   "author": "Etude",
+   "tags": [
+    "dark",
+    "green",
+    "jade",
+    "calm"
+   ],
+   "version": "1",
+   "updated": "2026-12-23",
+   "path": "entries/themes/midnight-jade.json",
+   "bytes": 2276,
+   "summary": {
+    "theme": {
+     "id": "midnight-jade",
+     "name": "Midnight Jade",
+     "scheme": "dark",
+     "vars": {
+      "--background": "#0F1C19",
+      "--foreground": "#E6E4DC",
+      "--card": "#152622",
+      "--popover": "#152622",
+      "--primary": "#4BA088",
+      "--primary-foreground": "#0F1C19",
+      "--secondary": "#1c302b",
+      "--muted": "#1c302b",
+      "--muted-foreground": "#A9B8B1",
+      "--accent": "#1c302b",
+      "--destructive": "#e58a72",
+      "--border": "rgba(230,228,220,0.13)",
+      "--input": "rgba(230,228,220,0.13)",
+      "--ring": "#4BA088",
+      "--chart-1": "#4BA088",
+      "--chart-2": "#7ab2be",
+      "--chart-3": "#d9b56a",
+      "--chart-4": "#5cb89a",
+      "--chart-5": "#A9B8B1",
+      "--sidebar": "#0d1916",
+      "--sidebar-accent": "#1c302b",
+      "--sidebar-border": "rgba(230,228,220,0.13)",
+      "--highlight": "#4BA088",
+      "--success": "#5cb89a",
+      "--warning": "#d9b56a",
+      "--danger": "#e58a72",
+      "--again": "#e58a72",
+      "--hard": "#d9b56a",
+      "--good": "#5cb89a",
+      "--easy": "#7ab2be",
+      "--new": "#7ab2be",
+      "--learn": "#d9b56a",
+      "--review": "#5cb89a",
+      "--card-foreground": "#E6E4DC",
+      "--popover-foreground": "#E6E4DC",
+      "--secondary-foreground": "#E6E4DC",
+      "--accent-foreground": "#E6E4DC",
+      "--sidebar-foreground": "#E6E4DC",
+      "--sidebar-primary": "#4BA088",
+      "--sidebar-primary-foreground": "#0F1C19",
+      "--sidebar-accent-foreground": "#E6E4DC",
+      "--sidebar-ring": "#4BA088",
+      "--card-highlight": "#4BA088",
+      "--radius": "0.75rem",
+      "--font-sans": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--font-mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", monospace"
+     },
+     "base": "midnight"
+    }
+   }
+  },
+  {
+   "id": "night-sky-constellations",
+   "kind": "deck",
+   "name": "Night Sky Constellations",
+   "description": "Learn the sky you already have with an interactive J2000 star chart rendered from real astronomical coordinates, spectral star colors, and apparent magnitudes.\n\nInstead of memorizing static diagrams, you explore authentic stereographic starfields across 90 cards (67 interactive star-chart cards plus 23 crisp astronomy fundamentals). Tap bright stars and deep-sky objects with instant compass-bearing feedback when you miss, trace iconic asterisms like Orion's Belt, Cassiopeia's W, and the Summer Triangle in any order, and identify constellations from unlabelled night skies.\n\nFive progressive chapters guide you from first-light landmarks to celestial navigation and starlight physics:\n\n1 First Light — Sky Landmarks: Orion's Belt (Alnitak, Alnilam, Mintaka), Big Dipper to Polaris, Cassiopeia's W, Sirius, the Summer Triangle, and Antares.\n\n2 Northern Circumpolar & Navigation: Ursa Major, Ursa Minor, Cassiopeia, Cepheus, Draco, finding true north, and reading latitude from Polaris.\n\n3 Winter & Spring Skies: Orion, Canis Major, Canis Minor, Taurus & the Pleiades, Gemini, Auriga, Leo's Sickle, and the star-hop Arc to Arcturus, Speed on to Spica.\n\n4 Summer, Autumn & Southern Sky: Lyra, Cygnus, Aquila, Scorpius, Sagittarius's Teapot, Pegasus, Andromeda (M31), Perseus, the Southern Cross (Crux), Alpha Centauri, and Canopus.\n\n5 Reading Starlight — Magnitude, Color & Deep Sky: OBAFGKM spectral temperatures, apparent magnitude ratios, Right Ascension and Declination, and naked-eye Messier clusters, nebulae, and galaxies.\n\nIncludes the reusable Sky chart card type and ships with the Night Sky linen-and-gold deck skin.",
+   "author": "Zibhelina",
+   "tags": [
+    "astronomy",
+    "constellations",
+    "stars",
+    "science",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-23",
+   "path": "entries/decks/night-sky-constellations.json",
+   "bytes": 450051,
+   "cover": "covers/decks/night-sky-constellations.webp",
+   "summary": {
+    "decks": [
+     "Night Sky Constellations",
+     "Night Sky Constellations::1 First Light — Sky Landmarks",
+     "Night Sky Constellations::2 Northern Circumpolar & Navigation",
+     "Night Sky Constellations::3 Winter & Spring Skies",
+     "Night Sky Constellations::4 Summer, Autumn & Southern Sky",
+     "Night Sky Constellations::5 Reading Starlight — Magnitude, Color & Deep Sky"
+    ],
+    "items": 90,
+    "cardTypes": {
+     "sky-chart": 67,
+     "mcq": 15,
+     "basic": 6,
+     "order": 1,
+     "typed": 1
+    },
+    "types": [
+     {
+      "id": "sky-chart",
+      "name": "Sky chart"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Connect the three stars of Orion's Belt.",
+     "Which three bright stars in a row mark Orion's belt?",
+     "Which constellation is drawn in gold?"
+    ]
+   }
+  },
+  {
+   "id": "piano",
+   "kind": "deck",
+   "name": "Piano: Jazz Voicings, Chords & Scales",
+   "description": "Play lush jazz voicings on a studio-lit 3D grand piano, then master chords, scales, ear training, progressions and the circle of fifths key by key.\n\nNew in V2.0: 45 interactive 3D Grand Piano cards in Piano::5 Jazz Voicings (3D Grand), starting with E♭maj9 and building progressively through 9th and 13th color voicings, Bud Powell shells, Bill Evans rootless Type A and Type B voicings, ii–V–I voice-leading resolutions, altered dominants and tritone substitutions.\n\nEvery 3D Grand Piano card pairs bevelled ivory and ebony keys with WebAudio grand piano synthesis, computer keyboard and WebMIDI input, pitch-class and bass-aware grading, non-leaking soft-fail hints, and post-answer chord-tone visualization.\n\nAll 356 classic cards from V1 (Triads, Seventh chords, Scales, Circle of fifths, Name the chord, Ear training, Chords in a key, Progressions and Key signatures) keep their exact IDs and deck paths so existing learners preserve 100% of their FSRS review history.\n\nV1 foundation by Stefano Zucchini (github.com/Stefz29), expanded with 3D Grand Piano and Jazz Voicings V2.0 by Joao Henrique Costa Araujo, shared under AGPL-3.0.",
+   "author": "Joao Henrique Costa Araujo",
+   "tags": [
+    "piano",
+    "jazz",
+    "music",
+    "chords",
+    "scales",
+    "music-theory",
+    "3d"
+   ],
+   "version": "2.0",
+   "updated": "2026-12-23",
+   "path": "entries/decks/piano.json",
+   "bytes": 1156156,
+   "cover": "covers/decks/piano.webp",
+   "summary": {
+    "decks": [
+     "Piano",
+     "Piano::1 Triads",
+     "Piano::2 Seventh chords",
+     "Piano::3 Scales",
+     "Piano::4 Circle of fifths",
+     "Piano::4 Circle of fifths::Memory run",
+     "Piano::5 Jazz Voicings (3D Grand)",
+     "Piano::5 Name the chord",
+     "Piano::6 Ear training",
+     "Piano::7 Chords in a key",
+     "Piano::8 Progressions",
+     "Piano::9 Key signatures"
+    ],
+    "items": 401,
+    "cardTypes": {
+     "piano-grand-3d": 45,
+     "piano-chord": 108,
+     "piano-scale": 96,
+     "circle-of-fifths": 10,
+     "piano-name-chord": 36,
+     "piano-ear-chord": 5,
+     "piano-key-chord": 48,
+     "piano-progression": 48,
+     "piano-key-signature": 5
+    },
+    "types": [
+     {
+      "id": "piano-grand-3d",
+      "name": "Grand Piano 3D"
+     },
+     {
+      "id": "circle-of-fifths",
+      "name": "Circle of fifths"
+     },
+     {
+      "id": "piano-chord",
+      "name": "Piano chord"
+     },
+     {
+      "id": "piano-ear-chord",
+      "name": "Piano: hear the chord"
+     },
+     {
+      "id": "piano-key-chord",
+      "name": "Piano: chord of a key"
+     },
+     {
+      "id": "piano-key-signature",
+      "name": "Piano: key signatures"
+     },
+     {
+      "id": "piano-name-chord",
+      "name": "Piano: name the chord"
+     },
+     {
+      "id": "piano-progression",
+      "name": "Piano: chord progression"
+     },
+     {
+      "id": "piano-scale",
+      "name": "Piano scale"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Play an E♭ major 9 chord.",
+     "Play a C major 9 chord.",
+     "Play an F major 9 chord."
+    ]
+   }
+  },
+  {
+   "id": "sky-chart",
+   "kind": "type",
+   "name": "Sky chart",
+   "description": "An interactive J2000 celestial star-chart card type built on stereographic sky projection, real B-V spectral star colors, apparent-magnitude rendering, and a subtle Milky Way band.\n\nSupports three astronomy learning modes out of the box: tap-star (tap a target star or deep-sky object with wrong-tap star identity and compass bearing feedback), trace-asterism (connect stars into iconic shapes in any direction), and identify-constellation (4-choice buttons or typed input with typo forgiveness and asterism retry hints).\n\nShips with a compact J2000 bright-star, constellation, and Messier deep-sky catalog asset plus six ready-to-try example cards covering every mode.",
+   "author": "Zibhelina",
+   "tags": [
+    "astronomy",
+    "constellations",
+    "interactive",
+    "canvas"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-23",
+   "path": "entries/types/sky-chart.json",
+   "bytes": 377987,
+   "summary": {
+    "types": [
+     {
+      "id": "sky-chart",
+      "name": "Sky chart",
+      "description": "Interactive astronomical star chart using real J2000 Right Ascension & Declination coordinates, stereographic sky projection, B-V spectral star colors, and apparent-magnitude rendering. Supports three modes: tap-star (locate a star or deep-sky object with wrong-tap identity and compass bearing), trace-asterism (connect stars into iconic patterns in any order), and identify-constellation (4-choice or typed with typo forgiveness and asterism retry hints).",
+      "grader": "script",
+      "fields": [
+       "mode",
+       "prompt",
+       "centerRa",
+       "centerDec",
+       "fovDeg",
+       "rotationDeg",
+       "guideLines",
+       "highlightCon",
+       "choices",
+       "hintText",
+       "targetStar",
+       "acceptedStars",
+       "traceEdges",
+       "constellation",
+       "acceptedNames",
+       "retryNames",
+       "revealCon",
+       "revealStars",
+       "explanation"
+      ],
+      "assets": {
+       "files": 1,
+       "bytes": 63135
+      }
+     }
+    ],
+    "items": 6,
+    "samples": [
+     "Follow Orion's Belt down and to the left. Tap Sirius.",
+     "Follow the Big Dipper's pointer stars, Merak to Dubhe. Tap Polaris.",
+     "Connect the three stars of Orion's Belt."
     ]
    }
   },
@@ -269,80 +1134,6 @@
      "第一难 · 一",
      "第二难 · 女",
      "第三难 · 天"
-    ]
-   }
-  },
-  {
-   "id": "chess",
-   "kind": "deck",
-   "name": "Chess",
-   "description": "A chess course you play on the board, 410 cards from naming squares to rook endgames. Tap or drag your moves. In most puzzles the opponent's last move plays first, then you find the answer; when the line goes on, the opponent replies and you keep going. Any checkmate counts. After answering you can step through the whole line.\n\n1 The board: 4 cards that pick a new square every time, to find or to name, from White's side and from Black's.\n\n2 Rules: 16 multiple-choice questions on castling, en passant, promotion, draws and notation.\n\n3 Mate in one: 60 puzzles.\n\n4 Mate in two: 50 puzzles.\n\n5 Tactics: 175 puzzles, 25 each of fork, pin, skewer, discovered attack, loose pieces, back-rank mate and removing the defender.\n\n6 Endgames: 45. Five king-and-pawn essentials (taking the opposition, stepping aside), each checked on the Lichess tablebase, then 20 pawn and 20 rook endgame puzzles.\n\n7 Openings: 20 lines played from the first move. Twelve openings across both colours (Italian, Ruy Lopez, Scotch, Queen's Gambit Declined and London as White; Sicilian Najdorf, French, Caro-Kann, Scandinavian, King's Indian, Slav and the Queen's Gambit Declined as Black) and eight traps, from Scholar's Mate to the Elephant Trap.\n\n8 Mixed: 40 puzzles with the theme left unnamed, so spotting it is your job.\n\nThe 365 puzzles come from the Lichess puzzle database (database.lichess.org, CC0): popular ones played at least 2,000 times, rated about 600 to 1400, easiest first in each subdeck. Every line was replayed with python-chess before it went in. The board only promotes to a queen, so puzzles that need an underpromotion were left out. The rules questions and the openings were written by hand. The cartoon pieces were drawn for Etude with OpenAI's image model, the same set the Mate in one card type uses.\n\nUses the Chess puzzle card type, which comes along.",
-   "author": "Joao Henrique Costa Araujo",
-   "tags": [
-    "chess",
-    "games",
-    "puzzles",
-    "tactics",
-    "endgames",
-    "openings"
-   ],
-   "version": "1",
-   "updated": "2026-11-20",
-   "path": "entries/decks/chess.json",
-   "bytes": 466129,
-   "cover": "covers/decks/chess.webp",
-   "media": [
-    "media/decks/chess/01-mate-in-one-phone.webp",
-    "media/decks/chess/01-mate-in-one.webp",
-    "media/decks/chess/02-mate-in-two-phone.webp",
-    "media/decks/chess/02-mate-in-two.webp",
-    "media/decks/chess/03-missed-fork-phone.webp",
-    "media/decks/chess/03-missed-fork.webp",
-    "media/decks/chess/04-openings-phone.webp",
-    "media/decks/chess/04-openings.webp",
-    "media/decks/chess/05-rules-phone.webp",
-    "media/decks/chess/05-rules.webp",
-    "media/decks/chess/06-endgames-phone.webp",
-    "media/decks/chess/06-endgames.webp"
-   ],
-   "summary": {
-    "decks": [
-     "Chess",
-     "Chess::1 The board",
-     "Chess::2 Rules",
-     "Chess::3 Mate in one",
-     "Chess::4 Mate in two",
-     "Chess::5 Tactics",
-     "Chess::5 Tactics::1 Fork",
-     "Chess::5 Tactics::2 Pin",
-     "Chess::5 Tactics::3 Skewer",
-     "Chess::5 Tactics::4 Discovered attack",
-     "Chess::5 Tactics::5 Loose pieces",
-     "Chess::5 Tactics::6 Back-rank mate",
-     "Chess::5 Tactics::7 Remove the defender",
-     "Chess::6 Endgames",
-     "Chess::6 Endgames::1 Essentials",
-     "Chess::6 Endgames::2 Pawn endgames",
-     "Chess::6 Endgames::3 Rook endgames",
-     "Chess::7 Openings",
-     "Chess::8 Mixed"
-    ],
-    "items": 410,
-    "cardTypes": {
-     "chess-line": 394,
-     "mcq": 16
-    },
-    "types": [
-     {
-      "id": "chess-line",
-      "name": "Chess puzzle"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Find e4",
-     "Find f6 (you're Black)",
-     "Name the yellow square."
     ]
    }
   },
@@ -802,91 +1593,6 @@
     "samples": [
      "White to play and mate in one.",
      "Black to play and mate in one."
-    ]
-   }
-  },
-  {
-   "id": "piano",
-   "kind": "deck",
-   "name": "Piano: chords, scales and the circle of fifths",
-   "description": "Learn piano chords and scales key by key, walking the circle of fifths: major and minor triads, their inversions, suspended, diminished and augmented triads, seventh chords in every inversion, then major, minor, pentatonic and blues scales, plus an interactive circle of fifths to explore, quiz and race against the clock. Each card shows a chord or scale and you play it on a two-octave keyboard; inversions require the right bass note and scales are played in order. Made by Stefano Zucchini (github.com/Stefz29), shared under AGPL-3.0.",
-   "author": "Stefano Zucchini",
-   "tags": [
-    "piano",
-    "music",
-    "chords",
-    "scales",
-    "music-theory"
-   ],
-   "version": "1",
-   "updated": "2026-10-30",
-   "path": "entries/decks/piano.json",
-   "bytes": 360496,
-   "cover": "covers/decks/piano.webp",
-   "summary": {
-    "decks": [
-     "Piano",
-     "Piano::1 Triads",
-     "Piano::2 Seventh chords",
-     "Piano::3 Scales",
-     "Piano::4 Circle of fifths",
-     "Piano::4 Circle of fifths::Memory run",
-     "Piano::5 Name the chord",
-     "Piano::6 Ear training",
-     "Piano::7 Chords in a key",
-     "Piano::8 Progressions",
-     "Piano::9 Key signatures"
-    ],
-    "items": 356,
-    "cardTypes": {
-     "piano-chord": 108,
-     "piano-scale": 96,
-     "circle-of-fifths": 10,
-     "piano-name-chord": 36,
-     "piano-ear-chord": 5,
-     "piano-key-chord": 48,
-     "piano-progression": 48,
-     "piano-key-signature": 5
-    },
-    "types": [
-     {
-      "id": "circle-of-fifths",
-      "name": "Circle of fifths"
-     },
-     {
-      "id": "piano-chord",
-      "name": "Piano chord"
-     },
-     {
-      "id": "piano-ear-chord",
-      "name": "Piano: hear the chord"
-     },
-     {
-      "id": "piano-key-chord",
-      "name": "Piano: chord of a key"
-     },
-     {
-      "id": "piano-key-signature",
-      "name": "Piano: key signatures"
-     },
-     {
-      "id": "piano-name-chord",
-      "name": "Piano: name the chord"
-     },
-     {
-      "id": "piano-progression",
-      "name": "Piano: chord progression"
-     },
-     {
-      "id": "piano-scale",
-      "name": "Piano scale"
-     }
-    ],
-    "watch": false,
-    "samples": [
-     "Play this triad in root position.",
-     "Play this triad in first inversion.",
-     "Play this triad in second inversion."
     ]
    }
   },
