@@ -1,8 +1,75 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T18:48:59.646Z",
+ "generated": "2026-12-25T19:11:34.666Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
+  {
+   "id": "acoustics-sound-synthesis-3d",
+   "kind": "deck",
+   "name": "Acoustics & Sound Synthesis 3D: Standing Waves, Formants, FM Spectra, Room Modes",
+   "description": "See what sound does: sand settling on a ringing plate, bass piling up in a room, a carrier vanishing into its sidebands.\n\nThe deck has 72 interactive cards in 9 skills, from waves and decibels through strings, pipes, drums and bars to room modes, reverberation, hearing, synthesis and the human voice. You commit to an answer first. Then the picture shows what really happens, and every card but the timed runs explains the result and the trap behind it.\n\nThere are four kinds of card. A 3D stage has plates, drums, strings, pipes and whole rooms that vibrate in the mode you set. A synthesis lab has live spectra, filters, envelopes, FM and a vowel chart, and you can listen to what you build. A bench pairs live plots with levels, reverberation, critical distance, loudness and masking. Eight timed runs put you in the engineer's chair.\n\nMost cards change their numbers or their question when they come back. Loudness follows ISO 226:2023. Sound is off until you ask for it, and no card needs it. You should be comfortable with logarithms and square roots, and have a calculator at hand; calculus isn't needed. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "acoustics",
+    "sound",
+    "psychoacoustics",
+    "synthesis",
+    "music-technology",
+    "physics",
+    "audio-engineering",
+    "fm-synthesis"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/acoustics-sound-synthesis-3d.json",
+   "bytes": 2353493,
+   "cover": "covers/decks/acoustics-sound-synthesis-3d.webp",
+   "summary": {
+    "decks": [
+     "Acoustics & Synthesis",
+     "Acoustics & Synthesis::01 Acoustic Wave Propagation, Impedance & Decibel Scales",
+     "Acoustics & Synthesis::02 String Vibrations, Acoustic Pipes & End Corrections",
+     "Acoustics & Synthesis::03 Two-Dimensional Plates, Membranes & Percussion Physics",
+     "Acoustics & Synthesis::04 Architectural Room Modes & Wave-Domain Acoustics",
+     "Acoustics & Synthesis::05 Reverberation Fields, Absorption & Critical Distance",
+     "Acoustics & Synthesis::06 Psychoacoustics, Equal Loudness & Auditory Masking",
+     "Acoustics & Synthesis::07 Additive, Subtractive & Envelope Sound Synthesis",
+     "Acoustics & Synthesis::08 Frequency Modulation Spectra & Vocal Formant Acoustics",
+     "Acoustics & Synthesis::09 Acoustic Engineering & Sound Design Speed Boss"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "aco-room-lab": 27,
+     "aco-wave-3d": 18,
+     "aco-synth": 19,
+     "aco-boss": 8
+    },
+    "types": [
+     {
+      "id": "aco-wave-3d",
+      "name": "Vibration Stage 3D"
+     },
+     {
+      "id": "aco-synth",
+      "name": "Synthesis & Formant Lab"
+     },
+     {
+      "id": "aco-room-lab",
+      "name": "Room & Hearing Bench"
+     },
+     {
+      "id": "aco-boss",
+      "name": "Studio Session Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "A steady tone passes. How does the marked speck of dust move?",
+     "The air is at «t» °C. Find the speed and the wavelength.",
+     "How much of the sound energy gets through?"
+    ]
+   }
+  },
   {
    "id": "cybersecurity-cryptography-lab",
    "kind": "deck",
