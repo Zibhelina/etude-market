@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T18:22:54.931Z",
+ "generated": "2026-12-25T18:48:59.646Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -662,6 +662,80 @@
      "Turn your line until the system has no solution.",
      "Draw the second line that gives infinitely many solutions.",
      "For what value of k does the system have no solution?"
+    ]
+   }
+  },
+  {
+   "id": "architecture-styles-atlas",
+   "kind": "deck",
+   "name": "World Architecture: Structural Forces, Plans & Styles",
+   "description": "Learn why buildings stand up, and how to read them, by working on them: thin an arch until it folds on its hinges, drag a cut through a cathedral, paint the pull in a dome.\n\nThe deck has 78 interactive cards in 9 skills, from posts and lintels through Roman concrete, Byzantine and Islamic domes, Gothic flyers, Asian timber, Inca stone and Baroque ovals to steel frames and thin shells. Every answer is checked on the spot, and every card but the timed runs ends with why it holds and the trap to avoid.\n\nThere are four kinds of card. 3D cutaways show squeeze, pull and sideways thrust, and a live thrust line decides whether your arch stands. Plans open into sections as you drag the cut line. Joinery cards test the steel you placed under load, or have you name brackets and timber joints. Six timed runs draw on 45 landmarks from every inhabited continent and ask what holds each one up.\n\nMost cards change their question when they come back. No engineering or drawing background is needed. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "architecture",
+    "architectural-history",
+    "structural-engineering",
+    "arches",
+    "domes",
+    "gothic",
+    "world-heritage",
+    "design",
+    "plans-and-sections"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/architecture-styles-atlas.json",
+   "bytes": 3503498,
+   "cover": "covers/decks/architecture-styles-atlas.webp",
+   "media": [
+    "media/decks/architecture-styles-atlas/01-thrust-line.webp",
+    "media/decks/architecture-styles-atlas/02-gothic-cutaway.webp",
+    "media/decks/architecture-styles-atlas/03-cut-a-cathedral.webp",
+    "media/decks/architecture-styles-atlas/04-landmark-boss.webp"
+   ],
+   "summary": {
+    "decks": [
+     "World Architecture: Structural Forces, Plans & Styles",
+     "World Architecture: Structural Forces, Plans & Styles::01 Loads, Load Paths & Reading Plans",
+     "World Architecture: Structural Forces, Plans & Styles::02 Classical Orders & Early Spans",
+     "World Architecture: Structural Forces, Plans & Styles::03 Roman Arches, Vaults & Concrete",
+     "World Architecture: Structural Forces, Plans & Styles::04 Byzantine & Islamic Domes",
+     "World Architecture: Structural Forces, Plans & Styles::05 Gothic Structure & Plans",
+     "World Architecture: Structural Forces, Plans & Styles::06 Asia & the Andes",
+     "World Architecture: Structural Forces, Plans & Styles::07 Renaissance & Baroque Geometry",
+     "World Architecture: Structural Forces, Plans & Styles::08 Iron, Steel & Modern Shells",
+     "World Architecture: Structural Forces, Plans & Styles::09 World Landmarks & Mechanisms Boss"
+    ],
+    "items": 78,
+    "cardTypes": {
+     "arch-force": 29,
+     "arch-plan": 24,
+     "arch-joinery": 19,
+     "arch-boss": 6
+    },
+    "types": [
+     {
+      "id": "arch-force",
+      "name": "Structure in 3D"
+     },
+     {
+      "id": "arch-plan",
+      "name": "Plan and Section"
+     },
+     {
+      "id": "arch-joinery",
+      "name": "Joinery and Steel"
+     },
+     {
+      "id": "arch-boss",
+      "name": "World Landmarks Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Paint each part: squeezed or pulled?",
+     "Which bars of this truss are squeezed, and which are pulled?",
+     "Follow the load through the bridge: squeezed or pulled?"
     ]
    }
   },
