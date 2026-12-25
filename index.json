@@ -1,8 +1,378 @@
 {
  "etude": "market/1",
- "generated": "2026-12-24T22:34:23.731Z",
+ "generated": "2026-12-25T11:34:53.857Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
+  {
+   "id": "financial-accounting-modeling",
+   "kind": "deck",
+   "name": "Financial Accounting, 3-Statement & Valuation Modeling",
+   "description": "Learn how the three financial statements move together, then use them to value a company, by working on models you can touch.\n\nThe deck has 76 interactive cards in 9 skills, from debits and credits, margins and working capital through cash flow, DuPont, deferred taxes and leases to discounted cash flow, mergers and leveraged buyouts. Every card explains why the answer holds and where people usually slip.\n\nThere are four kinds of card. A 3D stage has equity bridges, capital stacks and cash-flow towers that assemble in front of you. A statement canvas runs one event through the income statement, cash flow statement and balance sheet while a beam shows whether they balance. A workbench gives you a small set of figures and takes numbers or spreadsheet formulas. Five timed interviews each deal six questions from their own pool of twelve.\n\nMany cards change their figures each time they come back, so you practice the method and not the number. Accounting follows US GAAP, with notes where IFRS differs. All companies and figures are invented. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "finance",
+    "accounting",
+    "valuation",
+    "investment-banking",
+    "financial-modeling",
+    "dcf",
+    "corporate-finance",
+    "interviews"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/financial-accounting-modeling.json",
+   "bytes": 994364,
+   "cover": "covers/decks/financial-accounting-modeling.webp",
+   "media": [
+    "media/decks/financial-accounting-modeling/01-bridge-3d.webp",
+    "media/decks/financial-accounting-modeling/02-statement-canvas.webp",
+    "media/decks/financial-accounting-modeling/03-model-workbench.webp",
+    "media/decks/financial-accounting-modeling/04-interview-boss.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Financial Accounting",
+     "Financial Accounting::01 Double-Entry & Accrual Accounting Mechanics",
+     "Financial Accounting::02 Income Statement, Margins & Revenue Recognition",
+     "Financial Accounting::03 Balance Sheet, Working Capital & Capital Structure",
+     "Financial Accounting::04 Cash Flow Statement & The 3-Statement Linkages",
+     "Financial Accounting::05 Financial Ratios, DuPont Decomposition & Credit Analysis",
+     "Financial Accounting::06 Depreciation, Deferred Taxes, Leases & Inventory",
+     "Financial Accounting::07 DCF Valuation, WACC, Terminal Value & Enterprise Value Bridge",
+     "Financial Accounting::08 M&A Accretion/Dilution, LBO Returns & Comps Multiples",
+     "Financial Accounting::09 Wall Street 3-Statement & Valuation Boss"
+    ],
+    "items": 76,
+    "cardTypes": {
+     "fin-statement-canvas": 21,
+     "fin-bridge-3d": 18,
+     "fin-model-bench": 32,
+     "fin-gauntlet": 5
+    },
+    "types": [
+     {
+      "id": "fin-bridge-3d",
+      "name": "Value Bridge 3D"
+     },
+     {
+      "id": "fin-statement-canvas",
+      "name": "Three-Statement Canvas"
+     },
+     {
+      "id": "fin-model-bench",
+      "name": "Model Workbench"
+     },
+     {
+      "id": "fin-gauntlet",
+      "name": "Valuation Interview Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Which side makes each account bigger?",
+     "Record a total sale with cash paid now.",
+     "A customer prepaid 1,200 for a year. Record when."
+    ]
+   }
+  },
+  {
+   "id": "neuroanatomy-brain-3d",
+   "kind": "deck",
+   "name": "Human Neuroanatomy 3D: Pathways, Lesions & Imaging",
+   "description": "Learn neuroanatomy the way neurologists use it: from the deficit back to the lesion.\n\nTurn a sculpted 3D brain, open it along the midline or an axial plane, and tap the gyrus, nucleus, artery or nerve that failed. Cut a visual pathway and paint the quadrants that go blind. Follow motor, touch and pain fibers across the midline. Place one lesion on the brainstem that explains a whole exam, then name the vessel.\n\nThe deck has 72 interactive items in nine skills: cortical areas, cranial nerves, motor tracts, sensory tracts, visual fields, vascular territories, basal ganglia and cerebellum, sections and axial MRI, and a timed gauntlet with 30 patients.\n\nEvery item ends with a short explanation of why the signs add up, and the trap that catches people. Look-alikes are kept side by side: PICA and AICA, medial and lateral, upper and lower motor neuron.\n\nThe brain is an original sculpted model and the plates are schematic teaching figures, not patient scans. Works offline with mouse, touch and keyboard, in light and dark themes.\n\nFor education only. It doesn't replace clinical judgment or local protocols.",
+   "author": "Zibhelina",
+   "tags": [
+    "neuroanatomy",
+    "neurology",
+    "brain",
+    "anatomy",
+    "medicine",
+    "stroke",
+    "cranial-nerves",
+    "usmle",
+    "mcat",
+    "3d",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/neuroanatomy-brain-3d.json",
+   "bytes": 3514397,
+   "cover": "covers/decks/neuroanatomy-brain-3d.webp",
+   "media": [
+    "media/decks/neuroanatomy-brain-3d/01-brain.webp",
+    "media/decks/neuroanatomy-brain-3d/02-visual-fields.webp",
+    "media/decks/neuroanatomy-brain-3d/03-clinical-bench.webp",
+    "media/decks/neuroanatomy-brain-3d/04-gauntlet.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Human Neuroanatomy 3D",
+     "Human Neuroanatomy 3D::01 Cortical Lobes & Functional Brodmann Areas",
+     "Human Neuroanatomy 3D::02 Cranial Nerves I-XII & Brainstem Nuclei",
+     "Human Neuroanatomy 3D::03 Descending Motor Tracts (CST & UMN vs LMN)",
+     "Human Neuroanatomy 3D::04 Ascending Sensory Pathways (DCML & Spinothalamic)",
+     "Human Neuroanatomy 3D::05 Visual Field Defects & Optic Pathway Lesions",
+     "Human Neuroanatomy 3D::06 Cerebral Vascular Territories (ACA, MCA, PCA, Brainstem)",
+     "Human Neuroanatomy 3D::07 Basal Ganglia & Cerebellar Circuits",
+     "Human Neuroanatomy 3D::08 Cross-Sectional Brainstem & Axial MRI Localization",
+     "Human Neuroanatomy 3D::09 Neuro Lesion Localization Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "neuro-brain-3d": 30,
+     "neuro-pathway-canvas": 26,
+     "neuro-clinical-bench": 11,
+     "neuro-gauntlet": 5
+    },
+    "types": [
+     {
+      "id": "neuro-brain-3d",
+      "name": "3D Brain Atlas"
+     },
+     {
+      "id": "neuro-pathway-canvas",
+      "name": "Pathway Plates"
+     },
+     {
+      "id": "neuro-clinical-bench",
+      "name": "Localization Bench"
+     },
+     {
+      "id": "neuro-gauntlet",
+      "name": "Lesion Localization Gauntlet"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Tap the lobe that maps touch and the space around you.",
+     "Effortful speech, good comprehension. Tap the damaged area.",
+     "Fluent but meaningless speech, commands not followed. Tap the area."
+    ]
+   }
+  },
+  {
+   "id": "organic-chemistry-3d",
+   "kind": "deck",
+   "name": "Organic Chemistry 3D: Mechanisms, Chirality & Spectroscopy",
+   "description": "Learn organic chemistry with your hands: turn 3D molecules, push curved arrows, and zoom into IR and NMR spectra until the structure gives itself away.\n\nThe deck has 72 interactive cards in nine subdecks, and each subdeck covers one skill: hybridization and shape, chirality and R/S, acids and pKa, SN2 and SN1, E2 and E1, alkene additions, spectroscopy, multi-step synthesis, and a timed gauntlet.\n\nThree kinds of card carry the course. On a 3D stage you rank CIP priorities, twist a bond until it can eliminate, and lay a molecule on its mirror image. On the mechanism canvas you drag arrows from electrons to where they go and watch the products form. In the lab you match NMR signals to hydrogens and stock a synthesis with reagents.\n\nEvery answer comes with a short explanation of why it works and the common trap to avoid. Three timed runs of six reactions build speed, and you can replay them whenever you like.\n\nWorks offline with mouse, touch and keyboard, in light and dark themes.",
+   "author": "Zibhelina",
+   "tags": [
+    "organic-chemistry",
+    "chemistry",
+    "reaction-mechanisms",
+    "stereochemistry",
+    "chirality",
+    "spectroscopy",
+    "nmr",
+    "synthesis",
+    "3d",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/organic-chemistry-3d.json",
+   "bytes": 1048808,
+   "cover": "covers/decks/organic-chemistry-3d.webp",
+   "media": [
+    "media/decks/organic-chemistry-3d/01-mirror-dark.webp",
+    "media/decks/organic-chemistry-3d/02-cip-light.webp",
+    "media/decks/organic-chemistry-3d/03-arrows-dark.webp",
+    "media/decks/organic-chemistry-3d/04-nmr-light.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Organic Chemistry 3D",
+     "Organic Chemistry 3D::01 Hybridization & 3D Geometry",
+     "Organic Chemistry 3D::02 Chirality & R/S Stereocenters",
+     "Organic Chemistry 3D::03 Acid-Base & pKa Intuition",
+     "Organic Chemistry 3D::04 SN2 vs SN1 Substitution",
+     "Organic Chemistry 3D::05 E2 vs E1 Elimination",
+     "Organic Chemistry 3D::06 Alkene Additions & Regiochemistry",
+     "Organic Chemistry 3D::07 IR & ¹H-NMR Spectroscopy",
+     "Organic Chemistry 3D::08 Multi-Step Synthesis & Retrosynthesis",
+     "Organic Chemistry 3D::09 Organic Mechanisms Fluency Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "orgo-mol-3d": 21,
+     "orgo-canvas": 27,
+     "orgo-spec-lab": 21,
+     "orgo-gauntlet": 3
+    },
+    "types": [
+     {
+      "id": "orgo-mol-3d",
+      "name": "Organic Molecule 3D"
+     },
+     {
+      "id": "orgo-canvas",
+      "name": "Mechanism Canvas"
+     },
+     {
+      "id": "orgo-spec-lab",
+      "name": "Spectroscopy & Reagent Lab"
+     },
+     {
+      "id": "orgo-gauntlet",
+      "name": "Mechanism Gauntlet"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Tap every sp² carbon.",
+     "How do the two CH₂ ends of allene sit?",
+     "How many σ and π bonds does acrylonitrile have?"
+    ]
+   }
+  },
+  {
+   "id": "quantum-computing-visual",
+   "kind": "deck",
+   "name": "Quantum Computing: Qubits, Circuits & Algorithms",
+   "description": "Learn quantum computing by handling the states themselves: turn a glass Bloch sphere, sculpt entanglement on a cube of circles, and crack a hidden oracle in one query.\n\nThe deck has 74 interactive cards in 9 skills, from a single qubit through Bell states, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, the quantum Fourier transform and Grover's search to noise and error correction. Your answer is simulated and checked on the spot, and every card but the timed runs ends with why it holds and the trap to avoid.\n\nThere are four kinds of card. A 3D Bloch sphere shows every gate as a turn about its real axis. Dimensional circle notation gives each qubit its own direction, so you can see whether a state splits by comparing columns. A circuit bench has live probes between the gates and a sealed oracle box. Five timed runs drill the classic traps, such as running Grover too long.\n\nMost cards change their question when they come back. You should know what a complex number and a matrix are; no physics is needed. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "quantum-computing",
+    "qubits",
+    "computer-science",
+    "physics",
+    "quantum-algorithms",
+    "entanglement",
+    "grover",
+    "linear-algebra"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/quantum-computing-visual.json",
+   "bytes": 1047913,
+   "cover": "covers/decks/quantum-computing-visual.webp",
+   "media": [
+    "media/decks/quantum-computing-visual/01-bloch-sphere.webp",
+    "media/decks/quantum-computing-visual/02-circle-notation.webp",
+    "media/decks/quantum-computing-visual/03-circuit-bench.webp",
+    "media/decks/quantum-computing-visual/04-trap-boss.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Quantum Computing: Qubits, Circuits & Algorithms",
+     "Quantum Computing: Qubits, Circuits & Algorithms::01 Single-Qubit States & Bloch Geometry",
+     "Quantum Computing: Qubits, Circuits & Algorithms::02 Pauli, Hadamard, Phase Gates & Geodesics",
+     "Quantum Computing: Qubits, Circuits & Algorithms::03 Dimensional Circle Notation & Product States",
+     "Quantum Computing: Qubits, Circuits & Algorithms::04 Entanglement, Bell States & Phase Kickback",
+     "Quantum Computing: Qubits, Circuits & Algorithms::05 Deutsch-Jozsa & Bernstein-Vazirani Oracles",
+     "Quantum Computing: Qubits, Circuits & Algorithms::06 Quantum Fourier Transform & Phase Estimation",
+     "Quantum Computing: Qubits, Circuits & Algorithms::07 Grover Amplitude Amplification & Over-Rotation",
+     "Quantum Computing: Qubits, Circuits & Algorithms::08 Decoherence, No-Cloning & Error Correction",
+     "Quantum Computing: Qubits, Circuits & Algorithms::09 Quantum Algorithm Speed Boss"
+    ],
+    "items": 74,
+    "cardTypes": {
+     "qc-bloch": 21,
+     "qc-dcn": 30,
+     "qc-circuit": 18,
+     "qc-boss": 5
+    },
+    "types": [
+     {
+      "id": "qc-bloch",
+      "name": "Bloch Sphere Sculptor"
+     },
+     {
+      "id": "qc-dcn",
+      "name": "Dimensional Circle Notation"
+     },
+     {
+      "id": "qc-circuit",
+      "name": "Quantum Circuit Workbench"
+     },
+     {
+      "id": "qc-boss",
+      "name": "Quantum Trap Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Point the arrow at this state.",
+     "Tilt the arrow until reading 0 has chance «p».",
+     "Read the ket and place its arrow."
+    ]
+   }
+  },
+  {
+   "id": "sat-act-math-mastery",
+   "kind": "deck",
+   "name": "SAT / ACT Math Precision Lab",
+   "description": "Practice SAT and ACT math by building the answer: drag a parabola onto its equation, slice a cone in 3D, and catch the step where a solution goes wrong.\n\nThe deck has 76 interactive cards in 9 skills, from linear systems, quadratics and polynomials through exponentials, functions and trigonometry to 3D solids and data analysis. Every card explains why the answer holds and names the usual trap.\n\nThere are four kinds of card. A 3D stage lets you scale, cut and fill solids and find right triangles inside them. A graphing canvas has lines, parabolas, circles, zeros, transformations, dot plots and the unit circle, all moved by hand. An algebra lab takes typed answers, and gives you a hint and another try when you solve for x but the question asked for 2x + 1. Five timed section bosses deal six fresh questions from a pool of 60, with 60 seconds for each.\n\nMost cards change their numbers when they come back, so you practice the method and not the answer. All questions are original. Everything works offline.\n\nSAT is a trademark of the College Board, and ACT is a trademark of ACT, Inc. Neither is affiliated with this deck or endorses it.",
+   "author": "Zibhelina",
+   "tags": [
+    "sat",
+    "act",
+    "math",
+    "test-prep",
+    "algebra",
+    "geometry",
+    "high-school",
+    "college-admissions"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/sat-act-math-mastery.json",
+   "bytes": 1041726,
+   "cover": "covers/decks/sat-act-math-mastery.webp",
+   "media": [
+    "media/decks/sat-act-math-mastery/01-solids-3d.webp",
+    "media/decks/sat-act-math-mastery/02-graphing-canvas.webp",
+    "media/decks/sat-act-math-mastery/03-algebra-lab.webp",
+    "media/decks/sat-act-math-mastery/04-section-boss.webp"
+   ],
+   "summary": {
+    "decks": [
+     "SAT / ACT Math Precision Lab",
+     "SAT / ACT Math Precision Lab::01 Linear Systems, No-Solution Traps & Inequalities",
+     "SAT / ACT Math Precision Lab::02 Quadratics, Vertex Form & Discriminant Analysis",
+     "SAT / ACT Math Precision Lab::03 Polynomials, Factoring & Rational Expressions",
+     "SAT / ACT Math Precision Lab::04 Exponentials, Growth, Decay & Percent Change",
+     "SAT / ACT Math Precision Lab::05 Functions, Transformations & Composition",
+     "SAT / ACT Math Precision Lab::06 Geometry, Circle Equations & Right-Triangle Trig",
+     "SAT / ACT Math Precision Lab::07 3D Solids, Volume Scaling & Cross-Sections",
+     "SAT / ACT Math Precision Lab::08 Data Analysis, Margin of Error & Conditional Probability",
+     "SAT / ACT Math Precision Lab::09 SAT/ACT 60-Second Section Boss"
+    ],
+    "items": 76,
+    "cardTypes": {
+     "sat-canvas": 23,
+     "sat-algebra": 35,
+     "sat-solids-3d": 13,
+     "sat-gauntlet": 5
+    },
+    "types": [
+     {
+      "id": "sat-solids-3d",
+      "name": "Solid Geometry 3D"
+     },
+     {
+      "id": "sat-canvas",
+      "name": "Graphing Canvas"
+     },
+     {
+      "id": "sat-algebra",
+      "name": "Algebra Lab"
+     },
+     {
+      "id": "sat-gauntlet",
+      "name": "60-Second Section Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Turn your line until the system has no solution.",
+     "Draw the second line that gives infinitely many solutions.",
+     "For what value of k does the system have no solution?"
+    ]
+   }
+  },
   {
    "id": "ecg-mastery",
    "kind": "deck",
@@ -300,6 +670,80 @@
      "What does one append cost, amortized over n appends?",
      "Which curve does the merge sort recurrence follow?",
      "How does the number of Hanoi moves grow with n disks?"
+    ]
+   }
+  },
+  {
+   "id": "electrical-circuits-lab",
+   "kind": "deck",
+   "name": "Electrical Circuits & Electronics Lab",
+   "description": "Learn circuit analysis by working a bench of your own. Read color bands on a 3D board, place multimeter probes, turn a trimmer until a tank resonates, and watch a scope trace shift as you change one part.\n\nThe deck has 70 interactive cards. Eight parts teach one skill each: series and parallel reduction, Kirchhoff's laws and nodal analysis, Thevenin and Norton equivalents, RC and RL transients, phasors and impedance, resonance and Bode plots, ideal op-amps, and diodes with MOSFET switching. The ninth holds six timed runs of six quick calls, including fault-finding from meter readings.\n\nFour kinds of card do the work: a 3D circuit bench, a schematic with a live scope, a solver where you enter values or build a formula key by key, and the timed runs. The meter stays blank on the quantity you're asked for until you press Check. A sign or prefix slip gets a hint and another try.\n\nEvery card explains the idea and the mistake people usually make. Each circuit is simulated from its own part values, and formulas are typeset throughout.\n\nWorks offline with mouse, touch and keyboard, in light and dark themes.",
+   "author": "Zibhelina",
+   "tags": [
+    "electronics",
+    "circuits",
+    "electrical-engineering",
+    "op-amps",
+    "semiconductors",
+    "bode",
+    "physics",
+    "3d",
+    "interactive"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/electrical-circuits-lab.json",
+   "bytes": 1040163,
+   "cover": "covers/decks/electrical-circuits-lab.webp",
+   "media": [
+    "media/decks/electrical-circuits-lab/01-bench-probe.webp",
+    "media/decks/electrical-circuits-lab/02-live-scope.webp",
+    "media/decks/electrical-circuits-lab/03-node-solver.webp",
+    "media/decks/electrical-circuits-lab/04-bench-boss.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Circuits Lab",
+     "Circuits Lab::01 Ohm's Law, Series & Parallel Reduction",
+     "Circuits Lab::02 KVL, KCL & Nodal Analysis",
+     "Circuits Lab::03 Thevenin & Norton Equivalents",
+     "Circuits Lab::04 RC & RL First-Order Transients",
+     "Circuits Lab::05 AC Phasors & Complex Impedance",
+     "Circuits Lab::06 RLC Resonance & Bode Filters",
+     "Circuits Lab::07 Ideal Op-Amp Topologies",
+     "Circuits Lab::08 Diodes, MOSFETs & Logic Switching",
+     "Circuits Lab::09 Circuit Diagnostics Fluency Gauntlet"
+    ],
+    "items": 70,
+    "cardTypes": {
+     "circuits-bench-3d": 18,
+     "circuits-scope-canvas": 23,
+     "circuits-solver-lab": 23,
+     "circuits-gauntlet": 6
+    },
+    "types": [
+     {
+      "id": "circuits-bench-3d",
+      "name": "Circuit Bench 3D"
+     },
+     {
+      "id": "circuits-scope-canvas",
+      "name": "Circuit Scope"
+     },
+     {
+      "id": "circuits-solver-lab",
+      "name": "Circuit Solver"
+     },
+     {
+      "id": "circuits-gauntlet",
+      "name": "Electronics Bench Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Tap the 4.7 kΩ resistor by its color bands.",
+     "Raise V until the resistor dissipates exactly 0.25 W.",
+     "Reduce the network to one resistance seen by the source."
     ]
    }
   },
@@ -855,6 +1299,79 @@
      "How many 3-person committees keep the two rivals apart?",
      "How many ways can every cluster get at least one GPU?",
      "Set the dividers so P(A∩ B)=0.30 and P(B)=0.45."
+    ]
+   }
+  },
+  {
+   "id": "sql-database-internals",
+   "kind": "deck",
+   "name": "SQL & Database Internals Mastery",
+   "description": "Learn what a database does with your query by doing it yourself: walk a B+ tree in 3D, find the node that sinks a plan, and build SQL that really runs.\n\nThe deck has 74 interactive cards in 9 skills, from joins, NULLs and window functions through B+ trees, LSM trees, the write-ahead log and the query optimizer to snapshots, deadlocks, sharding and two-phase commit. Every card explains why the answer holds and where people usually slip.\n\nThere are four kinds of card. A 3D stage shows index pages, compaction levels, buffer pools, tuple versions and replicas, and plays splits and merges before and after. A canvas has query plans, cost curves, window frames, joins, transaction timelines and wait-for graphs. A workbench runs the query you assemble on real rows and prices the index you design against a workload. Five timed gauntlets deal six fresh calls from a pool of 60.\n\nMany cards change their keys, snapshots or transactions each time they come back, so you practice the rule and not the picture. Names and error messages follow PostgreSQL, and the ideas carry over to MySQL, SQLite, SQL Server and RocksDB. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "sql",
+    "databases",
+    "computer-science",
+    "postgresql",
+    "data-engineering",
+    "backend",
+    "distributed-systems",
+    "interviews"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-24",
+   "path": "entries/decks/sql-database-internals.json",
+   "bytes": 1094935,
+   "cover": "covers/decks/sql-database-internals.webp",
+   "media": [
+    "media/decks/sql-database-internals/01-storage-3d.webp",
+    "media/decks/sql-database-internals/02-plan-canvas.webp",
+    "media/decks/sql-database-internals/03-sql-workbench.webp",
+    "media/decks/sql-database-internals/04-optimizer-boss.webp"
+   ],
+   "summary": {
+    "decks": [
+     "SQL & Database Internals",
+     "SQL & Database Internals::01 Relational Algebra & Join Semantics",
+     "SQL & Database Internals::02 Window Functions & CTEs",
+     "SQL & Database Internals::03 B+Tree Pages & Composite Indexes",
+     "SQL & Database Internals::04 LSM-Trees, WAL & Storage Engines",
+     "SQL & Database Internals::05 Query Optimizer & EXPLAIN Plan Reading",
+     "SQL & Database Internals::06 MVCC, Snapshots & Isolation Anomalies",
+     "SQL & Database Internals::07 Deadlocks, 2PL & Concurrency Control",
+     "SQL & Database Internals::08 Sharding, Replication & Distributed Transactions",
+     "SQL & Database Internals::09 Database Architecture Gauntlet"
+    ],
+    "items": 74,
+    "cardTypes": {
+     "sql-plan-canvas": 26,
+     "sql-workbench": 22,
+     "sql-storage-3d": 21,
+     "sql-gauntlet": 5
+    },
+    "types": [
+     {
+      "id": "sql-storage-3d",
+      "name": "Storage Engine 3D"
+     },
+     {
+      "id": "sql-plan-canvas",
+      "name": "Plan & Transaction Canvas"
+     },
+     {
+      "id": "sql-workbench",
+      "name": "SQL Workbench"
+     },
+     {
+      "id": "sql-gauntlet",
+      "name": "Query Optimizer Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Draw one line for every row this join returns.",
+     "Draw every row this left join returns.",
+     "Draw every row this full join returns."
     ]
    }
   },
