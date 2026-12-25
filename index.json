@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T20:47:59.541Z",
+ "generated": "2026-12-25T20:56:48.630Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -703,6 +703,73 @@
      "Tap «w».",
      "Set the mean temperature that makes this layer «d» dam thick.",
      "This layer averages «t» °C. How thick is it?"
+    ]
+   }
+  },
+  {
+   "id": "microbiology-infectious-diseases-3d",
+   "kind": "deck",
+   "name": "Microbiology & Infectious Diseases 3D: Cell Walls, Viruses, Stains & Antibiotics",
+   "description": "Turn a cell wall in your hands, run the Gram stain, follow a viral genome to its messenger, and read a tray of antibiotic dilutions.\n\nThe deck has 72 interactive cards in 9 skills, from envelopes, stains and media through bacteria, toxins and viruses to drugs, resistance, fungi and parasites. You commit to an answer first. Then the picture names its parts, and every card but the timed runs explains the result and the trap behind it.\n\nThere are four kinds of card. A 3D stage has walls, viruses, a ribosome, a spore, toxins and a molecular syringe that you can turn and tap. A stain bench has microscope fields, plates, tubes and disks with results to read. A drug and virus lab has targets, dosing curves, replication routes and resistance. Eight timed runs put you on the consult pager.\n\nMost cards change their case or their question when they come back. The advice on resistant Gram-negative bacteria follows the IDSA guidance of 2026. You should know basic cell biology; a calculator helps on a few cards. The deck is for study, not for treating patients. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "microbiology",
+    "infectious-diseases",
+    "medicine",
+    "virology",
+    "antibiotics",
+    "usmle",
+    "bacteriology",
+    "3d"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/microbiology-infectious-diseases-3d.json",
+   "bytes": 2445078,
+   "cover": "covers/decks/microbiology-infectious-diseases-3d.webp",
+   "summary": {
+    "decks": [
+     "Microbiology",
+     "Microbiology::01 Microbial Cell Envelopes & Ribosomal Ultrastructure",
+     "Microbiology::02 Staining, Culture Media & Biochemical Identification",
+     "Microbiology::03 Clinical Bacteriology: Cocci, Rods & Intracellular Pathogens",
+     "Microbiology::04 Microbial Virulence Factors, Secretion Systems & Toxins",
+     "Microbiology::05 Viral Capsid Architecture & Genome Replication Cycles",
+     "Microbiology::06 Clinical Virology: Systemic, Respiratory & Latent Infections",
+     "Microbiology::07 Antimicrobial Targets, Spectrum & Susceptibility Metrics",
+     "Microbiology::08 Resistance Mechanisms, Medical Mycology & Parasitology",
+     "Microbiology::09 Integrated Infectious Diseases Consult Boss Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "mic-cell-3d": 18,
+     "mic-stain": 17,
+     "mic-abx-lab": 29,
+     "mic-boss": 8
+    },
+    "types": [
+     {
+      "id": "mic-cell-3d",
+      "name": "Microbe Stage 3D"
+     },
+     {
+      "id": "mic-stain",
+      "name": "Stain & Culture Bench"
+     },
+     {
+      "id": "mic-abx-lab",
+      "name": "Drug, Gene & Virus Lab"
+     },
+     {
+      "id": "mic-boss",
+      "name": "ID Consult Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Whose envelope is this?",
+     "Tap the outer membrane's toxic part.",
+     "Tap every drug small enough for a porin."
     ]
    }
   },
