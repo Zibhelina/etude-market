@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T21:55:28.023Z",
+ "generated": "2026-12-25T23:00:50.315Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -837,6 +837,73 @@
      "You run the command below. What is true afterwards?",
      "Free the space without stopping nginx.",
      "What does the kernel hold after these calls?"
+    ]
+   }
+  },
+  {
+   "id": "marine-biology-oceanography-3d",
+   "kind": "deck",
+   "name": "Marine Biology & Oceanography 3D: Ekman Gyres, Waves, Tides & Deep Ecosystems",
+   "description": "Learn how the ocean works by working it: turn a 3D current to the wind, drag a sounding line to the layer that traps whale song, and set the Moon to raise a spring tide.\n\nThe deck has 72 interactive cards in 9 skills. It goes from salt, pressure and sound through wind-driven currents, deep circulation, waves, tsunamis and tides to carbon chemistry, plankton, reefs and hot vents. You commit to an answer first. Then the picture plays out what happens, and every card but the timed runs explains the result and the trap behind it.\n\nThere are four kinds of card. A 3D stage has a globe with its gyres, a coast with rising water, the Atlantic cut open and a black smoker. A depth lab has profiles, temperature and salinity diagrams, carbon curves and food webs. A wave bench has swell, tsunamis, moon phases and tide records. Eight timed runs put you on the bridge of a research ship.\n\nMost cards change their numbers or their question when they come back. Profiles, records and maps are drawn for teaching and aren't measurements from real cruises. You should be comfortable with algebra, square roots and powers, and have a calculator at hand; calculus isn't needed. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "oceanography",
+    "marine-biology",
+    "ocean",
+    "waves",
+    "tides",
+    "ecology",
+    "earth-science",
+    "biology"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/marine-biology-oceanography-3d.json",
+   "bytes": 2498629,
+   "cover": "covers/decks/marine-biology-oceanography-3d.webp",
+   "summary": {
+    "decks": [
+     "Marine Oceanography",
+     "Marine Oceanography::01 Seawater Physics, Density Profiles & Vertical Structure",
+     "Marine Oceanography::02 Wind-Driven Surface Currents, Gyres & Boundary Flows",
+     "Marine Oceanography::03 Thermohaline Overturning & Deep-Ocean Water Masses",
+     "Marine Oceanography::04 Surface Gravity Waves, Dispersion, Shoaling & Tsunamis",
+     "Marine Oceanography::05 Astronomical Tide-Generating Forces & Basin Dynamics",
+     "Marine Oceanography::06 Marine Carbonate Chemistry, Buffering & Saturation",
+     "Marine Oceanography::07 Pelagic Productivity, Food Webs & Biogeochemical Pumps",
+     "Marine Oceanography::08 Benthic Zonation, Reefs, Estuaries & Deep Vent Systems",
+     "Marine Oceanography::09 Integrated Marine Expedition Boss Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "ocn-zone-lab": 34,
+     "ocn-curr-3d": 14,
+     "ocn-tides": 16,
+     "ocn-boss": 8
+    },
+    "types": [
+     {
+      "id": "ocn-curr-3d",
+      "name": "Ocean Stage 3D"
+     },
+     {
+      "id": "ocn-zone-lab",
+      "name": "Ocean Depth Lab"
+     },
+     {
+      "id": "ocn-tides",
+      "name": "Wave & Tide Bench"
+     },
+     {
+      "id": "ocn-boss",
+      "name": "Expedition Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Tap the bar for «w».",
+     "A sample from «where» holds «c» g/kg chlorinity. Find its salinity.",
+     "A «V» L balloon goes down to «z» m. Find pressure and volume."
     ]
    }
   },
