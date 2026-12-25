@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T20:09:28.983Z",
+ "generated": "2026-12-25T20:47:59.541Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -636,6 +636,73 @@
      "You run the command below. What is true afterwards?",
      "Free the space without stopping nginx.",
      "What does the kernel hold after these calls?"
+    ]
+   }
+  },
+  {
+   "id": "meteorology-atmospheric-science-3d",
+   "kind": "deck",
+   "name": "Meteorology & Atmospheric Science 3D: Skew-T, Fronts, Coriolis & Doppler Radar",
+   "description": "Learn to read the sky like a forecaster: lift air on a real Skew-T chart, tap the parts of a 3D supercell, and find rotation on a Doppler radar.\n\nThe deck has 72 interactive cards in 9 skills. It goes from pressure, humidity and parcel lifting through the forces behind the wind, jet streams, fronts and growing storms to supercells, hurricanes and local winds. You commit to an answer first. Then the picture plays out what happens, and every card but the timed runs explains the result and the trap behind it.\n\nThere are four kinds of card. A 3D stage has a globe with its wind cells, fronts in cross section, a rotating storm and a hurricane cut open. A Skew-T lab lets you place cloud base, cap and storm top on soundings. A forecast desk has pressure maps, radar scans, hodographs and station records. Eight timed runs put you in the forecaster's chair.\n\nMost cards change their numbers or their question when they come back. The soundings, maps and radar scans are drawn for teaching and aren't records of real days. You should be comfortable with algebra, square roots and sines, and have a calculator at hand; calculus isn't needed. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "meteorology",
+    "atmospheric-science",
+    "weather",
+    "skew-t",
+    "radar",
+    "earth-science",
+    "physics",
+    "aviation"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/meteorology-atmospheric-science-3d.json",
+   "bytes": 2474344,
+   "cover": "covers/decks/meteorology-atmospheric-science-3d.webp",
+   "summary": {
+    "decks": [
+     "Atmospheric Science",
+     "Atmospheric Science::01 Vertical Atmospheric Structure, Hydrostatics & Radiation",
+     "Atmospheric Science::02 Atmospheric Moisture, Vapor Pressure & Phase Thermodynamics",
+     "Atmospheric Science::03 Adiabatic Processes, Parcel Lifting & Sounding Diagnostics",
+     "Atmospheric Science::04 Rotating-Frame Dynamics, Pressure Gradients & Wind Balances",
+     "Atmospheric Science::05 Global Circulation Cells, Jet Streams & Thermal Wind",
+     "Atmospheric Science::06 Air Masses, Frontal Boundaries & Extratropical Cyclogenesis",
+     "Atmospheric Science::07 Mesoscale Convection, Severe Storms & Radar Signatures",
+     "Atmospheric Science::08 Tropical Cyclones, Boundary Layers & Synoptic Forecasting",
+     "Atmospheric Science::09 Integrated Severe Weather Forecaster Boss Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "met-atmo-3d": 17,
+     "met-radar": 33,
+     "met-skewt": 14,
+     "met-boss": 8
+    },
+    "types": [
+     {
+      "id": "met-atmo-3d",
+      "name": "Atmosphere Stage 3D"
+     },
+     {
+      "id": "met-skewt",
+      "name": "Skew-T Sounding Lab"
+     },
+     {
+      "id": "met-radar",
+      "name": "Forecast & Radar Bench"
+     },
+     {
+      "id": "met-boss",
+      "name": "Forecaster Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Tap «w».",
+     "Set the mean temperature that makes this layer «d» dam thick.",
+     "This layer averages «t» °C. How thick is it?"
     ]
    }
   },
