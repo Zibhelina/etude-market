@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T21:49:28.843Z",
+ "generated": "2026-12-25T21:55:28.023Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -347,6 +347,73 @@
      "Crash as many servers as this Raft cluster can survive.",
      "Cut the network so that neither side can elect a leader.",
      "Turn as many replicas as PBFT survives, then size its quorum."
+    ]
+   }
+  },
+  {
+   "id": "embryology-developmental-biology-3d",
+   "kind": "deck",
+   "name": "Embryology & Developmental Biology 3D: Germ Layers, Morphogens & Organogenesis",
+   "description": "Bend a heart tube, turn the gut around its artery, move a signal in a limb bud, and see what the embryo builds.\n\nThe deck has 72 interactive cards in 9 skills, from the fertilized egg through germ layers, neural tube, heart, pharyngeal arches, gut and limbs to kidneys, genital ducts and placenta. You commit to an answer first. Then the picture names its parts, and every card but the timed runs explains the result and the trap behind it.\n\nThere are four kinds of card. A 3D stage has embryos, hearts, vessels and a growing face that you can turn and tap. An atlas maps arches, pouches, kidneys and ducts. A lab lets you graft, cut and time. Eight timed runs put you on call for birth defects.\n\nMost cards change their case or their question when they come back. The arches follow the 2016 atlas of human embryos, which found no fifth arch. You should know basic anatomy and cell biology. The deck is for study, not for treating patients. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "embryology",
+    "developmental-biology",
+    "medicine",
+    "anatomy",
+    "usmle",
+    "genetics",
+    "congenital",
+    "3d"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/embryology-developmental-biology-3d.json",
+   "bytes": 2418209,
+   "cover": "covers/decks/embryology-developmental-biology-3d.webp",
+   "summary": {
+    "decks": [
+     "Embryology",
+     "Embryology::01 Fertilization, Cleavage, Implantation & Bilaminar Disc",
+     "Embryology::02 Gastrulation, Body-Axis Induction & Trilaminar Fate",
+     "Embryology::03 Neurulation, Neural Crest Migrations & Early Folding",
+     "Embryology::04 Cardiovascular Looping, Septation & Fetal Circulation",
+     "Embryology::05 Pharyngeal Apparatus, Craniofacial & Neck Morphogenesis",
+     "Embryology::06 Gastrointestinal Rotation, Body Cavities & Thoracic Buds",
+     "Embryology::07 Limb-Bud Signaling Axes, Skeletal Patterning & HOX Timing",
+     "Embryology::08 Urogenital Systems, Gonadal Differentiation & Placentation",
+     "Embryology::09 Integrated Congenital Anomaly Consult Boss Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "emb-morpho": 29,
+     "emb-germ-3d": 25,
+     "emb-pharyn": 10,
+     "emb-boss": 8
+    },
+    "types": [
+     {
+      "id": "emb-germ-3d",
+      "name": "Embryo Stage 3D"
+     },
+     {
+      "id": "emb-pharyn",
+      "name": "Arch & Duct Atlas"
+     },
+     {
+      "id": "emb-morpho",
+      "name": "Morphogen & Timing Lab"
+     },
+     {
+      "id": "emb-boss",
+      "name": "Embryo Consult Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Tap what empties to keep a second sperm out.",
+     "Three days in: how many cells, and how wide?",
+     "Tap where sperm and egg usually meet."
     ]
    }
   },
