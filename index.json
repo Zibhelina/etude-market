@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T19:47:13.222Z",
+ "generated": "2026-12-25T19:51:17.184Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -213,6 +213,73 @@
      "Compare the spinous processes with the inner ends of the clavicles.",
      "Count the posterior ribs above the right hemidiaphragm.",
      "Can you see the spine through the heart?"
+    ]
+   }
+  },
+  {
+   "id": "cognitive-biases-decision-science",
+   "kind": "deck",
+   "name": "Decision Science, Heuristics & Probabilistic Judgment",
+   "description": "Make a judgment first, then see exactly what pulled it off course.\n\nMost lists of cognitive biases teach you names, and names don't change how you decide. Here each card puts you in the situation, takes your answer, and only then says which bias it was and draws your error to scale. The numbers change every time, so there is no answer to memorize.\n\nThe deck has 79 interactive cards in 9 skills: quick estimates, evidence and test results, gains and losses, forecasts and confidence, bets and bankrolls, misleading data, testing ideas, simple rules and expert judgment, and a timed boss with 72 decision memos.\n\nThere are four kinds of card. The commit-first lab shows your guess beside 1,000 people counted out, or on the curves of prospect theory. The forecast studio scores your confidence, keeps your own calibration record, and runs a bankroll through 100 bets. The forensics bench lets you split a table, filter a crowd or look at a test too early. The boss asks for the error and for the habit that prevents it.\n\nIt draws on Kahneman and Tversky, Gigerenzer, Tetlock and Mellers, Pearl, and recent work that corrects older claims, including a 2024 estimate of loss aversion well below the famous one. It also shows where simple rules and expert intuition do well. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "decision-making",
+    "psychology",
+    "probability",
+    "statistics",
+    "cognitive-biases",
+    "forecasting",
+    "critical-thinking",
+    "economics"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/cognitive-biases-decision-science.json",
+   "bytes": 619682,
+   "cover": "covers/decks/cognitive-biases-decision-science.webp",
+   "summary": {
+    "decks": [
+     "Decision Science",
+     "Decision Science::01 First Impressions & Estimates",
+     "Decision Science::02 Reading Evidence & Test Results",
+     "Decision Science::03 Gains, Losses & Odds",
+     "Decision Science::04 Forecasts & Confidence",
+     "Decision Science::05 Bets, Bankrolls & Payoffs",
+     "Decision Science::06 What the Data Really Shows",
+     "Decision Science::07 Testing Ideas & Past Choices",
+     "Decision Science::08 Rules, Experts & Judges",
+     "Decision Science::09 High-Stakes Judgment Boss"
+    ],
+    "items": 79,
+    "cardTypes": {
+     "dec-trap-lab": 31,
+     "dec-calib-ev": 28,
+     "dec-causal": 14,
+     "dec-boss": 6
+    },
+    "types": [
+     {
+      "id": "dec-trap-lab",
+      "name": "Commit-First Lab"
+     },
+     {
+      "id": "dec-calib-ev",
+      "name": "Forecast & Stake Studio"
+     },
+     {
+      "id": "dec-causal",
+      "name": "Data Forensics Bench"
+     },
+     {
+      "id": "dec-boss",
+      "name": "Judgment Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Estimate how many dots you see.",
+     "Estimate the share.",
+     "Estimate the product before the time runs out."
     ]
    }
   },
