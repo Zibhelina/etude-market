@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T23:00:50.315Z",
+ "generated": "2026-12-25T23:02:37.674Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -1111,6 +1111,73 @@
      "The beam makes «s»^° with the surface. Find the refracted angle.",
      "Tilt the laser to the smallest angle at which no light escapes.",
      "Light goes from «a» into «b». When is all of it reflected?"
+    ]
+   }
+  },
+  {
+   "id": "options-derivatives-fixed-income-lab",
+   "kind": "deck",
+   "name": "Options, Derivatives & Fixed Income Lab: Greeks, Vol Surfaces & Convexity",
+   "description": "Build a trade leg by leg, hedge three sensitivities to zero, and watch gamma spike as expiry nears.\n\nThe deck has 72 interactive cards in 9 skills. The first five cover options: payoffs and put-call parity, spreads and condors, binomial trees and Black-Scholes, sensitivities and hedging, and the volatility surface. Three more cover bonds: prices and yields, spot and forward curves, and duration, convexity and immunization. You commit to an answer first. Then the picture shows what really happens, and every card but the timed runs explains the result and the trap behind it.\n\nThere are four kinds of card. A 3D stage raises option values, sensitivities, implied volatility and bond risk as solid surfaces. An options bench draws your position's profit line as you build it, along with parity ledgers, trees and hedges. A bond bench has cash flows on a balance beam, price curves with their tangents, and yield curves you bootstrap year by year. Eight timed runs put you on the desk.\n\nMost cards change their numbers or their question when they come back. You should be comfortable with percentages, exponentials and logarithms, and have a calculator with a normal distribution or a spreadsheet at hand. Calculus helps but isn't needed. The markets here are simplified: no fees, no taxes, no spread between buying and selling. The deck teaches how prices fit together and isn't investment advice. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "finance",
+    "options",
+    "derivatives",
+    "black-scholes",
+    "greeks",
+    "fixed-income",
+    "bonds",
+    "yield-curve"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/options-derivatives-fixed-income-lab.json",
+   "bytes": 2477373,
+   "cover": "covers/decks/options-derivatives-fixed-income-lab.webp",
+   "summary": {
+    "decks": [
+     "Derivatives & Fixed Income",
+     "Derivatives & Fixed Income::01 Option Contracts, Payoff Geometry & Arbitrage Bounds",
+     "Derivatives & Fixed Income::02 Multi-Leg Option Structures & Synthetic Equivalences",
+     "Derivatives & Fixed Income::03 Binomial Trees, Risk-Neutral Valuation & Black-Scholes",
+     "Derivatives & Fixed Income::04 Option Sensitivities, Higher-Order Greeks & Dynamic Hedging",
+     "Derivatives & Fixed Income::05 Implied Volatility Surfaces, Skew & Term Structure",
+     "Derivatives & Fixed Income::06 Bond Pricing, Accrued Interest & Yield Measures",
+     "Derivatives & Fixed Income::07 Spot Rates, Forward Curves & Zero-Coupon Bootstrapping",
+     "Derivatives & Fixed Income::08 Duration, Convexity, Key-Rate Risk & Immunization",
+     "Derivatives & Fixed Income::09 Integrated Trading Desk Risk & Pricing Boss Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "fin-greeks": 33,
+     "fin-surf-3d": 8,
+     "fin-bond-lab": 23,
+     "fin-boss": 8
+    },
+    "types": [
+     {
+      "id": "fin-surf-3d",
+      "name": "Surface Stage 3D"
+     },
+     {
+      "id": "fin-greeks",
+      "name": "Options Bench"
+     },
+     {
+      "id": "fin-bond-lab",
+      "name": "Bond Bench"
+     },
+     {
+      "id": "fin-boss",
+      "name": "Trading Desk Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Which position makes this profit at expiry?",
+     "Split this «kind»'s price into exercise value and time value.",
+     "Set the pin where time value is greatest."
     ]
    }
   },
