@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T16:31:59.262Z",
+ "generated": "2026-12-25T17:35:34.368Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -219,6 +219,79 @@
      "Which side makes each account bigger?",
      "Record a total sale with cash paid now.",
      "A customer prepaid 1,200 for a year. Record when."
+    ]
+   }
+  },
+  {
+   "id": "geology-earth-systems-3d",
+   "kind": "deck",
+   "name": "Geology, Plate Tectonics & Earth Systems 3D: Minerals, Faults & Stratigraphy",
+   "description": "Learn geology the way field geologists do: break a crystal, slide a fault, put a cliff's history in order and track down an earthquake from three records.\n\nThe deck has 72 interactive cards in 9 parts. It covers minerals and cleavage, magma and Bowen's series, sediment, metamorphic facies, plate boundaries, faults and folds, stratigraphy and dating, and what seismic waves show about the core. Every skill card ends with the reason behind the answer and the trap to avoid.\n\nThere are four kinds of card. Cutaway 3D blocks turn in your hand, from a subduction zone to a split crystal. In the stratigraphy lab you put a cross-section's events in order, then watch it replay. The bench has streak plates, acid, seismograms, half-life clocks and pressure-temperature charts. Eight timed runs deal one quick question from each of six skills.\n\nMost cards change when they come back: other rocks, other letters, the same section seen from the other side. You need no geology to start, only a little algebra for the dating and earthquake cards. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "geology",
+    "earth-science",
+    "plate-tectonics",
+    "minerals",
+    "stratigraphy",
+    "seismology",
+    "rocks",
+    "structural-geology"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/geology-earth-systems-3d.json",
+   "bytes": 2361156,
+   "cover": "covers/decks/geology-earth-systems-3d.webp",
+   "media": [
+    "media/decks/geology-earth-systems-3d/01-cutaway-3d.webp",
+    "media/decks/geology-earth-systems-3d/02-cross-section.webp",
+    "media/decks/geology-earth-systems-3d/03-seismograms.webp",
+    "media/decks/geology-earth-systems-3d/04-field-run.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Geology & Earth Systems",
+     "Geology & Earth Systems::01 Mineral Bonding, Cleavage & Field Diagnostics",
+     "Geology & Earth Systems::02 Magma Evolution & Igneous Systems",
+     "Geology & Earth Systems::03 Sedimentary Environments & Lithification",
+     "Geology & Earth Systems::04 Metamorphic Grade, Foliation & P-T Paths",
+     "Geology & Earth Systems::05 Plate Kinematics & Lithospheric Boundaries",
+     "Geology & Earth Systems::06 Crustal Deformation, Folds & Fault Geometry",
+     "Geology & Earth Systems::07 Stratigraphic Ordering & Geochronology",
+     "Geology & Earth Systems::08 Seismic Waves, Triangulation & Deep Interior",
+     "Geology & Earth Systems::09 Field Geologist Rapid ID Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "geo-tectonic-3d": 21,
+     "geo-seismo-bench": 28,
+     "geo-strat-lab": 15,
+     "geo-boss": 8
+    },
+    "types": [
+     {
+      "id": "geo-tectonic-3d",
+      "name": "Tectonic Stage 3D"
+     },
+     {
+      "id": "geo-strat-lab",
+      "name": "Stratigraphy Lab"
+     },
+     {
+      "id": "geo-seismo-bench",
+      "name": "Seismology and Petrology Bench"
+     },
+     {
+      "id": "geo-boss",
+      "name": "Field Geologist Run"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Turn the broken specimen. How does it split?",
+     "Left: as it grew. Right: after the hammer. Read both.",
+     "Clear and glassy. Name it in two tests."
     ]
    }
   },
