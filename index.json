@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T23:02:37.674Z",
+ "generated": "2026-12-25T23:27:05.003Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -1466,6 +1466,73 @@
      "Turn your line until the system has no solution.",
      "Draw the second line that gives infinitely many solutions.",
      "For what value of k does the system have no solution?"
+    ]
+   }
+  },
+  {
+   "id": "structural-engineering-statics-3d",
+   "kind": "deck",
+   "name": "Structural Engineering & Statics 3D: Trusses, V/M Diagrams, Mohr & Buckling",
+   "description": "Find out why structures stand: which bars pull and which push, where a beam wants to crack, and when a column bows out.\n\nThe deck has 72 interactive cards in 9 skills, from free-body diagrams through trusses, shear and moment, cross-sections, beam stress, torsion and Mohr's circle to pressure vessels and buckling. You commit to an answer first. Then the picture shows what really happens, and every card but the timed runs explains the result and the trap behind it.\n\nThere are four kinds of card. A 3D stage has bridges you can cut open, shafts that twist, tanks and columns that bow. A beam lab links the load to shear and moment, and a cross-section to the stress over its height. A stress bench turns a block and its Mohr's circle together. Eight timed runs put you on the case of a structure in trouble.\n\nMost cards change their numbers or their question when they come back. Units are metric, and signs follow the common textbook rules, stated on the card. You should be comfortable with algebra, sines and cosines, and have a calculator at hand; calculus helps but isn't needed. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "structural-engineering",
+    "statics",
+    "mechanics-of-materials",
+    "trusses",
+    "beams",
+    "mohrs-circle",
+    "buckling",
+    "civil-engineering"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/structural-engineering-statics-3d.json",
+   "bytes": 2379777,
+   "cover": "covers/decks/structural-engineering-statics-3d.webp",
+   "summary": {
+    "decks": [
+     "Structural Statics",
+     "Structural Statics::01 Equilibrium, Supports, Free-Body Diagrams & Determinacy",
+     "Structural Statics::02 Planar & Space Trusses: Joints, Sections & Load Paths",
+     "Structural Statics::03 Internal Shear-Force & Bending-Moment Beam Mechanics",
+     "Structural Statics::04 Cross-Section Geometry: Centroids & Second Moments",
+     "Structural Statics::05 Beam Flexure, Transverse Shear & Shear-Flow Mechanics",
+     "Structural Statics::06 Circular Torsion, Angle of Twist & Shaft Power",
+     "Structural Statics::07 Plane Stress Transformation & Principal-Axis Circles",
+     "Structural Statics::08 Combined Loadings, Pressure Vessels & Column Stability",
+     "Structural Statics::09 Integrated Structural Forensics Boss Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "str-truss-3d": 25,
+     "str-beam-lab": 28,
+     "str-mohr": 11,
+     "str-boss": 8
+    },
+    "types": [
+     {
+      "id": "str-truss-3d",
+      "name": "Structure Stage 3D"
+     },
+     {
+      "id": "str-beam-lab",
+      "name": "Beam & Section Lab"
+     },
+     {
+      "id": "str-mohr",
+      "name": "Stress Bench"
+     },
+     {
+      "id": "str-boss",
+      "name": "Structural Forensics Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Tap every reaction this support can give.",
+     "Tap every force that belongs on this free-body diagram.",
+     "The bar floats free. Do its loads balance?"
     ]
    }
   },
