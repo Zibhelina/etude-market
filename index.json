@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T19:51:17.184Z",
+ "generated": "2026-12-25T20:02:33.982Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -502,6 +502,73 @@
      "Tap the lobe that maps touch and the space around you.",
      "Effortful speech, good comprehension. Tap the damaged area.",
      "Fluent but meaningless speech, commands not followed. Tap the area."
+    ]
+   }
+  },
+  {
+   "id": "linux-networking-devops",
+   "kind": "deck",
+   "name": "Linux, Networking & DevOps Systems Lab",
+   "description": "Learn how Linux and its network stack really behave by working on live models of them: walk a packet through Netfilter, free a disk that a deleted file still fills, and take the pager for six incidents.\n\nThe deck has 76 interactive cards in 9 skills: files and inodes, processes and systemd, memory and cgroups, routing, NAT and conntrack, TCP queues, DNS, and TLS with reverse proxies, plus timed on-call runs. Your answer is worked out from kernel and protocol rules and checked on the spot. Every card except the timed runs ends with why it holds and the trap to avoid.\n\nThere are four kinds of card. A 3D pipeline of glass and brass carries one packet past hooks, queues and servers. A kernel lab shows descriptors, processes, cgroups and permission bits as objects you can act on. A triage bench gives you terminal output, metrics and logs, with only three commands to spend on finding the cause. Six on-call runs ask for the broken layer and the first safe move against the clock.\n\nMost cards change their addresses, rules or question when they come back. You should know your way around a shell. Nothing runs on your machine, and everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "linux",
+    "networking",
+    "devops",
+    "sre",
+    "kubernetes",
+    "tcp-ip",
+    "dns",
+    "troubleshooting"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/linux-networking-devops.json",
+   "bytes": 2172025,
+   "cover": "covers/decks/linux-networking-devops.webp",
+   "summary": {
+    "decks": [
+     "Linux, Networking & DevOps Systems Lab",
+     "Linux, Networking & DevOps Systems Lab::01 Filesystems & Permissions",
+     "Linux, Networking & DevOps Systems Lab::02 Processes & Services",
+     "Linux, Networking & DevOps Systems Lab::03 Memory & Isolation",
+     "Linux, Networking & DevOps Systems Lab::04 Routing & Link Layer",
+     "Linux, Networking & DevOps Systems Lab::05 Packet Filtering & NAT",
+     "Linux, Networking & DevOps Systems Lab::06 Transport & Sockets",
+     "Linux, Networking & DevOps Systems Lab::07 Name Resolution",
+     "Linux, Networking & DevOps Systems Lab::08 TLS & Reverse Proxies",
+     "Linux, Networking & DevOps Systems Lab::09 On-Call Incident Drills"
+    ],
+    "items": 76,
+    "cardTypes": {
+     "ops-kern-lab": 20,
+     "ops-triage": 19,
+     "ops-pkt-pipe": 31,
+     "ops-pager-boss": 6
+    },
+    "types": [
+     {
+      "id": "ops-pkt-pipe",
+      "name": "Packet Pipeline"
+     },
+     {
+      "id": "ops-kern-lab",
+      "name": "Kernel Object Lab"
+     },
+     {
+      "id": "ops-triage",
+      "name": "Incident Triage Bench"
+     },
+     {
+      "id": "ops-pager-boss",
+      "name": "On-Call Pager Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "You run the command below. What is true afterwards?",
+     "Free the space without stopping nginx.",
+     "What does the kernel hold after these calls?"
     ]
    }
   },
