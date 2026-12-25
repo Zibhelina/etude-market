@@ -1,8 +1,81 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T15:44:05.860Z",
+ "generated": "2026-12-25T16:20:19.654Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
+  {
+   "id": "cybersecurity-cryptography-lab",
+   "kind": "deck",
+   "name": "Applied Cryptography & Defensive Security Lab",
+   "description": "Learn to spot and repair broken cryptography, login code and access checks by working on them directly. Change one byte of a real AES message and predict what it does to the plaintext, decode a token in place, and prove an incident from its logs.\n\nThe deck has 72 interactive cards in 9 skills: block modes, nonces and authenticated encryption, public keys, TLS 1.3 and certificates, tokens and sessions, password storage, queries and access control, and log forensics, plus timed audits. The cipher cards run real AES, GCM and modular arithmetic, so every byte you see is computed.\n\nThere are four kinds of card. A 3D cipher machine in brass and sapphire shows what each stage does to the bytes. A review bench gives you short server code in Python, Node or HTTP: tap the weak line and choose the patch. A forensic bench has a trace, logs and config, and asks for the line that proves the cause. Eight timed audits mix all of it.\n\nAnswers follow the TLS 1.3 and JWT standards, NIST guidance and OWASP ASVS 5.0, with a source on every card. The deck is about defense: you find the weakness, explain it and fix it. You should be able to read a little code. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "cybersecurity",
+    "cryptography",
+    "security",
+    "tls",
+    "jwt",
+    "owasp",
+    "authentication",
+    "programming"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/cybersecurity-cryptography-lab.json",
+   "bytes": 2142275,
+   "cover": "covers/decks/cybersecurity-cryptography-lab.webp",
+   "media": [
+    "media/decks/cybersecurity-cryptography-lab/01-cipher-pipeline.webp",
+    "media/decks/cybersecurity-cryptography-lab/02-code-review.webp",
+    "media/decks/cybersecurity-cryptography-lab/03-forensic-bench.webp",
+    "media/decks/cybersecurity-cryptography-lab/04-audit-boss.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Applied Cryptography & Defensive Security Lab",
+     "Applied Cryptography & Defensive Security Lab::01 Symmetric Block Modes & Message Integrity",
+     "Applied Cryptography & Defensive Security Lab::02 Stream Ciphers, Nonces & Authenticated Encryption",
+     "Applied Cryptography & Defensive Security Lab::03 Public-Key Arithmetic, Padding & Key Generation",
+     "Applied Cryptography & Defensive Security Lab::04 Key Exchange, Certificates & TLS 1.3",
+     "Applied Cryptography & Defensive Security Lab::05 Token Verification, Sessions & Auth Flows",
+     "Applied Cryptography & Defensive Security Lab::06 Password Storage, Hashing & MAC Verification",
+     "Applied Cryptography & Defensive Security Lab::07 Query Boundaries, Browser Origins & Access Control",
+     "Applied Cryptography & Defensive Security Lab::08 Log Forensics, Packet Traces & Trust Chains",
+     "Applied Cryptography & Defensive Security Lab::09 Security Audit & Incident Fluency Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "sec-crypto-pipe": 23,
+     "sec-code-patch": 22,
+     "sec-log-bench": 19,
+     "sec-soc-boss": 8
+    },
+    "types": [
+     {
+      "id": "sec-crypto-pipe",
+      "name": "Cipher Pipeline"
+     },
+     {
+      "id": "sec-code-patch",
+      "name": "Code Review Bench"
+     },
+     {
+      "id": "sec-log-bench",
+      "name": "Forensic Bench"
+     },
+     {
+      "id": "sec-soc-boss",
+      "name": "Security Audit Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "The marked byte arrives altered. Tap every plaintext byte that changes.",
+     "Both messages share blocks. Set the cipher so no output block repeats.",
+     "Set the C₁ byte that gives P₂ the wanted letter."
+    ]
+   }
+  },
   {
    "id": "radiology-chest-xray",
    "kind": "deck",
