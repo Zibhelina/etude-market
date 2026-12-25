@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T17:35:34.368Z",
+ "generated": "2026-12-25T18:22:54.931Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -368,6 +368,79 @@
      "Tap the lobe that maps touch and the space around you.",
      "Effortful speech, good comprehension. Tap the damaged area.",
      "Fluent but meaningless speech, commands not followed. Tap the area."
+    ]
+   }
+  },
+  {
+   "id": "optics-photonics-3d",
+   "kind": "deck",
+   "name": "Optics, Lenses & Photonics Lab: Ray Tracing, Interference & Lasers",
+   "description": "Learn optics at the bench: slide brass-mounted lenses along a 3D rail, tilt a laser until glass traps it, and make two beams cancel.\n\nThe deck has 72 interactive cards in 9 skills, from refraction, lenses and mirrors through achromats, ray matrices, polarization, interferometers and diffraction to fibers, cavities and lasers. You commit to an answer first. Then the light is traced and drawn, and every card but the timed runs explains why it went that way and which trap to avoid.\n\nThere are four kinds of card. A 3D bench has lenses, prisms, mirrors and a fiber to line up. A wave lab has slits, polarizers, interferometers and laser levels. A workbench pairs ray diagrams with sign conventions and ABCD matrices. Eight timed runs drill the classic traps, such as the lens with half its face covered.\n\nMost cards change their numbers or their question when they come back. The glasses use catalog values for N-BK7 and N-SF11. You should be comfortable with algebra and sines; the matrix skill multiplies 2 by 2 matrices. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "optics",
+    "photonics",
+    "physics",
+    "lenses",
+    "lasers",
+    "interference",
+    "polarization",
+    "fiber-optics"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/optics-photonics-3d.json",
+   "bytes": 2256357,
+   "cover": "covers/decks/optics-photonics-3d.webp",
+   "media": [
+    "media/decks/optics-photonics-3d/01-optical-bench.webp",
+    "media/decks/optics-photonics-3d/02-wave-lab.webp",
+    "media/decks/optics-photonics-3d/03-ray-matrices.webp",
+    "media/decks/optics-photonics-3d/04-boss-run.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Optics & Photonics",
+     "Optics & Photonics::01 Reflection, Refraction & Critical Angles",
+     "Optics & Photonics::02 Thin Lenses, Mirrors & Image Formation",
+     "Optics & Photonics::03 Lensmaker Geometry, Dispersion & Doublets",
+     "Optics & Photonics::04 Paraxial Matrices & Multi-Element Systems",
+     "Optics & Photonics::05 Polarization, Malus & Fresnel Interfaces",
+     "Optics & Photonics::06 Two-Beam & Multi-Beam Interferometry",
+     "Optics & Photonics::07 Diffraction Envelopes & Angular Resolution",
+     "Optics & Photonics::08 Optical Fibers, Cavities & Laser Principles",
+     "Optics & Photonics::09 Photonics Lab Fluency Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "opt-ray-calc": 30,
+     "opt-bench-3d": 18,
+     "opt-wave-lab": 16,
+     "opt-boss": 8
+    },
+    "types": [
+     {
+      "id": "opt-bench-3d",
+      "name": "Optical Bench 3D"
+     },
+     {
+      "id": "opt-wave-lab",
+      "name": "Wave & Polarization Lab"
+     },
+     {
+      "id": "opt-ray-calc",
+      "name": "Ray & Matrix Workbench"
+     },
+     {
+      "id": "opt-boss",
+      "name": "Photonics Lab Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "The beam makes «s»^° with the surface. Find the refracted angle.",
+     "Tilt the laser to the smallest angle at which no light escapes.",
+     "Light goes from «a» into «b». When is all of it reflected?"
     ]
    }
   },
