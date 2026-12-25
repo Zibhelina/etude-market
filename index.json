@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T20:56:48.630Z",
+ "generated": "2026-12-25T21:07:45.957Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -502,6 +502,73 @@
      "Tap the lobe that maps touch and the space around you.",
      "Effortful speech, good comprehension. Tap the damaged area.",
      "Fluent but meaningless speech, commands not followed. Tap the area."
+    ]
+   }
+  },
+  {
+   "id": "human-physiology-systems-3d",
+   "kind": "deck",
+   "name": "Human Physiology & Organ Systems 3D",
+   "description": "Learn how the body works by running it: beat a glass heart, reshape a pressure-volume loop, squeeze an arteriole and read a blood gas.\n\nThe deck has 72 interactive cards in 9 skills: membranes and muscle, the cardiac cycle, circulation and capillaries, breathing, oxygen transport, filtration and clearance, water balance, acid and base, and timed consults. Most cards come in two to four versions with new numbers, so you learn the reasoning and not the answer.\n\nThere are four kinds of card. Ten 3D models include a beating heart, a nephron, an alveolus, a sarcomere and a glomerulus whose arterioles you can tighten. A curve lab lets you turn one dial and watch the loop, the heart and vein curves or the hemoglobin curve respond. A bench has you work out gaps, clearances and voltages, and place patients on a pH map. Eight timed consults mix it all.\n\nThe cards target mistakes that studies find even among medical students, such as expecting pressure to rise beyond a narrowed vessel, or trusting a normal pH. Every card explains the reason and gives its source, from Boron, Costanzo, Guyton, West and key papers. You should know basic biology and be comfortable with simple formulas. Everything works offline. It is for study, not for treating patients.",
+   "author": "Zibhelina",
+   "tags": [
+    "physiology",
+    "medicine",
+    "biology",
+    "anatomy",
+    "usmle",
+    "mcat",
+    "nursing",
+    "3d"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/human-physiology-systems-3d.json",
+   "bytes": 2268694,
+   "cover": "covers/decks/human-physiology-systems-3d.webp",
+   "summary": {
+    "decks": [
+     "Human Physiology",
+     "Human Physiology::01 Membrane Potentials, Excitability & Muscle Mechanics",
+     "Human Physiology::02 Cardiac Cycle Mechanics & Pressure-Volume Dynamics",
+     "Human Physiology::03 Vascular Hemodynamics, Venous Return & Microcirculation",
+     "Human Physiology::04 Pulmonary Mechanics, Ventilation & Alveolar Gas Exchange",
+     "Human Physiology::05 Blood Gas Transport, Hemoglobin Kinetics & V/Q Matching",
+     "Human Physiology::06 Glomerular Filtration, Renal Clearance & Tubular Handling",
+     "Human Physiology::07 Medullary Concentration Gradient & Water-Electrolyte Balance",
+     "Human Physiology::08 Systemic Acid-Base Equilibria & Clinical Compensation",
+     "Human Physiology::09 Integrated Clinical Physiology Boss Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "phy-acidbase": 26,
+     "phy-organ-3d": 19,
+     "phy-loop-lab": 19,
+     "phy-boss": 8
+    },
+    "types": [
+     {
+      "id": "phy-organ-3d",
+      "name": "Organ Stage 3D"
+     },
+     {
+      "id": "phy-loop-lab",
+      "name": "Loop and Curve Lab"
+     },
+     {
+      "id": "phy-acidbase",
+      "name": "Acid-Base and Clearance Bench"
+     },
+     {
+      "id": "phy-boss",
+      "name": "Physiology Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Work out the equilibrium potential of «ion» at 37 °C.",
+     "Plasma K⁺ goes from 4 to «k» mM. Follow the voltage.",
+     "The cell's P_Na/P_K is «r». Work out its voltage."
     ]
    }
   },
