@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T20:02:33.982Z",
+ "generated": "2026-12-25T20:09:28.983Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -502,6 +502,73 @@
      "Tap the lobe that maps touch and the space around you.",
      "Effortful speech, good comprehension. Tap the damaged area.",
      "Fluent but meaningless speech, commands not followed. Tap the area."
+    ]
+   }
+  },
+  {
+   "id": "immunology-hematology-3d",
+   "kind": "deck",
+   "name": "Immunology & Hematology 3D: Cells, MHC, Complement & Blood Smear Forensics",
+   "description": "Learn immunology and blood by working on them: dock an immune synapse in 3D, wire the complement cascade, search a stained blood film and read real flow plots.\n\nThe deck has 72 interactive cards in 9 skills, from TLRs and NK cells through complement, MHC, antibodies and hypersensitivity to anemia workups, blood smears and leukemia markers. Your answer is checked on the spot, with credit for each part you get right. Every card but the timed runs ends with why it holds and the trap to avoid.\n\nThere are four kinds of card. The 3D stage has cells, receptors and antibodies you can turn, build and compare. The pathway board lets you complete a cascade, sort cases, or knock out one part and mark everything that falls. The lab bench has drawn blood films, flow cytometry plots and lab panels with a Mentzer index and RPI to work out. Eight timed consults mix it all.\n\nMost cards change their question when they come back. Basic cell biology is enough to start. It's made for medical, nursing and biology students, follows standard textbooks, and works offline. It's for study, not for diagnosis.",
+   "author": "Zibhelina",
+   "tags": [
+    "immunology",
+    "hematology",
+    "medicine",
+    "blood-smear",
+    "flow-cytometry",
+    "mhc",
+    "complement",
+    "usmle"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/immunology-hematology-3d.json",
+   "bytes": 2168825,
+   "cover": "covers/decks/immunology-hematology-3d.webp",
+   "summary": {
+    "decks": [
+     "Immunology & Hematology",
+     "Immunology & Hematology::01 Innate Recognition, Phagocytes & NK Sensing",
+     "Immunology & Hematology::02 Complement Cascade & Regulatory Checkpoints",
+     "Immunology & Hematology::03 Antigen Processing, MHC & T-Cell Activation",
+     "Immunology & Hematology::04 Lymphocyte Diversity, Antibodies & Cytokines",
+     "Immunology & Hematology::05 Immune Dysregulation & Primary Deficiencies",
+     "Immunology & Hematology::06 Erythropoiesis, CBC Indices & Anemia Workups",
+     "Immunology & Hematology::07 Peripheral Blood Smear Morphology Forensics",
+     "Immunology & Hematology::08 Hematopoiesis, Flow Cytometry & Lineage Gating",
+     "Immunology & Hematology::09 Clinical Lab & Immune Fluency Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "imm-cell-3d": 19,
+     "imm-pathway": 26,
+     "imm-smear": 19,
+     "imm-boss": 8
+    },
+    "types": [
+     {
+      "id": "imm-cell-3d",
+      "name": "Cell & Synapse Stage"
+     },
+     {
+      "id": "imm-pathway",
+      "name": "Pathway Board"
+     },
+     {
+      "id": "imm-smear",
+      "name": "Smear & Flow Bench"
+     },
+     {
+      "id": "imm-boss",
+      "name": "Lab Consult Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Match each molecule to the sensor that catches it.",
+     "An NK cell arrives. Tap every cell it «does».",
+     "A neutrophil arrives. Tap every microbe it can grip."
     ]
    }
   },
