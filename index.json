@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T21:07:45.957Z",
+ "generated": "2026-12-25T21:49:28.843Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -280,6 +280,73 @@
      "Estimate how many dots you see.",
      "Estimate the share.",
      "Estimate the product before the time runs out."
+    ]
+   }
+  },
+  {
+   "id": "distributed-consensus-systems-lab",
+   "kind": "deck",
+   "name": "Distributed Systems & Consensus Lab: Raft, Vector Clocks, Isolation & Quorums",
+   "description": "Work through distributed systems by running them. Crash servers, cut the network, count votes and pull back a broken snapshot, and see why each rule in Raft, vector clocks and transaction isolation exists.\n\nThe deck has 72 interactive cards in 9 skills: fault models, logical time and snapshots, Raft, quorums and hash rings, consistency models, transaction isolation, atomic commit, and replicated data types, plus timed postmortems. Most answers are worked out from the real rules, so elections, clocks and histories behave as the papers define them.\n\nThere are four kinds of card. A 3D cluster in obsidian and brass shows logs, terms and links, with an amber crystal where the network is cut. A time lab has space-time diagrams, movable cuts and counters that merge on a grid. A bench lets you step through transactions, line up overlapping reads and writes, and tune N, R and W. Eight timed postmortems draw on 64 questions.\n\nThe cards follow the original papers by Lamport, Ongaro and Ousterhout, Herlihy and Wing, and Berenson and others, along with Kleppmann's Designing Data-Intensive Applications, with a source on every card. You should know what a server and a database transaction are. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "distributed-systems",
+    "raft",
+    "consensus",
+    "databases",
+    "vector-clocks",
+    "transactions",
+    "crdt",
+    "programming"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/distributed-consensus-systems-lab.json",
+   "bytes": 2204673,
+   "cover": "covers/decks/distributed-consensus-systems-lab.webp",
+   "summary": {
+    "decks": [
+     "Distributed Systems",
+     "Distributed Systems::01 Fault Models, Time Assumptions & Partial Failure",
+     "Distributed Systems::02 Logical Time, Causality & Distributed Snapshots",
+     "Distributed Systems::03 Leader Election, Term Safety & Log Replication",
+     "Distributed Systems::04 Quorum Intersection, Leaderless Replication & Partitioning",
+     "Distributed Systems::05 Single-Object Consistency Models & Real-Time Ordering",
+     "Distributed Systems::06 Multi-Object Isolation Levels & Concurrency Anomalies",
+     "Distributed Systems::07 Atomic Commit Protocols & Cross-Shard Coordination",
+     "Distributed Systems::08 Strong Eventual Consistency & Replicated Data Types",
+     "Distributed Systems::09 Outage & Partition Postmortem Speed Boss"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "dis-node-3d": 22,
+     "dis-tx-bench": 25,
+     "dis-clock": 17,
+     "dis-boss": 8
+    },
+    "types": [
+     {
+      "id": "dis-node-3d",
+      "name": "Cluster Stage"
+     },
+     {
+      "id": "dis-clock",
+      "name": "Logical Time Lab"
+     },
+     {
+      "id": "dis-tx-bench",
+      "name": "Transaction Bench"
+     },
+     {
+      "id": "dis-boss",
+      "name": "Outage Postmortem Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Crash as many servers as this Raft cluster can survive.",
+     "Cut the network so that neither side can elect a leader.",
+     "Turn as many replicas as PBFT survives, then size its quorum."
     ]
    }
   },
