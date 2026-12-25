@@ -1,8 +1,81 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T11:34:53.857Z",
+ "generated": "2026-12-25T15:44:05.860Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
+  {
+   "id": "radiology-chest-xray",
+   "kind": "deck",
+   "name": "Chest X-Ray & Thoracic Imaging Mastery",
+   "description": "Learn to read a chest X-ray on films that change every time you see them.\n\nThe deck has 73 interactive cards in 9 skills: film quality, normal anatomy, the silhouette sign, pneumothorax and effusions, heart failure, embolism and hidden nodules, tubes and lines, films with more than one finding, and a timed night shift in the ER. Every card you check ends with the reason and a clinical pearl.\n\nThere are four kinds of card. A glass 3D chest turns from front to side to show why an edge disappears. A workstation has level, window and a loupe, and asks you to mark every finding or call the film normal. A reading bench has calipers for the heart and for breathing tubes. A night-float boss gives you six patients against the clock.\n\nThe films are simulated, not taken from patients. Each one is computed from a 3D chest model with the physics of X-ray absorption, so anatomy, exposure and the position of disease vary and you can't memorize the picture. Real films are messier, so use this deck to build the method, then practise on real cases. It's for study and doesn't replace clinical training or a radiologist's report. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "medicine",
+    "radiology",
+    "chest-xray",
+    "usmle",
+    "anatomy",
+    "emergency-medicine",
+    "nursing",
+    "imaging"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/radiology-chest-xray.json",
+   "bytes": 2493111,
+   "cover": "covers/decks/radiology-chest-xray.webp",
+   "media": [
+    "media/decks/radiology-chest-xray/01-thorax-3d.webp",
+    "media/decks/radiology-chest-xray/02-pacs-view.webp",
+    "media/decks/radiology-chest-xray/03-ripe-bench.webp",
+    "media/decks/radiology-chest-xray/04-triage-boss.webp"
+   ],
+   "summary": {
+    "decks": [
+     "Chest X-Ray & Thoracic Imaging Mastery",
+     "Chest X-Ray & Thoracic Imaging Mastery::01 Film Quality & Exposure",
+     "Chest X-Ray & Thoracic Imaging Mastery::02 Normal Thoracic Landmarks",
+     "Chest X-Ray & Thoracic Imaging Mastery::03 Silhouette Sign & Lobar Anatomy",
+     "Chest X-Ray & Thoracic Imaging Mastery::04 Lateral & Dependent Spaces",
+     "Chest X-Ray & Thoracic Imaging Mastery::05 Parenchymal & Vascular Patterns",
+     "Chest X-Ray & Thoracic Imaging Mastery::06 Subtle & Hidden Review Zones",
+     "Chest X-Ray & Thoracic Imaging Mastery::07 Portable ICU Films & Devices",
+     "Chest X-Ray & Thoracic Imaging Mastery::08 Systematic Chest Read",
+     "Chest X-Ray & Thoracic Imaging Mastery::09 Night-Float Rapid Triage"
+    ],
+    "items": 73,
+    "cardTypes": {
+     "cxr-ripe-bench": 32,
+     "cxr-pacs-view": 28,
+     "cxr-thorax-3d": 8,
+     "cxr-triage-boss": 5
+    },
+    "types": [
+     {
+      "id": "cxr-thorax-3d",
+      "name": "Thorax Phantom 3D"
+     },
+     {
+      "id": "cxr-pacs-view",
+      "name": "PACS Workstation"
+     },
+     {
+      "id": "cxr-ripe-bench",
+      "name": "Systematic Reading Bench"
+     },
+     {
+      "id": "cxr-triage-boss",
+      "name": "Night Float Triage Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Compare the spinous processes with the inner ends of the clavicles.",
+     "Count the posterior ribs above the right hemidiaphragm.",
+     "Can you see the spine through the heart?"
+    ]
+   }
+  },
   {
    "id": "financial-accounting-modeling",
    "kind": "deck",
