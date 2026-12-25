@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T19:16:29.551Z",
+ "generated": "2026-12-25T19:47:13.222Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -870,6 +870,74 @@
      "Paint each part: squeezed or pulled?",
      "Which bars of this truss are squeezed, and which are pulled?",
      "Follow the load through the bridge: squeezed or pulled?"
+    ]
+   }
+  },
+  {
+   "id": "world-art-history-visual",
+   "kind": "deck",
+   "name": "World Art History & Visual Composition: Perspective, Chiaroscuro & Pigments",
+   "description": "Learn how pictures work by building them: drag a vanishing point into place, light a 3D table like Caravaggio, and catch a forgery by a blue that didn't exist yet.\n\nThe deck has 72 interactive cards in 9 skills. They run from perspective, posture and light to pigments and fresco, Chinese scrolls and Japanese prints, Persian and Mughal pages, Benin brass, Maya reliefs, Cubism and the Bauhaus. Every answer is checked on the spot, and every card but the timed runs ends with why it holds and the trap to avoid.\n\nThere are four kinds of card. In the studio you set lamps, pose a jointed wooden figure and move horizons. The workshop has you order a lost-wax casting or test a painting's label against its paints. Forensics cards put abstract studies of famous compositions under lenses for tone and line. Eight timed runs draw on 64 questions.\n\nMany cards change their question when they come back. No drawing skill or art background is needed. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "art-history",
+    "art",
+    "perspective",
+    "composition",
+    "chiaroscuro",
+    "pigments",
+    "world-art",
+    "design",
+    "drawing"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/world-art-history-visual.json",
+   "bytes": 2533511,
+   "cover": "covers/decks/world-art-history-visual.webp",
+   "summary": {
+    "decks": [
+     "World Art History",
+     "World Art History::01 Spatial Projection & Perspective Geometry",
+     "World Art History::02 Figure Proportion, Posture & Compositional Balance",
+     "World Art History::03 Light, Shadow Modeling & Surface Optics",
+     "World Art History::04 Mineral Pigments, Binders & Wall Media",
+     "World Art History::05 East Asian Ink-Wash, Scrolls & Woodblock Printmaking",
+     "World Art History::06 Persian & Mughal Manuscript Composition",
+     "World Art History::07 West African Metallurgy & Mesoamerican Relief",
+     "World Art History::08 Modernist Fracture, Abstraction & Design Systems",
+     "World Art History::09 Curatorial & Conservation Fluency Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "art-comp-lab": 22,
+     "art-forensic": 27,
+     "art-pigment": 15,
+     "art-boss": 8
+    },
+    "types": [
+     {
+      "id": "art-comp-lab",
+      "name": "Composition Lab"
+     },
+     {
+      "id": "art-pigment",
+      "name": "Pigment and Process Bench"
+     },
+     {
+      "id": "art-forensic",
+      "name": "Picture Forensics"
+     },
+     {
+      "id": "art-boss",
+      "name": "Curator's Gauntlet"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Drag the point to where this hall's level edges meet.",
+     "Place both vanishing points of this building.",
+     "Drag the horizon to this viewer's eye level."
     ]
    }
   },
