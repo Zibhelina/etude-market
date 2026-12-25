@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T19:11:34.666Z",
+ "generated": "2026-12-25T19:16:29.551Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -508,6 +508,73 @@
      "The beam makes «s»^° with the surface. Find the refracted angle.",
      "Tilt the laser to the smallest angle at which no light escapes.",
      "Light goes from «a» into «b». When is all of it reflected?"
+    ]
+   }
+  },
+  {
+   "id": "orbital-mechanics-spaceflight-3d",
+   "kind": "deck",
+   "name": "Orbital Mechanics & Spacecraft Navigation 3D: Orbits, Transfers & Delta-V",
+   "description": "Learn to fly in orbit: tilt a 3D orbit around Earth, place a burn, and see where your craft really goes.\n\nThe deck has 72 interactive cards in 9 skills, from gravity, energy and the six orbital elements through transfers, rendezvous, plane changes and planetary trips to Lagrange points, sun-synchronous orbits and staging. You commit to an answer first. Then the craft flies it, and every card but the timed runs explains the result and the trap behind it.\n\nThere are four kinds of card. A 3D stage has an Earth with orbits to turn and a potential landscape with five Lagrange points. A burn lab lets you drag a maneuver along an orbit and choose its direction. A console pairs live diagrams with vis-viva, transfer, drift and rocket equations. Eight timed runs put you in the flight director's seat.\n\nMost cards change their numbers or their question when they come back. Constants are WGS84 and IAU values. You should be comfortable with algebra, square roots and sines, and have a calculator at hand; calculus isn't needed. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "orbital-mechanics",
+    "astrodynamics",
+    "spaceflight",
+    "space",
+    "physics",
+    "aerospace",
+    "rockets",
+    "engineering"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/orbital-mechanics-spaceflight-3d.json",
+   "bytes": 2375783,
+   "cover": "covers/decks/orbital-mechanics-spaceflight-3d.webp",
+   "summary": {
+    "decks": [
+     "Orbital Mechanics",
+     "Orbital Mechanics::01 Two-Body Energy, Momentum & Vis-Viva",
+     "Orbital Mechanics::02 Classical Orbital Elements & 3D Geometry",
+     "Orbital Mechanics::03 Coplanar Transfers & Multi-Impulse Trades",
+     "Orbital Mechanics::04 Orbital Phasing & Co-Orbital Rendezvous",
+     "Orbital Mechanics::05 Inclination Changes, Nodes & Combined Burns",
+     "Orbital Mechanics::06 Hyperbolic Escape, Oberth & Patched Conics",
+     "Orbital Mechanics::07 Three-Body Dynamics, Lagrange Points & Perturbations",
+     "Orbital Mechanics::08 Propulsion, Rocket Equation & Mission Staging",
+     "Orbital Mechanics::09 Flight Director Mission Fluency Gauntlet"
+    ],
+    "items": 72,
+    "cardTypes": {
+     "orb-nav-calc": 31,
+     "orb-burn-lab": 19,
+     "orb-orbit-3d": 14,
+     "orb-boss": 8
+    },
+    "types": [
+     {
+      "id": "orb-orbit-3d",
+      "name": "Orbit Stage 3D"
+     },
+     {
+      "id": "orb-burn-lab",
+      "name": "Burn & Transfer Lab"
+     },
+     {
+      "id": "orb-nav-calc",
+      "name": "Navigation Console"
+     },
+     {
+      "id": "orb-boss",
+      "name": "Flight Director Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "How strong is Earth's pull «h» km up, compared with the ground?",
+     "Let go sideways at «f» times circular speed. What happens?",
+     "Find the speed at the low point and at the high point."
     ]
    }
   },
