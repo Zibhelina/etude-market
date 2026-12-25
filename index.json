@@ -1,6 +1,6 @@
 {
  "etude": "market/1",
- "generated": "2026-12-25T16:20:19.654Z",
+ "generated": "2026-12-25T16:31:59.262Z",
  "repo": "Zibhelina/etude-market",
  "entries": [
   {
@@ -516,6 +516,79 @@
      "Turn your line until the system has no solution.",
      "Draw the second line that gives infinitely many solutions.",
      "For what value of k does the system have no solution?"
+    ]
+   }
+  },
+  {
+   "id": "world-history-atlas",
+   "kind": "deck",
+   "name": "World History & Civilizations Atlas",
+   "description": "Learn world history by handling it: turn a brass globe, put events back in order, and read the treaties yourself.\n\nThe deck has 74 interactive cards in 9 skills, from the first river cities through Rome, the Silk Road, the Mongols and the Columbian Exchange to revolutions, empires and the Cold War. Every card you check ends with a short explanation of the history behind it.\n\nThere are four kinds of card. A 3D globe with real coastlines asks for cities, straits, empires, trade routes and whole voyages. A timeline has you order events, date turning points, see who lived at the same time and join causes to effects. An archive bench holds real sources, from Hammurabi's laws to the Zimmermann Telegram, plus tables and maps to decode. Five timed gauntlets deal six fresh rounds from a pool of 60.\n\nMany cards change their question each time they come back, so you learn the place and the reason and not the picture. Quotations come from published translations, and estimates are marked as estimates. Everything works offline.",
+   "author": "Zibhelina",
+   "tags": [
+    "history",
+    "world-history",
+    "geography",
+    "ap-world",
+    "civilizations",
+    "primary-sources",
+    "timeline",
+    "maps"
+   ],
+   "version": "1.0",
+   "updated": "2026-12-25",
+   "path": "entries/decks/world-history-atlas.json",
+   "bytes": 2181489,
+   "cover": "covers/decks/world-history-atlas.webp",
+   "media": [
+    "media/decks/world-history-atlas/01-globe-3d.webp",
+    "media/decks/world-history-atlas/02-timeline-canvas.webp",
+    "media/decks/world-history-atlas/03-archive-bench.webp",
+    "media/decks/world-history-atlas/04-turning-points-boss.webp"
+   ],
+   "summary": {
+    "decks": [
+     "World History & Civilizations Atlas",
+     "World History & Civilizations Atlas::01 Bronze Age Civilizations & River Valleys",
+     "World History & Civilizations Atlas::02 Classical Empires & Mediterranean Trade",
+     "World History & Civilizations Atlas::03 Silk Road, Indian Ocean & Islamic Golden Age",
+     "World History & Civilizations Atlas::04 Medieval Realms, Mongols & Feudal Order",
+     "World History & Civilizations Atlas::05 Age of Exploration & Columbian Exchange",
+     "World History & Civilizations Atlas::06 Scientific Revolution, Enlightenment & Revolutions",
+     "World History & Civilizations Atlas::07 Industrialization, Imperialism & 19th-Century Balance",
+     "World History & Civilizations Atlas::08 World Wars, Cold War & Modern Geopolitics",
+     "World History & Civilizations Atlas::09 World History Turning-Points Gauntlet"
+    ],
+    "items": 74,
+    "cardTypes": {
+     "hist-globe-3d": 23,
+     "hist-timeline-canvas": 24,
+     "hist-archive-bench": 22,
+     "hist-gauntlet": 5
+    },
+    "types": [
+     {
+      "id": "hist-globe-3d",
+      "name": "World Globe 3D"
+     },
+     {
+      "id": "hist-timeline-canvas",
+      "name": "Causal Timeline Canvas"
+     },
+     {
+      "id": "hist-archive-bench",
+      "name": "Primary Source Bench"
+     },
+     {
+      "id": "hist-gauntlet",
+      "name": "Turning Points Boss"
+     }
+    ],
+    "watch": false,
+    "samples": [
+     "Tap the river land where clue.",
+     "Tap city.",
+     "Put these Bronze Age milestones in order."
     ]
    }
   },
